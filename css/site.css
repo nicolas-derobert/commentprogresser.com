@@ -4,7 +4,7 @@
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.62 var(--c);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-h1,h2,h3,h4,h5{margin:0;font-family:var(--t);font-weight:600;line-height:1.14;text-wrap:balance}
+h1,h2,h3,h4,h5,h6{margin:0;font-family:var(--t);font-weight:600;line-height:1.14;text-wrap:balance}
 small{font-size:16px}p{margin:0;text-wrap:pretty}ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
 header ul,footer ul,.accueil ul,.accueil ol,.marge ul,.index ul{list-style:none}
 img,svg,video{display:block;max-width:100%;height:auto}iframe{display:block;border:0;width:100%}
@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .duo{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:72px;align-items:start;padding-bottom:88px}
 .cours>*+*{margin-top:18px}
 .cours h2{background:var(--voile);color:var(--lien);padding:13px 22px 15px;font:700 clamp(22px,2.4vw,28px)/1.16 var(--pc);letter-spacing:.01em}.cours>*+h2{margin-top:60px}
-.cours h3{font-size:24px}.cours h4{font-size:20px}.cours h5{font-size:18px}.cours>*+h3{margin-top:42px}.cours>*+h4{margin-top:32px}.cours>*+h5{margin-top:26px}.cours>h2+h3{margin-top:28px}.cours>h3+*,.cours>h4+*,.cours>h5+*{margin-top:10px}
+.cours h3{font-size:24px}.cours h4{font-size:20px}.cours h5{font-size:18px}.cours h6{font:600 17px/1.4 var(--c)}.cours>*+h3{margin-top:42px}.cours>*+h4{margin-top:32px}.cours>*+h5{margin-top:26px}.cours>*+h6{margin-top:22px}.cours>h2+h3{margin-top:28px}.cours>h3+*,.cours>h4+*,.cours>h5+*,.cours>h6+*{margin-top:10px}
 .cours ul,.cours ol{list-style:none}.cours li>ul,.cours li>ol,.cours li>p,.cours li>figure{margin-top:8px}
 .cours ul:not(.liens,.suite)>li{position:relative;padding-left:22px;margin-top:8px}.cours ul:not(.liens,.suite)>li:first-child{margin-top:0}.cours ul:not(.liens,.suite)>li::before{content:"";position:absolute;left:2px;top:.8em;width:9px;height:1.5px;background:var(--vif)}
 .cours ol:not(.etapes-l,.frise){counter-reset:n}.cours ol:not(.etapes-l,.frise)>li{counter-increment:n;position:relative;padding-left:34px;margin-top:8px}.cours ol:not(.etapes-l,.frise)>li::before{content:counter(n);position:absolute;left:0;top:0;font:600 18px/1.55 var(--t);color:var(--vif)}
