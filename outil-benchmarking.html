@@ -1,736 +1,128 @@
 <!DOCTYPE html>
-<html lang="fr" prefix="og: http://ogp.me/ns#">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-
-
-
-
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=GT-MBNV45C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'GT-MBNV45C');
-</script>
-
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TKQTPQBZ');</script>
-
-
-
-
-<script data-ad-client="ca-pub-3848499406324603" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-
-
-<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
-
-
-<meta name="p:domain_verify" content="92ed2d339ad4c676e08627f08e4752e2"/>
-
-
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<title>Le benchmarking : définition et mise en œuvre</title>
+<meta name="p:domain_verify" content="92ed2d339ad4c676e08627f08e4752e2">
 <meta name="description" content="Le benchmarking, ou analyse comparative, vous aide à progresser en vous inspirant des bonnes pratiques des autres. Définition et méthode.">
-<meta name="author" content="Nicolas Dérobert" />
-<meta property="og:title" content="Le benchmarking : définition et mise en œuvre" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://commentprogresser.com/outil-benchmarking.html" />
+<meta name="author" content="Nicolas Dérobert">
+<meta property="og:title" content="Le benchmarking : définition et mise en œuvre">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://commentprogresser.com/outil-benchmarking.html">
 <meta property="og:image" content="https://commentprogresser.com/img/logo/outil-parcours-client.png">
 <meta property="og:description" content="Le benchmarking, ou analyse comparative, vous aide à progresser en vous inspirant des bonnes pratiques des autres. Définition et méthode." >
-<meta property="og:site_name" content="commentprogresser.com" />
-<link rel="icon" href="img/commentprogresser-icone.ico
-">
-<title>Le benchmarking : définition et mise en œuvre</title>
+<meta property="og:site_name" content="commentprogresser.com">
 <link rel="canonical" href="https://commentprogresser.com/outil-benchmarking.html">
-
-
-<script src="https://kit.fontawesome.com/aa1f9ebfe3.js" crossorigin="anonymous"></script>
-
-
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
-
-<link rel="stylesheet" type="text/css" href="css/jssocials.css" />
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jsSocials/1.5.0/jssocials-theme-flat.css" />
-
-
-<link rel="stylesheet" href="css/couleur.css">
-<link rel="stylesheet" href="css/structure.css">
-<link rel="stylesheet" href="css/neon.css">
-<link rel="stylesheet" href="css/tv.css">
-
-
-
-
-
+<link rel="icon" href="img/commentprogresser-icone.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&family=Encode+Sans+SC:wght@700&family=Encode+Sans+Semi+Condensed:wght@600;700&family=Encode+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-MBNV45C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GT-MBNV45C');
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-TKQTPQBZ');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3848499406324603" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://commentprogresser.com/"},{"@type":"ListItem","position":2,"name":"Améliorer en continu","item":"https://commentprogresser.com/toutes-les-fiches.html#ameliorer"},{"@type":"ListItem","position":3,"name":"Benchmarking","item":"https://commentprogresser.com/outil-benchmarking.html"}]}</script>
 </head>
 <body>
-
-<noscript>
-<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKQTPQBZ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-
-<header>
-
-
-  <script async>(function(d, s, id) {
-  var js, fjs = d.getElementsByTagName(s)[0];
-  if (d.getElementById(id)) return;
-  js = d.createElement(s); js.id = id;
-  js.src = 'https://connect.facebook.net/fr_FR/sdk.js#xfbml=1&version=v3.2';
-  fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'facebook-jssdk'));</script>
-  <div class="d-flex justify-content-around bandeau flex-column flex-lg-row ">
-    <div class="text-center"> <a class="navbar-brand fw-bolder abel deuxem text-bleu" href="../"> <img src="img/logo-site/commentprogresser.svg" alt="Site commentprogresser.com" width="auto" loading="lazy"> CommentProgresser.com</a> </div>
-    <div class="align-self-center">
-
-      <ul class="m-2 text-center list-unstyled logos-reseaux d-flex">
-        <li class="d-inline"> <a href="https://www.facebook.com/Commentprogressercom-362442427888981/" class=""> <i class="fab fa-facebook-f text-bleu "></i></a> </li>
-        <li class="d-inline"> <a href="https://twitter.com/NicolasDerobert" class=""> <i class="fab fa-twitter text-bleu"></i></a> </li>
-        <li class="d-inline"> <a href="https://www.linkedin.com/in/nicolas-derobert" class=""> <i class="fab fa-linkedin-in text-bleu"></i></a> </li>
-        <li class="d-inline"> <a href="mailto:commentprogresser@gmail.com" class=""> <i class="fas fa-envelope text-bleu"></i></a> </li>
-      </ul>
-    </div>
-  </div>
-  <nav class="navbar navbar-expand-md">
-    <button class="navbar-toggler navbar-dark background-bleu shadow" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon navbar-dark background-bleu"> </span> </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="nav navbar-nav">
-        <li class="dropdown"> <a href="../"><span class="material-icons">home</span></a> </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown" id="navbarDropdown">La boîte à outils <b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column columns-3" aria-labelledby="navbarDropdown">
-            <div class="row">
-              <div class="col-md-4">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header text-blanc background-bleu">ACCUEIL OUTILS</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item font-weight-bold" href="outil-resolution-probleme.html"> <img  src="img/logo/outils.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Liste des outils</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header text-blanc background-bleu">REFLEXION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-mind-mapping-c-est-quoi.html"> <img  src="img/logo/outil-mind-mapping-c-est-quoi.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le mind mapping</a> </li>
-                  <li> <a class="dropdown-item" href="outil-value-stream-mapping.html"> <img  src="img/logo/outil-value-stream-mapping.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> La Value Stream Mapping</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">RECHERCHE DES CAUSES</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-pareto.html"> <img  src="img/logo/outil-pareto.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le Pareto</a> </li>
-                  <li> <a class="dropdown-item" href="outil-excel-pareto.html"> <img  src="img/logo/outil-excel-pareto.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le Pareto avec Excel</a> </li>
-                  <li> <a class="dropdown-item" href="outil-qqoqcp.html"> <img  src="img/logo/outil-qqoqcp.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> QQOQCP</a> </li>
-                  <li> <a class="dropdown-item" href="outil-est-nest-pas.html"> <img  src="img/logo/outil-est-nest-pas.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Est / N'est pas</a> </li>
-                  <li> <a class="dropdown-item" href="outil-ishikawa.html"> <img  src="img/logo/outil-ishikawa.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Diagramme d'Ishikawa</a> </li>
-                  <li> <a class="dropdown-item" href="outil-5-pourquoi.html"> <img  src="img/logo/outil-5-pourquoi.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> 5 pourquoi</a> </li>
-                  <li> <a class="dropdown-item" href="outil-arbre-cause.html"> <img  src="img/logo/outil-arbre-cause.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Arbre des causes</a> </li>
-                  <li> <a class="dropdown-item" href="outil-carte-evenement.html"> <img  src="img/logo/outil-carte-evenement.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Carte événement</a> </li>
-                  <li> <a class="dropdown-item" href="outil-cedac.html"> <img  src="img/logo/outil-cedac.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le CEDAC</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-4">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">CREATION IDEES</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-brainstorming.html"> <img  src="img/logo/outil-brainstorming.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Brainstorming</a> </li>
-                  <li> <a class="dropdown-item" href="outil-brainstorming-alternatives-6-3-5-brainwriting.html"> <img  src="img/logo/outil-brainstorming-alternatives-6-3-5-brainwriting.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Variantes de brainstorming</a> </li>
-                  <li> <a class="dropdown-item" href="outil-diagramme-kj.html"> <img  src="img/logo/outil-diagramme-kj.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Diagramme KJ</a> </li>
-                  <li> <a class="dropdown-item" href="outil-scamper.html"> <img  src="img/logo/outil-scamper.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> SCAMPER</a> </li>
-                  <li> <a class="dropdown-item" href="outil-6-chapeaux.html"> <img  src="img/logo/outil-6-chapeaux.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Les 6 chapeaux</a> </li>
-                  <li> <a class="dropdown-item" href="outil-analyse-morphologique.html"> <img  src="img/logo/outil-analyse-morphologique.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> L'analyse morphologique</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">PRIORISATION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-matrice-causes.html"> <img  src="img/logo/outil-matrice-causes.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> La matrice CIP</a> </li>
-                  <li> <a class="dropdown-item" href="outil-vote.html"> <img  src="img/logo/outil-vote.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le vote pondéré</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">PRISE DE DECISION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="https://commentdecider.com/grille-decision.html"> <img  src="img/logo/outil-grille-decision.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Grille décision</a> </li>
-                  <li> <a class="dropdown-item" href="outil-pni-tableau-avantages-inconvenients.html"> <img  src="img/logo/outil-pni-tableau-avantages-inconvenients.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Avantages/Inconvénients</a> </li>
-                  <li> <a class="dropdown-item" href="outil-matrice-eisenhower.html"> <img  src="img/logo/outil-matrice-eisenhower.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Matrice d'Eisenhower</a> </li>
-                  <li> <a class="dropdown-item" href="https://commentdecider.com/outil-arbre-decision.html"> <img  src="img/logo/outil-arbre-decision.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Arbre de décision</a> </li>
-                  <li> <a class="dropdown-item" href="outil-matrice-polyvalence.html"> <img  src="img/logo/outil-matrice-polyvalence.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> La polyvalence</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-4">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">MISE EN MOUVEMENT</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-check-list.html"> <img  src="img/logo/outil-check-list.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> La check-list</a> </li>
-                  <li> <a class="dropdown-item" href="outil-fiche-action.html"> <img  src="img/logo/outil-fiche-action.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Fiche action</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">CAPITALISATION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="outil-feuille-de-releve.html"> <img  src="img/logo/outil-feuille-de-releve.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Feuille de relevé</a> </li>
-                  <li> <a class="dropdown-item" href="outil-histogramme.html"> <img  src="img/logo/outil-histogramme.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> L'histogramme</a> </li>
-                  <li> <a class="dropdown-item" href="outil-fiche-capitalisation.html"> <img  src="img/logo/outil-fiche-capitalisation.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Fiche capitalisation</a> </li>
-                  <li> <a class="dropdown-item" href="outil-flowchart.html"> <img  src="img/logo/outil-flowchart.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le flowchart</a> </li>
-                  <li> <a class="dropdown-item" href="outil-poka-yoke.html"> <img  src="img/logo/outil-poka-yoke.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Poka-Yoke</a> </li>
-                  </span> <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-bleu text-blanc">ECOUTE CLIENT</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="https://experience-client.net/outil-parcours-client.html"> <img  src="img/logo/outil-parcours-client.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le parcours client</a> </li>
-                  <li> <a class="dropdown-item" href="https://experience-client.net/outil-safari-client.html"> <img  src="img/logo/outil-safari-client.svg" class="img-fluid d-inline background-outils" alt="" loading="lazy"> Le safari client</a> </li>
-                  </span>
-                </ul>
-              </div>
-            </div>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Statistique et analyse<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column columns-2">
-            <div class="row">
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-rougeclair">PREMIER NIVEAU</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="statistiques.html"> <img  src="img/logo/statistiques.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> La statistique - Enjeux</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-demarche.html"> <img  src="img/logo/statistique-demarche.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Démarche statistique</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-variables.html"> <img  src="img/logo/statistique-variables.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Les variables</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-tableau.html"> <img  src="img/logo/statistique-tableau.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Les tableaux</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-graphique.html"> <img  src="img/logo/statistique-graphique.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Les graphiques</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-parametre-statistiques-moyenne-mediane-etendue-ecart-type.html"> <img  src="img/logo/statistique-parametre-statistiques-moyenne-mediane-etendue-ecart-type.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Parametres statistiques</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-rouge">DEUXIEME NIVEAU</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="statistique-probabilite.html"> <img  src="img/logo/statistique-probabilite.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Probabilite</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-distribution.html"> <img  src="img/logo/statistique-distribution.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Distribution statistiques</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-distribution-loi-normale.html"> <img  src="img/logo/statistique-distribution-loi-normale.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Distribution normale</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-distribution-loi-bernoulli-binomiale.html"> <img  src="img/logo/statistique-distribution-loi-bernoulli-binomiale.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Distribution binomiale</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-distribution-de-poisson.html"> <img  src="img/logo/statistique-distribution-de-poisson.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Distribution de Poisson</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-courbe-de-gauss-excel.html"> <img  src="img/logo/statistique-courbe-de-gauss-excel.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Courbe de Gauss avec Excel</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-echantillonnage.html"> <img  src="img/logo/statistique-echantillonnage.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Echantillonnage</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.html"> <img  src="img/logo/statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Estimation de paramètres</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-theoreme-central-limite.html"> <img  src="img/logo/statistique-theoreme-central-limite.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Théorème central limite</a> </li>
-                  <li> <a class="dropdown-item" href="statistique-tests-statistiques.html"> <img  src="img/logo/statistique-tests-statistiques.svg" class="img-fluid d-inline background-statistique" alt="" loading="lazy"> Tests statistiques</a> </li>
-                  </span>
-                </ul>
-              </div>
-            </div>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Résolution de problème<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column">
-            <ul class="multi-column-dropdown">
-              <span class="sous-section">
-              <li class="divider"></li>
-              <p class="dropdown-header background-orange">RESOLUTION DE PROBLEME</p>
-              <li class="divider"></li>
-              <li> <a class="dropdown-item" href="ameliorer-definition-probleme.html"> <img  src="img/logo/ameliorer-definition-probleme.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Qu'est-ce qu'un problème</a> </li>
-              <li> <a class="dropdown-item" href="methode-de-resolution-de-probleme.html"> <img  src="img/logo/methode-de-resolution-de-probleme.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Démarche de résolution de problème</a> </li>
-              <li> <a class="dropdown-item" href="structure-resolution-de-probleme.html"> <img  src="img/logo/structure-resolution-de-probleme.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Gérer les RDP</a> </li>
-              </span>
-              <li> <a class="dropdown-item" href="demarche-qrqc.html"> <img  src="img/logo/demarche-qrqc.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le QRQC</a> </li>
-              <li> <a class="dropdown-item" href="demarche-8d.html"> <img  src="img/logo/demarche-8d.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Démarche 8D</a> </li>
-            </ul>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Le lean et autres démarches<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column columns-2">
-            <div class="row">
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-orangeclairclair">AMELIORATION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="amelioration.html"> <img  src="img/logo/amelioration.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Amélioration</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-kaizen.html"> <img  src="img/logo/demarche-kaizen.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le Kaizen</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-pdca.html"> <img  src="img/logo/demarche-pdca.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le PDCA</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-lean.html"> <img  src="img/logo/demarche-lean.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le lean</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-lean-service.html"> <img  src="img/logo/demarche-lean-service.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le lean service</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-lean-indicateur-cycle-time-lead-time.html"> <img  src="img/logo/demarche-lean-indicateur-cycle-time-lead-time.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Les indicateurs du lean</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-six-sigma-indicateurs-metrics.html"> <img  src="img/logo/demarche-six-sigma-indicateurs-metrics.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Les indicateurs du six sigma</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-outil-5s.html"> <img  src="img/logo/demarche-outil-5s.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Les 5s</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-tpm-total-productive-maintenance.html"> <img  src="img/logo/demarche-tpm-total-productive-maintenance.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> La TPM</a> </li>
-                  <li> <a class="dropdown-item" href="demarche-action.html"> <img  src="img/logo/demarche-action.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Action d'amélioration</a> </li>
-                  <li> <a class="dropdown-item" href="innovation-design-thinking.html"> <img  src="img/logo/innovation-design-thinking.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le Design Thinking</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-orangeclair">MAITRISE DE LA PERFORMANCE</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="performance.html"> <img  src="img/logo/performance.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Performance</a> </li>
-                  <li> <a class="dropdown-item" href="innovation-industrie-4-0.html"> <img  src="img/logo/innovation-industrie-4-0.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Usine du futur</a> </li>
-                  <li> <a class="dropdown-item" href="ameliorer-definition-objectifs-smart.html"> <img  src="img/logo/ameliorer-definition-objectifs-smart.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Définition des objectifs SMART</a> </li>
-                  <li> <a class="dropdown-item" href="ameliorer-definition-objectifs-smart-clear-pure.html"> <img  src="img/logo/ameliorer-definition-objectifs-smart-clear-pure.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Objectifs SMART, PURE, CLEAR</a> </li>
-                  <li> <a class="dropdown-item" href="ameliorer-deploiement-objectifs-hoshin-kanri.html"> <img  src="img/logo/ameliorer-deploiement-objectifs-hoshin-kanri.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Déploiement des objectifs</a> </li>
-                  <li> <a class="dropdown-item" href="pilotage-balanced-scorecard.html"> <img  src="img/logo/pilotage-balanced-scorecard.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Le Balanced Scorecard</a> </li>
-                  <li> <a class="dropdown-item" href="ameliorer-gestion-management-projet.html"> <img  src="img/logo/ameliorer-gestion-management-projet.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Gestion de projet</a> </li>
-                  </span>
-                </ul>
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-orangeclairclair">BONNES PRATIQUES</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="bonne-pratique-animer-reunion.html"> <img  src="img/logo/bonne-pratique-animer-reunion.svg" class="img-fluid d-inline background-performance" alt="" loading="lazy"> Animer une réunion</a> </li>
-                  </span>
-                </ul>
-              </div>
-            </div>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Mesure et contrôle<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column columns-2">
-            <div class="row">
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-couleur-controle">MESURE</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="qualite-mesure-processus.html"> <img  src="img/logo/qualite-mesure-processus.svg" class="img-fluid d-inline background-qualite-mesure" alt="" loading="lazy"> Le processus de mesure</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-mesure-methode.html"> <img  src="img/logo/qualite-mesure-methode.svg" class="img-fluid d-inline background-qualite-mesure" alt="" loading="lazy"> La méthode de mesure </a> </li>
-                  <li> <a class="dropdown-item" href="qualite-mesure-incertitude.html"> <img  src="img/logo/qualite-mesure-incertitude.svg" class="img-fluid d-inline background-qualite-mesure" alt="" loading="lazy"> L'incertitude de mesure</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-mesure-incertitude.html"> <img  src="img/logo/qualite-mesure-etude-r-et-r.svg" class="img-fluid d-inline background-qualite-mesure" alt="" loading="lazy"> Etude R et R</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-couleur-controle">CONTRÔLE</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="qualite-controle.html"> <img  src="img/logo/qualite-controle.svg" class="img-fluid d-inline background-qualite-controle" alt="" loading="lazy"> Le controle</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-controle-echantillonnage-simple.html"> <img  src="img/logo/qualite-controle-echantillonnage-simple.svg" class="img-fluid d-inline background-qualite-controle" alt="" loading="lazy"> Le controle par échantillonnage</a> </li>
-                  </span>
-                </ul>
-              </div>
-            </div>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Qualité <b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column columns-2">
-            <div class="row">
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-couleur-assurance-qualite">L'ASSURANCE QUALITE</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-audit.html"> <img  src="img/logo/qualite-assurance-audit.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> L'audit</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-msp-maitrise-statistique-des-procedes.html"> <img  src="img/logo/qualite-assurance-msp-maitrise-statistique-des-procedes.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> SPC / MSP</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-msp-carte-de-controle-mesure.html"> <img  src="img/logo/qualite-assurance-msp-carte-de-controle-mesure.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Carte aux mesures</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-msp-carte-de-controle-attribut.html"> <img  src="img/logo/qualite-assurance-msp-carte-de-controle-attribut.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Carte aux attributs</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-msp-capabilite.html"> <img  src="img/logo/qualite-assurance-msp-capabilite.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Capabilité</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-autocontrole.html"> <img  src="img/logo/qualite-assurance-autocontrole.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Autocontrôle</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-automaitrise.html"> <img  src="img/logo/qualite-assurance-automaitrise.svg" class="img-fluid d-inline background-assurance-qualite" alt="logo automaitrise"> Automaîtrise</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-automaintenance.html"> <img  src="img/logo/qualite-assurance-automaintenance.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Automaintenance</a> </li>
-                  <li> <a class="dropdown-item" href="qualite-assurance-plan-de-surveillance.html"> <img  src="img/logo/qualite-assurance-plan-de-surveillance.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Le plan de surveillance</a> </li>
-                  </span>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="multi-column-dropdown">
-                  <span class="sous-section">
-                  <li class="divider"></li>
-                  <p class="dropdown-header background-pilotage">MODES D'ACTION</p>
-                  <li class="divider"></li>
-                  <li> <a class="dropdown-item" href="pilotage-cout-obtention-qualite.html"> <img  src="img/logo/pilotage-cout-obtention-qualite-coq.svg" class="img-fluid d-inline background-assurance-qualite" alt="" loading="lazy"> Coûts d'obtention de la qualité</a> </li>
-                  </span>
-                </ul>
-              </div>
-            </div>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Principes<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column">
-            <ul class="multi-column-dropdown">
-              <span class="sous-section">
-              <li class="divider"></li>
-              <p class="dropdown-header background-couleur-principe">PRINCIPES FONDATEURS</p>
-              <li class="divider"></li>
-              <li> <a class="dropdown-item" href="principe-muda-gaspillage.html"> <img  src="img/logo/principe-muda-gaspillage.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> Muri et Muda</a> </li>
-              <li> <a class="dropdown-item" href="principe-san-gen-shugi.html"> <img  src="img/logo/principe-san-gen-shugi.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> San Gen Shugi</a> </li>
-              <li> <a class="dropdown-item" href="principe-genba.html"> <img  src="img/logo/principe-genba.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> Le Genba</a> </li>
-              <li> <a class="dropdown-item" href="principe-genbutsu.html"> <img  src="img/logo/principe-genbutsu.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> Le Genbutsu</a> </li>
-              <li> <a class="dropdown-item" href="principe-genjitsu.html"> <img  src="img/logo/principe-genjitsu.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> Le Genjitsu</a> </li>
-              <li> <a class="dropdown-item" href="principe-jidoka-bon-du-premier-coup.html"> <img  src="img/logo/principe-jidoka-bon-du-premier-coup.svg" class="img-fluid d-inline background-principe" alt="" loading="lazy"> Le Jidoka</a> </li>
-              </span>
-            </ul>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Histoire <b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column">
-            <ul class="multi-column-dropdown">
-              <span class="sous-section">
-              <li class="divider"></li>
-              <p class="dropdown-header background-couleur-histoire">HISTOIRE</p>
-              <li class="divider"></li>
-              <li> <a class="dropdown-item" href="histoire-demarche-qualite-progres-antiquite-moyen-age.html"> <img  src="img/logo/histoire-demarche-qualite-progres-antiquite-moyen-age.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Antiquité-Renaissance</a> </li>
-              <li> <a class="dropdown-item" href="histoire-premiere-revolution-industrielle.html"> <img  src="img/logo/histoire-premiere-revolution-industrielle.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Révolution industrielle</a> </li>
-              <li> <a class="dropdown-item" href="histoire-deuxieme-revolution-industrielle.html"> <img  src="img/logo/histoire-deuxieme-revolution-industrielle.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Développement industrielle</a> </li>
-              <li> <a class="dropdown-item" href="histoire-frederick-winslow-taylor.html"> <img  src="img/logo/histoire-frederick-winslow-taylor.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Taylor</a> </li>
-              <li> <a class="dropdown-item" href="histoire-henry-ford.html"> <img  src="img/logo/histoire-henry-ford.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Ford</a> </li>
-              <li> <a class="dropdown-item" href="histoire-w-edouards-deming.html"> <img  src="img/logo/histoire-w-edouards-deming.svg" class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Deming</a> </li>
-              </span>
-            </ul>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">Formation <b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column">
-            <ul class="multi-column-dropdown">
-              <span class="sous-section">
-              <li> <a class="dropdown-item" href="formation-resolution-probleme.html"> <img class="img-fluid d-inline background-histoire" alt="" loading="lazy"> Formation résolution de problème</a> </li>
-              <li> <a class="dropdown-item" href="formation-lean.html"> <img class="img-fluid d-inline background-histoire" alt="" loading="lazy">Formation Lean</a> </li>
-              </span>
-            </ul>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="coaching-qualite-et-resolution-de-problème.html">Coaching</a> </li>
-        <li class="dropdown"> <a href="#" class="" data-bs-toggle="dropdown">A propos<b class="caret"></b></a>
-          <ul class="dropdown-menu multi-column">
-            <ul class="multi-column-dropdown">
-              <li> <a class="dropdown-item" href="contact.html">Contact</a> </li>
-              <li> <a class="dropdown-item" href="mention-legales.html">Mentions légales</a> </li>
-            </ul>
-          </ul>
-        </li>
-        <li class="dropdown"> <a href="bibliotheque.html">Livres conseillés</a> </li>
-      </ul>
-    </div>
-  </nav>
-
-
-
-
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKQTPQBZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+<div class="cadre barre"><a class="marque" href="./"><img src="img/logo-site/commentprogresser.svg" alt="" width="54" height="53"><span>CommentProgresser<i>.com</i></span></a><a class="btn discret" href="toutes-les-fiches.html#a-propos">À propos et formations</a><a class="btn plein" href="./#outils">Outils en ligne</a><button type="button" class="burger" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20"/></svg>Menu</button></div>
+<nav class="menu" id="menu" aria-label="Menu principal"><ul class="cadre">
+<li><button type="button" aria-expanded="false" aria-controls="v-ameliorer">Améliorer en continu <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-ameliorer"><div class="cadre"><div class="cols"><div><p class="gt">Démarrer</p><ul><li><a href="demarche-pdca.html">PDCA</a></li><li><a href="demarche-kaizen.html">Kaizen</a></li><li><a href="demarche-action.html">Types d’actions</a></li><li><a href="demarche-outil-5s.html">5S</a></li></ul></div><div><p class="gt">Lean et performance</p><ul><li><a href="demarche-lean.html">Lean</a></li><li><a href="demarche-tpm-total-productive-maintenance.html">TPM</a></li><li><a href="demarche-six-sigma-indicateurs-metrics.html">Six Sigma</a></li><li><a href="toutes-les-fiches.html#principes">Principes japonais</a></li></ul></div><div><p class="gt">Piloter</p><ul><li><a href="toutes-les-fiches.html#objectifs">Objectifs et pilotage</a></li><li><a href="toutes-les-fiches.html#reunions">Réunions</a></li><li><a href="toutes-les-fiches.html#innovation">Innovation et clients</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#ameliorer">Toutes les fiches de la rubrique</a></div></div></li>
+<li><button type="button" aria-expanded="false" aria-controls="v-resoudre">Résoudre un problème <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-resoudre"><div class="cadre"><div class="cols"><div><p class="gt">Décrire</p><ul><li><a href="ameliorer-definition-probleme.html">Définir le problème</a></li><li><a href="outil-qqoqcp.html">QQOQCP</a></li><li><a href="outil-est-nest-pas.html">Est / n’est pas</a></li></ul></div><div><p class="gt">Chercher les causes</p><ul><li><a href="outil-ishikawa.html">Ishikawa</a></li><li><a href="outil-5-pourquoi.html">5 pourquoi</a></li><li><a href="outil-arbre-cause.html">Arbre des causes</a></li></ul></div><div><p class="gt">Méthodes complètes</p><ul><li><a href="methode-de-resolution-de-probleme.html">La démarche, pas à pas</a></li><li><a href="demarche-qrqc.html">QRQC</a></li><li><a href="demarche-8d.html">8D</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#resoudre">Toutes les fiches de la rubrique</a></div></div></li>
+<li><button type="button" aria-expanded="false" aria-controls="v-outils">Outils qualité <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-outils"><div class="cadre"><div class="cols"><div><p class="gt">Compter et voir</p><ul><li><a href="outil-diagramme-de-pareto.html">Pareto</a></li><li><a href="outil-feuille-de-releve.html">Feuille de relevé</a></li><li><a href="outil-histogramme.html">Histogramme</a></li></ul></div><div><p class="gt">Organiser</p><ul><li><a href="outil-flowchart.html">Flowchart</a></li><li><a href="outil-check-list.html">Check-list</a></li><li><a href="outil-poka-yoke.html">Poka-yoke</a></li><li><a href="outil-matrice-polyvalence.html">Polyvalence</a></li></ul></div><div><p class="gt">Choisir</p><ul><li><a href="outil-resolution-probleme.html">Quel outil choisir ?</a></li><li><a href="toutes-les-fiches.html#idees">Recherche d’idées</a></li><li><a href="toutes-les-fiches.html#priorites">Priorités et décision</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#outils">Toutes les fiches de la rubrique</a></div></div></li>
+<li><button type="button" aria-expanded="false" aria-controls="v-statistiques">Statistiques <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-statistiques"><div class="cadre"><div class="cols"><div><p class="gt">Débuter</p><ul><li><a href="statistiques.html">Bases</a></li><li><a href="statistique-graphique.html">Graphiques</a></li><li><a href="statistique-parametre-statistiques-moyenne-mediane-etendue-ecart-type.html">Moyenne et écart-type</a></li></ul></div><div><p class="gt">Distributions</p><ul><li><a href="statistique-distribution.html">Distributions</a></li><li><a href="statistique-distribution-loi-normale.html">Courbe de Gauss</a></li><li><a href="statistique-courbe-de-gauss-excel.html">Courbe de Gauss avec Excel</a></li></ul></div><div><p class="gt">Aller plus loin</p><ul><li><a href="statistique-echantillonnage.html">Échantillonnage</a></li><li><a href="statistique-tests-statistiques.html">Tests statistiques</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#statistiques">Toutes les fiches de la rubrique</a></div></div></li>
+<li><button type="button" aria-expanded="false" aria-controls="v-mesure">Mesure et contrôle <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-mesure"><div class="cadre"><div class="cols"><div><p class="gt">Mesurer</p><ul><li><a href="qualite-mesure-etude-r-et-r.html">R&amp;R</a></li><li><a href="qualite-mesure-incertitude.html">Incertitude</a></li><li><a href="qualite-mesure-processus.html">Processus de mesure</a></li></ul></div><div><p class="gt">Maîtriser</p><ul><li><a href="qualite-assurance-msp-carte-de-controle-mesure.html">Cartes de contrôle</a></li><li><a href="qualite-assurance-msp-capabilite.html">Capabilité</a></li><li><a href="qualite-assurance-plan-de-surveillance.html">Plan de surveillance</a></li></ul></div><div><p class="gt">Contrôler</p><ul><li><a href="qualite-controle.html">Contrôle</a></li><li><a href="qualite-assurance-audit.html">Audit</a></li><li><a href="toutes-les-fiches.html#controler">Qualité et coûts</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#mesure">Toutes les fiches de la rubrique</a></div></div></li>
+<li class="second"><button type="button" aria-expanded="false" aria-controls="v-a-propos">À propos et formations <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div class="volet" id="v-a-propos"><div class="cadre"><div class="cols"><div><p class="gt">Se former</p><ul><li><a href="formation-resolution-probleme.html">Formation en résolution de problèmes</a></li><li><a href="formation-lean.html">Formation Lean Six Sigma</a></li><li><a href="coaching-qualite-et-resolution-de-probl%C3%A8me.html">Aide et conseil</a></li></ul></div><div><p class="gt">Histoire de la qualité</p><ul><li><a href="toutes-les-fiches.html#histoire">De l’Antiquité à Deming</a></li><li><a href="histoire-frederick-winslow-taylor.html">Taylor</a></li><li><a href="histoire-henry-ford.html">Ford</a></li><li><a href="histoire-w-edouards-deming.html">Deming</a></li></ul></div><div><p class="gt">Le site</p><ul><li><a href="contact.html">Contact</a></li><li><a href="bibliotheque.html">Ma bibliothèque</a></li><li><a href="toutes-les-fiches.html">Toutes les fiches</a></li></ul></div></div><a class="tout" href="toutes-les-fiches.html#a-propos">Tout voir</a></div></div></li>
+<li class="second"><a class="btn plein" href="./#outils">Outils en ligne</a></li>
+</ul></nav>
 </header>
-<main role="main">
-  <article>
-  <div class="jumbotron imagefond background-blanc">
-    <div class="row">
-      <div class="col-sm-2"></div>
-      <div class="col-sm-1 divlogo d-inline-block text-center"> <img  src="img/logo/outil-benchmarking.png" class="img-fluid d-inline background-outils" alt="Le vote pondéré"> </div>
-      <div class="col-sm-6 vertical-center ">
-        <div class="container rounded">
-          <h1 class="text-center">le benchmarking</h1>
-        </div>
-      </div>
-      <div class="col-sm-3"> </div>
-    </div>
-  </div>
-
-    <div class="container-fluid ">
-      <div class="row">
-        <div class="row container-principal">
-          <div class="col-md-2 text-center ms-auto">
-        <div class="icon-legend">
-          <div class="elementscles">Eléments clés</div>
-          <p class="material-icons icon-section-image"> av_timer </p>
-          <p class="icon-section-header">Durée</p>
-          <p class="icon-section-content">2 à 10 jours </p>
-          <p class="icon-section-image-svg">
-            <svg width="3em" height="3em" viewBox="0 0 16 16" class="bi bi-bullseye" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-              <path fill-rule="evenodd" d="M8 13A5 5 0 1 0 8 3a5 5 0 0 0 0 10zm0 1A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/>
-              <path fill-rule="evenodd" d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
-              <path d="M9.5 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-            </svg>
-          </p>
-          <p class="icon-section-header">Objectif</p>
-          <p class="icon-section-content">Bénéficier des bonnes pratiques des autres</p>
-          <p class="material-icons icon-section-image"> assessment </p>
-          <p class="icon-section-header">Reporting</p>
-          <p class="material-icons icon-section-image"> account_balance </p>
-          <p class="icon-section-header">Organisation</p>
-            </div></div>
-
-
-
-          <div class="col-md-6 mr-auto background-blanc me-auto">
-        <p></p>
-        <div class="mescadresbleuclair">
-          <blockquote class="blockquote">
-            <p class="mb-0 indieflower">"Le <strong>benchmarking</strong> implique d’être <strong>assez modeste</strong> pour admettre que quelqu’un d’autre est meilleur dans un domaine et <strong>assez sage</strong> pour essayer d’apprendre comment l’<strong>égaler et même le surpasser</strong>."</p>
-            <footer class="blockquote-footer">(APQC; 1993) </footer>
-          </blockquote>
-        </div>
-        <h2>Qu'est ce que le benchmarking  ?</h2>
-<p>Le <strong>benchmarking</strong> pourrait se traduire simplement par <strong>analyse comparative</strong>. C'est un outil qui fournit des objectifs d'amélioration des processus et vous aide à comprendre les changements nécessaires pour améliorer les performances. <br>
-          Vous pouvez utiliser l'analyse comparative pour <strong>identifier</strong> et <strong>corriger</strong> les problèmes, mettre en œuvre des <strong>initiatives de changement stratégique</strong> ou pour améliorer continuellement les processus. <br>
-        </p>
-        <p>De toutes les méthodologies d'analyse comparative, les deux plus utilisées sont : <strong>l'analyse comparative concurrentielle</strong> et l'<strong>analyse comparative des processus</strong>. </p>
-        <p>L'<strong>analyse comparative concurrentielle</strong> mesure la performance de votre organisation par rapport à celle de vos concurrents, ce qui est utile pour positionner votre place dans l'industrie. D'autre part, l'analyse comparative des processus mesure les processus ou les pratiques d'affaires qui sont importants pour la performance de l'organisation. Cette analyse pourra alimenter l'
-          <a href="https://commentdecider.com/outil-analyse-swot.html">analyse SWOT</a>
-          .</p>
-        <p>L'<strong>analyse comparative des processus</strong> implique l'identification des meilleures pratiques utilisées quel que soit le secteur, leur étude et la mise en œuvre de ces pratiques dans une autre organisation. </p>
-        <h2>Pourquoi utiliser le benchmarking ? </h2>
-        <p>L'analyse comparative aide les organisations à mieux comprendre leur secteur et à faire des économies en bénéficiant des expériences des autres. Cela permet la diminution des erreurs coûteuses et une plus grande rapidité d'atteinte des résultats. L'analyse comparative peut aider les entreprises à acquérir cet avantage concurrentiel grâce à des performances et une productivité améliorées.</p>
-        <p> L'analyse comparative peut être synonyme d'innovation. </p>
-        <p>L'innovation vient de la recherche des meilleures pratiques en dehors de votre secteur d'activité. Cela vous permet d'apprendre des autres et de réaliser des améliorations par rupture qui, autrement, pourraient prendre des années. </p>
-        <h3>Pourquoi les entreprises décident-t-elles de faire un benchmark ? </h3>
-        <ul>
-          <li>Créer une meilleure compréhension de l'industrie, </li>
-          <li>Mettre l'accent sur la sensibilité aux besoins changeants des clients.</li>
-          <li>Développer et mettre en œuvre des objectifs stratégiques </li>
-          <li>Établir des objectifs réalisables et réalistes </li>
-          <li>Encourager la recherche de la perfection et la pensée innovante </li>
-        </ul>
-        <p>Alors que l'analyse concurrentielle examine les mesures de performance. L'analyse comparative porte sur la mesure et l'analyse des pratiques. Les gens confondent souvent l'analyse comparative avec l'analyse concurrentielle. L'analyse concurrentielle examine généralement les données : faits et chiffres, objectifs stratégiques des produits. L'analyse comparative permet même aux concurrents de se parler. Grâce à des études structurées et à des résultats partagés, les entreprises concurrentes peuvent élever le niveau d'excellence à l'échelle de l'industrie. </p>
-        <h3>La recherche d'opportunités d 'amélioration </h3>
-        <h2>Les types de benchmarking</h2>
-        <p>Il existe quatre types de benchmarking, processus, performance, stratégique et interne. Chacun a ses avantages et ses inconvénients et l'un peut être plus utile dans certaines situations que dans d'autres. Voici une brève description de chaque type : </p>
-        <p><strong>Le benchmarking des processus</strong> se concentre sur les processus de travail. L'analyse comparative des processus tente d'identifier les pratiques&nbsp; les plus efficaces de nombreuses autres entreprises qui effectuent un travail similaire ou fournissent des services similaires. Ces pratiques deviennent des normes indépendantes et ce type d'analyse comparative a la capacité de produire des résultats dans l'amélioration des performances. Celles-ci se manifestent par une productivité accrue, une baisse des coûts ou une amélioration des ventes avec pour résultat final une performance financière améliorée. </p>
-        <p><strong> Le benchmarking</strong><strong> des performances</strong> est une analyse comparative «<strong>concurrentielle</strong>» et permet aux gestionnaires d'évaluer leur position concurrentielle au moyen de comparaisons de produits et de services. Également connue sous le nom d'analyse comparative des concurrents directs, cette application se concentre sur des éléments de prix, de qualité technique, de produits de main-d'œuvre ou de services, de vitesse, de fiabilité et d'autres caractéristiques de performance. Pour protéger la confidentialité des informations exclusives, un tiers est généralement utilisé. </p>
-        <p><strong>L'analyse comparative</strong> <strong>stratégique</strong> examine la concurrence des entreprises. Il est rarement axé sur l'industrie et se déplace à travers les industries à la recherche de stratégies gagnantes (meilleures pratiques) qui ont permis aux très performants de réussir sur leurs marchés. </p>
-        <p>Outre les trois types principaux, il existe également un «<strong>benchmarking interne</strong>». Cette démarche recherche les meilleures pratiques internes et tente de les établir de manière uniforme dans toute l'entreprise. Cette méthode est réalisée en comparant toutes les fonctions des différentes opérations d'une organisation. Les principaux avantages du benchmarking interne sont sa facilité de mise en œuvre et son faible besoin en temps et en ressources. Cependant, étant axé sur l'interne, il ne cible que les normes internes. </p>
-        <h2>Comment réaliser une benchmarking ?</h2>
-        <p>Une équipe d'analyse comparative se compose généralement de 6 personnes mais peut en inclure davantage. Un leader est désigné et prend possession du projet. Les enquêtes durent de un à 12 mois et peuvent impliquer une entreprise ou un consortium de plusieurs entreprises. </p>
-        <p>La comparaison des niveaux de performance n'est que la phase préliminaire de l'analyse comparative. L'essentiel de l'effort consiste à analyser comment et pourquoi ces niveaux de performance sont atteints.&nbsp; </p>
-        <p>Les dix étapes sont: </p>
-        <ul>
-          <li>Identifier ce qui doit être comparé; cela peut être un service, un processus ou une pratique. </li>
-          <li>Identifiez les organisations par rapport auxquelles vous souhaitez vous comparer. Il peut s'agir d'autres unités opérationnelles au sein de l'entreprise, de concurrents ou d'entreprises non liées. Cependant, ils devraient être un chef de file ou «le meilleur de sa catégorie» dans le domaine évalué. </li>
-          <li>Déterminer la méthode de collecte des données et collecter les données; les mesures doivent être choisies pour fournir une comparaison significative; la collecte implique généralement des réunions en personne et des visites de sites des zones à évaluer. </li>
-          <li>Déterminer les niveaux de performance actuels; cela inclut l'identification des écarts entre votre organisation et vos partenaires d'analyse comparative. </li>
-          <li>Déterminer les futurs niveaux de performance; prévoir les améliorations attendues des partenaires de référence afin que les objectifs fixés pour le programme d'amélioration ne deviennent pas rapidement dépassés.&nbsp; </li>
-          <li>Communiquer les résultats de référence et obtenir l'acceptation de la haute direction et des employés qui seront invités à apporter des améliorations; présenter la méthodologie, les résultats et la stratégie d'amélioration. </li>
-          <li>Établir des objectifs; après approbation des conclusions et de la stratégie, l'équipe présente des recommandations finales sur les objectifs et la manière dont l'organisation doit changer pour les atteindre. </li>
-          <li>Développer des plans d'action pour chaque objectif; ils devraient être conçus pour obtenir le soutien nécessaire au sein de l'organisation. </li>
-          <li>Mettre en œuvre des actions spécifiques et suivre le processus; cela comprend la collecte de données sur les nouveaux niveaux de performance; utiliser des équipes de résolution de problèmes pour enquêter sur les problèmes; et ajuster le processus d'amélioration si les objectifs ne sont pas atteints. </li>
-          <li>Recalibrer les benchmarks; les repères sont réévalués et mis à jour sur la base des données de performance les plus récentes.</li>
-        </ul>
-<div class="container-neon-gris mescadreslivres">
-  <p class="d-lg-inline-flex titrecadre neon-gris-dynamique"></p>
-  <div class="align-content-center d-lg-inline-flex neon-gris-statique livre-references ">
-    <div class="text-center">
-      <a href="https://www.amazon.fr/bo%C3%AEte-%C3%A0-outils-qualit%C3%A9-ed/dp/2100805975?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=qualit%C3%A9+outils&qid=1615964778&sr=8-1&linkCode=li2&tag=lemanagdelame-21&linkId=356682bf5d9bcc13d2bd96f82fd79db8&language=fr_FR&ref_=as_li_ss_il" target="_blank">
-      <img border="0" src="//ws-eu.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=2100805975&Format=_SL160_&ID=AsinImage&MarketPlace=FR&ServiceVersion=20070822&WS=1&tag=lemanagdelame-21&language=fr_FR" >
-      </a>
-      <img src="https://ir-fr.amazon-adsystem.com/e/ir?t=lemanagdelame-21&language=fr_FR&l=li2&o=8&a=2100805975" width="1" height="1" border="0" alt="" style="border:none !important; margin:0px !important;" loading="lazy"/>
-    </div>
-    <p class=" text-start"><strong>Titre</strong> : La boîte à outils de la qualité<br>
-      <strong> Auteur</strong> : Florence Gillet-Goinard, Bernard Seno<br>
-
-  </div>
+<main id="contenu">
+<div class="cadre tetiere"><nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="toutes-les-fiches.html#ameliorer">Améliorer en continu</a></li><li>Benchmarking</li></ol></nav>
+<h1>le benchmarking</h1>
+<dl class="reperes"><div><dt>Durée</dt><dd>2 à 10 jours</dd></div><div><dt>Objectif</dt><dd>Bénéficier des bonnes pratiques des autres</dd></div></dl></div>
+<div class="cadre duo">
+<article class="cours">
+<div class="cadre-l">
+<blockquote class="cit">
+<p>"Le <strong>benchmarking</strong> implique d’être <strong>assez modeste</strong> pour admettre que quelqu’un d’autre est meilleur dans un domaine et <strong>assez sage</strong> pour essayer d’apprendre comment l’<strong>égaler et même le surpasser</strong>."</p> <footer class="src">(APQC; 1993) </footer> </blockquote> </div>
+<h2 id="qu-est-ce-que-le-benchmarking">Qu’est ce que le benchmarking&nbsp;?</h2>
+<p>Le <strong>benchmarking</strong> pourrait se traduire simplement par <strong>analyse comparative</strong>. C’est un outil qui fournit des objectifs d’amélioration des processus et vous aide à comprendre les changements nécessaires pour améliorer les performances. <br> Vous pouvez utiliser l’analyse comparative pour <strong>identifier</strong> et <strong>corriger</strong> les problèmes, mettre en œuvre des <strong>initiatives de changement stratégique</strong> ou pour améliorer continuellement les processus.</p>
+<p>De toutes les méthodologies d’analyse comparative, les deux plus utilisées sont&nbsp;: <strong>l’analyse comparative concurrentielle</strong> et l'<strong>analyse comparative des processus</strong>.</p>
+<p>L'<strong>analyse comparative concurrentielle</strong> mesure la performance de votre organisation par rapport à celle de vos concurrents, ce qui est utile pour positionner votre place dans l’industrie. D’autre part, l’analyse comparative des processus mesure les processus ou les pratiques d’affaires qui sont importants pour la performance de l’organisation. Cette analyse pourra alimenter l' <a href="https://commentdecider.com/outil-analyse-swot.html" target="_blank" rel="noopener">analyse SWOT</a> .</p>
+<p>L'<strong>analyse comparative des processus</strong> implique l’identification des meilleures pratiques utilisées quel que soit le secteur, leur étude et la mise en œuvre de ces pratiques dans une autre organisation.</p>
+<h2 id="pourquoi-utiliser-le-benchmarking">Pourquoi utiliser le benchmarking&nbsp;?</h2>
+<p>L’analyse comparative aide les organisations à mieux comprendre leur secteur et à faire des économies en bénéficiant des expériences des autres. Cela permet la diminution des erreurs coûteuses et une plus grande rapidité d’atteinte des résultats. L’analyse comparative peut aider les entreprises à acquérir cet avantage concurrentiel grâce à des performances et une productivité améliorées.</p>
+<p>L’analyse comparative peut être synonyme d’innovation.</p>
+<p>L’innovation vient de la recherche des meilleures pratiques en dehors de votre secteur d’activité. Cela vous permet d’apprendre des autres et de réaliser des améliorations par rupture qui, autrement, pourraient prendre des années.</p>
+<h3>Pourquoi les entreprises décident-t-elles de faire un benchmark&nbsp;?</h3>
+<ul>
+<li>Créer une meilleure compréhension de l’industrie,</li>
+<li>Mettre l’accent sur la sensibilité aux besoins changeants des clients.</li>
+<li>Développer et mettre en œuvre des objectifs stratégiques</li>
+<li>Établir des objectifs réalisables et réalistes</li>
+<li>Encourager la recherche de la perfection et la pensée innovante</li></ul>
+<p>Alors que l’analyse concurrentielle examine les mesures de performance. L’analyse comparative porte sur la mesure et l’analyse des pratiques. Les gens confondent souvent l’analyse comparative avec l’analyse concurrentielle. L’analyse concurrentielle examine généralement les données&nbsp;: faits et chiffres, objectifs stratégiques des produits. L’analyse comparative permet même aux concurrents de se parler. Grâce à des études structurées et à des résultats partagés, les entreprises concurrentes peuvent élever le niveau d’excellence à l’échelle de l’industrie.</p>
+<h3>La recherche d’opportunités d 'amélioration</h3>
+<h2 id="les-types-de-benchmarking">Les types de benchmarking</h2>
+<p>Il existe quatre types de benchmarking, processus, performance, stratégique et interne. Chacun a ses avantages et ses inconvénients et l’un peut être plus utile dans certaines situations que dans d’autres. Voici une brève description de chaque type&nbsp;:</p>
+<p><strong>Le benchmarking des processus</strong> se concentre sur les processus de travail. L’analyse comparative des processus tente d’identifier les pratiques&nbsp; les plus efficaces de nombreuses autres entreprises qui effectuent un travail similaire ou fournissent des services similaires. Ces pratiques deviennent des normes indépendantes et ce type d’analyse comparative a la capacité de produire des résultats dans l’amélioration des performances. Celles-ci se manifestent par une productivité accrue, une baisse des coûts ou une amélioration des ventes avec pour résultat final une performance financière améliorée.</p>
+<p><strong> Le benchmarking</strong><strong> des performances</strong> est une analyse comparative «<strong>concurrentielle</strong>» et permet aux gestionnaires d’évaluer leur position concurrentielle au moyen de comparaisons de produits et de services. Également connue sous le nom d’analyse comparative des concurrents directs, cette application se concentre sur des éléments de prix, de qualité technique, de produits de main-d’œuvre ou de services, de vitesse, de fiabilité et d’autres caractéristiques de performance. Pour protéger la confidentialité des informations exclusives, un tiers est généralement utilisé.</p>
+<p><strong>L’analyse comparative</strong> <strong>stratégique</strong> examine la concurrence des entreprises. Il est rarement axé sur l’industrie et se déplace à travers les industries à la recherche de stratégies gagnantes (meilleures pratiques) qui ont permis aux très performants de réussir sur leurs marchés.</p>
+<p>Outre les trois types principaux, il existe également un «<strong>benchmarking interne</strong>». Cette démarche recherche les meilleures pratiques internes et tente de les établir de manière uniforme dans toute l’entreprise. Cette méthode est réalisée en comparant toutes les fonctions des différentes opérations d’une organisation. Les principaux avantages du benchmarking interne sont sa facilité de mise en œuvre et son faible besoin en temps et en ressources. Cependant, étant axé sur l’interne, il ne cible que les normes internes.</p>
+<h2 id="comment-realiser-une-benchmarking">Comment réaliser une benchmarking&nbsp;?</h2>
+<p>Une équipe d’analyse comparative se compose généralement de 6 personnes mais peut en inclure davantage. Un leader est désigné et prend possession du projet. Les enquêtes durent de un à 12 mois et peuvent impliquer une entreprise ou un consortium de plusieurs entreprises.</p>
+<p>La comparaison des niveaux de performance n’est que la phase préliminaire de l’analyse comparative. L’essentiel de l’effort consiste à analyser comment et pourquoi ces niveaux de performance sont atteints.&nbsp;</p>
+<p>Les dix étapes sont:</p>
+<ul>
+<li>Identifier ce qui doit être comparé; cela peut être un service, un processus ou une pratique.</li>
+<li>Identifiez les organisations par rapport auxquelles vous souhaitez vous comparer. Il peut s’agir d’autres unités opérationnelles au sein de l’entreprise, de concurrents ou d’entreprises non liées. Cependant, ils devraient être un chef de file ou «le meilleur de sa catégorie» dans le domaine évalué.</li>
+<li>Déterminer la méthode de collecte des données et collecter les données; les mesures doivent être choisies pour fournir une comparaison significative; la collecte implique généralement des réunions en personne et des visites de sites des zones à évaluer.</li>
+<li>Déterminer les niveaux de performance actuels; cela inclut l’identification des écarts entre votre organisation et vos partenaires d’analyse comparative.</li>
+<li>Déterminer les futurs niveaux de performance; prévoir les améliorations attendues des partenaires de référence afin que les objectifs fixés pour le programme d’amélioration ne deviennent pas rapidement dépassés.&nbsp;</li>
+<li>Communiquer les résultats de référence et obtenir l’acceptation de la haute direction et des employés qui seront invités à apporter des améliorations; présenter la méthodologie, les résultats et la stratégie d’amélioration.</li>
+<li>Établir des objectifs; après approbation des conclusions et de la stratégie, l’équipe présente des recommandations finales sur les objectifs et la manière dont l’organisation doit changer pour les atteindre.</li>
+<li>Développer des plans d’action pour chaque objectif; ils devraient être conçus pour obtenir le soutien nécessaire au sein de l’organisation.</li>
+<li>Mettre en œuvre des actions spécifiques et suivre le processus; cela comprend la collecte de données sur les nouveaux niveaux de performance; utiliser des équipes de résolution de problèmes pour enquêter sur les problèmes; et ajuster le processus d’amélioration si les objectifs ne sont pas atteints.</li>
+<li>Recalibrer les benchmarks; les repères sont réévalués et mis à jour sur la base des données de performance les plus récentes.</li></ul>
+<aside class="livre">
+<p class="lt">Un livre pour aller plus loin</p>
+<p class="ln">La boîte à outils de la qualité</p>
+<p class="la">Florence Gillet-Goinard, Bernard Seno</p><a class="btn" href="https://www.amazon.fr/bo%C3%AEte-%C3%A0-outils-qualit%C3%A9-ed/dp/2100805975?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=qualit%C3%A9+outils&amp;qid=1615964778&amp;sr=8-1&amp;linkCode=li2&amp;tag=lemanagdelame-21&amp;linkId=356682bf5d9bcc13d2bd96f82fd79db8&amp;language=fr_FR&amp;ref_=as_li_ss_il" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
+<ul class="liens">
+<li><a href="outil-qqoqcp.html">QQOQCP</a></li>
+<li><a href="outil-5-pourquoi.html">5 pourquoi</a></li>
+<li><a href="outil-ishikawa.html">Ishikawa</a></li>
+<li><a href="outil-brainstorming.html">Brainstorming</a></li>
+<li><a href="outil-6-chapeaux.html">6 chapeaux</a></li>
+<li><a href="outil-scamper.html">SCAMPER</a></li>
+<li><a href="outil-feuille-de-releve.html">Feuille de relevé</a></li>
+<li><a href="outil-fiche-action.html">Fiche action</a></li>
+<li><a href="outil-fiche-capitalisation.html">Fiche de capitalisation</a></li>
+<li><a href="outilgrillededecision.html">Grille de décision</a></li>
+<li><a href="outil-pareto.html">Loi de Pareto et loi des 80/20</a></li>
+<li><a href="outil-cedac.html">CEDAC</a></li>
+<li><a href="outil-carte-evenement.html">Carte événement</a></li>
+<li><a href="outil-diagramme-kj.html">Diagramme KJ</a></li>
+<li><a href="outil-pni-tableau-avantages-inconvenients.html">Avantages et inconvénients</a></li>
+<li><a href="outil-arbre-cause.html">Arbre des causes</a></li>
+<li><a href="outil-est-nest-pas.html">Est / n’est pas</a></li>
+<li><a href="outil-poka-yoke.html">Poka-yoke</a></li>
+<li><a href="outil-vote.html">Vote pondéré</a></li>
+<li><a href="outil-matrice-causes.html">Matrice CIP</a></li></ul>
+<nav class="apres" aria-label="Fiches voisines"><a href="innovation-industrie-4-0.html"><span>Fiche précédente</span>Industrie 4.0</a><a href="outil-parcours-client.html"><span>Fiche suivante</span>Parcours client</a></nav>
+</article>
+<aside class="marge">
+<nav aria-labelledby="m1"><p class="mt" id="m1">Sur cette page</p><ul><li><a href="#qu-est-ce-que-le-benchmarking">Qu’est ce que le benchmarking ?</a></li><li><a href="#pourquoi-utiliser-le-benchmarking">Pourquoi utiliser le benchmarking ?</a></li><li><a href="#les-types-de-benchmarking">Les types de benchmarking</a></li><li><a href="#comment-realiser-une-benchmarking">Comment réaliser une benchmarking ?</a></li></ul></nav>
+<nav aria-labelledby="m3"><p class="mt" id="m3">Innovation et clients</p><ul><li><a href="innovation-design-thinking.html">Design thinking</a></li><li><a href="innovation-industrie-4-0.html">Industrie 4.0</a></li><li><a href="outil-benchmarking.html" aria-current="page">Benchmarking</a></li><li><a href="outil-parcours-client.html">Parcours client</a></li><li><a href="outil-safari-client.html">Safari client</a></li></ul></nav>
+<div><p class="mt">Former votre équipe</p><p>Des formations sur mesure aux outils qualité, au contrôle, à la résolution de problèmes et aux tableaux de bord.</p><a class="btn" href="formation-resolution-probleme.html">Voir les formations</a></div>
+<div><p class="mt">Partager cette page</p><ul><li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcommentprogresser.com%2Foutil-benchmarking.html" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://wa.me/?text=https%3A%2F%2Fcommentprogresser.com%2Foutil-benchmarking.html" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcommentprogresser.com%2Foutil-benchmarking.html" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+</aside>
 </div>
-<p> </p>
-        <div class="row row-cols-xl-7 row-cols-lg-5 row-cols-md-4 row-cols-sm-4 row-cols-3  m-auto">
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-qqoqcp.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="QQOQCP - Clarifier la situation !
-Posez-vous les bonnes questions"> <img src="img/logo/outil-qqoqcp.png" class="text-center d-inline" width="" alt="qqoqcp" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-5-pourquoi.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="5 Pourquoi - Approfondissez !
-Creusez pour trouver la cause racine."> <img alt="" src="img/logo/outil-5-pourquoi.png" class="text-center d-inline" width="" alt="5 Pourquoi - Approfondissez <!> Creusez pour trouver la cause racine." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-ishikawa.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Ishikawa - Ayez une vue d'ensemble !
-Etablissez les liens entre les causes et les effets"> <img src="img/logo/outil-ishikawa.png" class="text-center d-inline" width="" alt="Ishikawa - Ayez une vue d'ensemble !Etablissez les liens entre les causes et les effets" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-brainstorming.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Brainstorming - Soyez créatif !
-Utilisez tout le potentiel du cerveau."> <img src="img/logo/outil-brainstorming.png" class="text-center d-inline" width="" alt="Brainstorming - Soyez créatif ! Utilisez tout le potentiel du cerveau." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-6-chapeaux.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Les 6 chapeaux - Jouez votre rôle !
-Six cerveaux en un."> <img src="img/logo/outil-6-chapeaux.png" class="text-center d-inline" width="" alt="Les 6 chapeaux - Jouez votre rôle !
-Six cerveaux en un." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-scamper.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="SCAMPER- Soyez créatif !
-Soyez créatif en vous posant les bonnes questions"> <img src="img/logo/outil-scamper.png" class="text-center d-inline" width="" alt="scamper" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-feuille-de-releve.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Feuille de releves - Collectez les faits !
-Relevez, enregistrez et exploitez."> <img src="img/logo/outil-feuille-de-releve.png" class="text-center d-inline" width="" alt="Feuille de releves - Collectez les faits !
-Relevez, enregistrez et exploitez." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-fiche-action.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Fiche action - Mettez-vous en mouvement
-Planifiez et exécutez."> <img src="img/logo/outil-fiche-action.png" class="text-center d-inline" width="" alt="Fiche action - Mettez-vous en mouvement
-Planifiez et exécutez." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-fiche-capitalisation.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Fiche capitalisation - Apprenez de vos expériences !
-Capitaliser sur les erreurs et sur les succès"> <img src="img/logo/outil-fiche-capitalisation.png" class="text-center d-inline" width="" alt="Brainstorming - Apprenez de vos expériences !
-Capitaliser sur les erreurs et sur les succès" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outilgrillededecision.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Grille de décision - Faîtes les bons choix !
-N'improvisez pas au moment de décider."> <img src="img/logo/outil-grille-decision.png" class="text-center d-inline" width="" alt="Grille de décision - Faîtes les bons choix !
-N'improvisez pas au moment de décider." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-pareto.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Le Pareto & loi des 80/20 - Priorisez
-Ordonnez vos problèmes et choisissez."> <img src="img/logo/outil-pareto.png" class="text-center d-inline" width="" alt="Le Pareto & loi des 80/20 - Priorisez
-Ordonnez vos problèmes et choisissez." > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-cedac.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Le CEDAC - Recherchez les causes sur le terrain"> <img src="img/logo/outil-cedac.png" class="text-center d-inline" width="" alt="Le CEDAC - Recherchez les causes sur le terrain" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-carte-evenement.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Carte événement - Visualisez votre résolution de problème.
-Matérialisez les lien"> <img src="img/logo/outil-carte-evenement.png" class="text-center d-inline" width="" alt="Carte événement - Visualisez votre résolution de problème.
-Matérialisez les lien" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-diagramme-kj.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Le diagramme kj - Formuler de nouvelles hypothèses !"> <img src="img/logo/outil-diagramme-kj.png" class="text-center d-inline" width="" alt="Le diagramme kj - Formuler de nouvelles hypothèses !" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-pni-tableau-avantages-inconvenients.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Tableau avantages/inconvénients - Comparer et décider"> <img src="img/logo/outil-pni-tableau-avantages-inconvenients.png" class="text-center d-inline" width="" alt="Tableau avantages/inconvénients - Comparer et décider" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-arbre-cause.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Arbre des causes - Aller à la racine du problème"> <img src="img/logo/outil-arbre-cause.png" class="text-center d-inline" width="" alt="Arbre des causes - Aller à la racine du problème" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-est-nest-pas.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Outil est n'est pas- Comparer, séparer, analyser"> <img src="img/logo/outil-est-nest-pas.png" class="text-center d-inline" width="" alt="Outil est n'est pas- Comparer, séparer, analyser" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-poka-yoke.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Poka Yoke - Les détrompeur pour prévenir les risques"> <img src="img/logo/outil-poka-yoke.png" class="text-center d-inline" width="" alt="Poka Yoke - Les détrompeur pour prévenir les risques" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-vote.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="L'outil vote - Utiliser le principe démocratique"> <img src="img/logo/outil-vote.png" class="text-center d-inline" width="" alt="L'outil vote - Utiliser le principe démocratique" > </button>
-              </a> </div>
-          </div>
-          <div class="col text-center">
-            <div class="card wall text-center block border-0"> <a href="outil-matrice-causes.html">
-              <button type="button" href="" class="btn stretched-link" data-toggle="tooltip" data-placement="top" title="Matrice Causes/Influence/Probailité - Comparer et décider"> <img src="img/logo/outil-matrice-causes.png" class="text-center d-inline" width="" alt="Matrice Causes/Influence/Probailité - Comparer et décider" > </button>
-              </a> </div>
-          </div>
-        </div>
-      </div>
-
-          <div class="col-md-3 d-md-block rounded rounded-3 ps-1 text-blanc ">
-
-
-            <br>
-            <div class="p-4 background-leanenligne rounded"> <span class="lead pt-4 pb-4">🚀 Boostez Vos Compétences! 🚀</span>
-
-
-
-
-
-<p>Découvrez nos micro-formations et conseils en:</p>
-    <ul>
-        <li>Utilisation des outils qualité </li>
-        <li>Le contrôle qualité </li>
-        <li>Techniques de résolution de problèmes </li>
-        <li>Le tableaux de bord qualité </li>
-        <li>... et bien plus encore!</li>
-    </ul>
-
-<p> Formations sur mesure  adaptées à VOS besoins, disponibles rapidement.</p><br>
-<p>📩Écrivez-nous à: <a class="text-bleu-leanenligne" href="mailto:commentprogresser@gmail.com">commentprogresser@gmail.com</a></p>
-
-
-
-              <p class="pt-2 m-0 mt-2 ms-3 p-0 ">Nicolas DEROBERT</p>
-              <div class="d-flex flex-wrap"> <img src="img/moi/moi-d.png" class="d-block float-left rounded-pill img-fluid moi-pill" alt="Nicolas Derobert" height=""> </div>
-
-
-
-
-
-
-
-
-
-            </div>
-            <br>
-
-
-
-
-
-
-          </div>
-          <div class="border mt-3 text-center"> </div>
-        </div>
-         </div>
-    </div>
-
-  </article>
 </main>
-<footer class="">
-  <div class="text-center w-100">
-    <p> <a href="mention-legales.html" class="text-blanc">Mentions légales</a> </p>
-    <div class="text-center m-2">
-      <div id="shareButtonLabelCount"></div>
-      <script  src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.js"></script>
-      <script  src="https://cdnjs.cloudflare.com/ajax/libs/jsSocials/1.5.0/jssocials.js"></script>
-      <script>
-        $("#shareButtonLabelCount").jsSocials({
-    showCount: false,
-    showLabel: false,
-    shares: ["whatsapp", "twitter", "facebook",  "linkedin", "pinterest"]
-});
-    </script></div>
-  </div>
-</footer>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<footer class="pied"><div class="cadre piedg"><div><strong>CommentProgresser.com</strong><p>L’art de transformer les problèmes en opportunités. Depuis 2009.</p></div><ul><li><a href="toutes-les-fiches.html">Toutes les fiches</a></li><li><a href="./#outils">Outils en ligne</a></li><li><a href="formation-resolution-probleme.html">Formations</a></li><li><a href="contact.html">Contact</a></li></ul><ul><li><a href="https://www.linkedin.com/in/nicolas-derobert" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Commentprogressercom-362442427888981" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://twitter.com/NicolasDerobert" target="_blank" rel="noopener">X (Twitter)</a></li></ul><ul><li><a href="mention-legales.html">Mentions légales</a></li><li><a href="declaration-relative-aux-cookies.html">Cookies</a></li><li><a href="https://kitoutils.com">Kitoutils.com</a></li><li><a href="https://tuto-excel.com">Tuto-excel.com</a></li></ul></div></footer>
 </body>
 </html>
