@@ -475,7 +475,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         <p></p>
         <p>Dans notre exemple, le résultat sera : </p>
         <ul>
-          <div class="text-center"> <img src="img/qualite/controle/e1a.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+          <div class="text-center"> <img src="img/qualite/controle/e1a.png"  class="img-fluid img-thumbnail" alt="E(x) = np = 15 × 0,06 = 0,9 pièce défectueuse" loading="lazy"/> </div>
         </ul>
         <p> </p>
         <p><strong class="text-orange">Question n°2</strong> : Quelle est la probabilité d'observer dans un échantillon de taille n=15, 2 pièces dont l'état de surface serait non-conforme ?<br>
@@ -502,8 +502,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         <div class="text-center"> <img src="img/qualite/controle/probleme-transformation-en-parametres.png"  class="img-fluid" alt="Exemple échantillonnage - calcul" loading="lazy"/> </div>
         <p>Il s'agit là d'une décomposition qu'il est intéressant de réaliser pour vos premières mises en situation. Bien évidemment une fois que cela vous sera familier vous pourrez aller beaucoup plus rapidement au résultat. </p>
         <p>Le calcul se résume simplement par : </p>
-        <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformule.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <br>
-          <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformule.png"  class="img-fluid img-thumbnail" alt="Formule de la loi binomiale : P(r) = C(n, r) × p^r × (1 − p)^(n − r)" loading="lazy"/> <br>
+          <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat.png"  class="img-fluid img-thumbnail" alt="P(r = 2) = C(15, 2) × 0,06² × 0,94¹³ ≈ 0,1691" loading="lazy"/> </div>
         <p> </p>
         <p>Pour en savoir plus sur l'utilisation de la loi binomiale consulter le <a href="statistique-distribution-loi-bernoulli-binomiale.html">dossier sur la loi binomiale</a> .</p>
         <h4>Application avec Excel :</h4>
@@ -512,7 +512,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
           <li>Utiliser la formule <strong>LOI.BINOMIALE.N()</strong>. </li>
           <li>Renseigner les paramètres dans la formule. </li>
           <li>Terminer avec le paramètre "FAUX"</li>
-          <div class="text-center"> <img src="img/qualite/controle/application-excel.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <br>
+          <div class="text-center"> <img src="img/qualite/controle/application-excel.png"  class="img-fluid img-thumbnail" alt="Saisie de la formule LOI.BINOMIALE.N dans Excel" loading="lazy"/> <br>
           </div>
           <p><br>
           </p>
@@ -520,21 +520,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         </ol>
         <ol>
           <div class="text-center"><br>
-            <img src="img/qualite/controle/application-excel2.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+            <img src="img/qualite/controle/application-excel2.png"  class="img-fluid img-thumbnail" alt="Résultat de LOI.BINOMIALE.N dans Excel : 0,1691" loading="lazy"/> </div>
         </ol>
         <p> </p>
         <p><strong class="text-orange">Question n°3 </strong> : Quelle est la probabilité d'observer au plus 3 pièces défectueuses dans un échantillon de taille n = 15 ?</p>
         <ul>
-          <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat2.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat3.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+          <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat2.png"  class="img-fluid img-thumbnail" alt="P(r ≤ 3) = P(r = 0) + P(r = 1) + P(r = 2) + P(r = 3)" loading="lazy"/> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat3.png"  class="img-fluid img-thumbnail" alt="P(r ≤ 3) = 0,3953 + 0,3785 + 0,1691 + 0,0468 = 0,9896" loading="lazy"/> </div>
         </ul>
         <h4>Application avec Excel :</h4>
         <ul>
           <div class="text-center">
-            <div class="text-center"> <img src="img/qualite/controle/applicationexcel3.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <br>
+            <div class="text-center"> <img src="img/qualite/controle/applicationexcel3.png"  class="img-fluid img-thumbnail" alt="Somme des probabilités de r = 0 à r = 3 avec la fonction SOMME dans Excel" loading="lazy"/> <br>
             </div>
             <br>
             <div class="text-center"><br>
-              <img src="img/qualite/controle/applicationexcel4.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+              <img src="img/qualite/controle/applicationexcel4.png"  class="img-fluid img-thumbnail" alt="Résultat de la somme dans Excel : 0,9896" loading="lazy"/> </div>
             <br>
           </div>
         </ul>
@@ -542,36 +542,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         </p>
         <p><strong class="text-orange">Question n°4 </strong> : Quelle est la probabilité d'observer au moins 2 pièces défectueuses dans un tel échantillon ? </p>
         <ul>
-          <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat4.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat5.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+          <div class=""> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat4.png"  class="img-fluid img-thumbnail" alt="P(r ≥ 2) = 1 − P(r ≤ 1)" loading="lazy"/> <img src="img/statistique/distribution/bernoulli/binomialeformuleresultat5.png"  class="img-fluid img-thumbnail" alt="P(r ≥ 2) = 1 − (0,3953 + 0,3785) = 0,2262" loading="lazy"/> </div>
         </ul>
         <h4>Application avec Excel :</h4>
         <ul>
-          <div class="text-center"> <img src="img/qualite/controle/applicationexcel5.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <br>
+          <div class="text-center"> <img src="img/qualite/controle/applicationexcel5.png"  class="img-fluid img-thumbnail" alt="Saisie de la formule 1 − SOMME dans Excel" loading="lazy"/> <br>
           </div>
         </ul>
         <ul>
           <div class="text-center"><br>
-            <img src="img/qualite/controle/applicationexcel6.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+            <img src="img/qualite/controle/applicationexcel6.png"  class="img-fluid img-thumbnail" alt="Résultat de la formule 1 − SOMME dans Excel : 0,2262" loading="lazy"/> </div>
         </ul>
         <h3>Exemple 2 : Application de la loi de Poisson en contrôle par échantillonnage</h3>
         <p class="courgette">L'entreprise “Lesmeilleurespièces” a mis en œuvre un plan de contrôle pour vérifier des lots de taille d'environ 2000 unités. </p>
         <p><strong class="text-orange">Question n°1 </strong> : En admettant qu'il y a 3 % de produit défectueux dans le lot, quelle est la probabilité d'observer 2 produits défectueux dans un échantillon de taille n = 100 ? </p>
-        <div class=""> <img src="img/qualite/controle/poisson2.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <img src="img/qualite/controle/poisson4.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class=""> <img src="img/qualite/controle/poisson2.png"  class="img-fluid img-thumbnail" alt="Loi de Poisson : P(X = 2 | µ = 3) = µ^x e^(−µ) / x! = 3² e^(−3) / 2!" loading="lazy"/> <img src="img/qualite/controle/poisson4.png"  class="img-fluid img-thumbnail" alt="P(X = 2 | µ = 3) = 0,2240" loading="lazy"/> </div>
         <p><strong class="text-orange">Question n°2</strong> : Même question pour n=60 ? </p>
         <ul>
           <ul>
-            <div class=""> <img src="img/qualite/controle/poisson5.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> <img src="img/qualite/controle/poisson6.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+            <div class=""> <img src="img/qualite/controle/poisson5.png"  class="img-fluid img-thumbnail" alt="µ = np = 60 × 0,03 = 1,8 pièce défectueuse" loading="lazy"/> <img src="img/qualite/controle/poisson6.png"  class="img-fluid img-thumbnail" alt="P(X = 2 | µ = 1,8) = 0,2678" loading="lazy"/> </div>
           </ul>
         </ul>
         <p>Avec Excel il est facile de réaliser les calculs avec la formule <strong>LOI.POISSON.N()</strong></p>
-        <div class="text-center"> <img src="img/qualite/controle/poisson8.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/></div>
+        <div class="text-center"> <img src="img/qualite/controle/poisson8.png"  class="img-fluid img-thumbnail" alt="Saisie de la formule LOI.POISSON.N dans Excel" loading="lazy"/></div>
         <p>Voici le résultat obtenu pour les 2 situations : </p>
-        <div class="text-center"><img src="img/qualite/controle/poisson7.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"><img src="img/qualite/controle/poisson7.png"  class="img-fluid img-thumbnail" alt="Résultats de LOI.POISSON.N pour x = 2 : 0,2240 et 0,2678" loading="lazy"/> </div>
         <p>En admettant qu'il y ait 3 % de produit défectueux dans le lot, quelle est la probabilité d'observer au plus 3 produits défectueux dans un échantillon n=100 ?</p>
         <p><strong class="text-orange">Question n°3</strong> : dans un échantillon avec n=60 ? </p>
-        <div class="text-center"> <img src="img/qualite/controle/poisson8.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/></div>
+        <div class="text-center"> <img src="img/qualite/controle/poisson8.png"  class="img-fluid img-thumbnail" alt="Saisie de la formule LOI.POISSON.N dans Excel" loading="lazy"/></div>
         <p>Voici le résultat obtenu pour les 2 situations : </p>
-        <div class="text-center"><img src="img/qualite/controle/poisson9.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"><img src="img/qualite/controle/poisson9.png"  class="img-fluid img-thumbnail" alt="Résultats de LOI.POISSON.N pour x = 3 : 0,2240 et 0,1607" loading="lazy"/> </div>
         <h2>Comparaison des probabilités d'acceptation des lois Binomiale et de Poisson </h2>
         <h3>Comparaison des valeurs </h3>
         <h4>Exemple </h4>
@@ -580,22 +580,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
           Les probabilités calculées avec la loi binomiale et la loi de Poisson sont placées l'une à côté de l'autre.
           Dans la première ligne de la première colonne, on lit que dans l'échantillon de 20 pièces nous avons 54 % de chance de trouver 0 produit non-conformes.
           Dans la seconde ligne de la première colonne, on lit que dans l'échantillon de 20 pièces nous avons 33% de chance de trouver 0 produit non-conformes. </p>
-        <div class="text-center"> <img src="img/qualite/controle/comparaison-loi.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/comparaison-loi.png"  class="img-fluid img-thumbnail" alt="Tableau comparant les lois binomiale et de Poisson pour des échantillons de 20, 50, 80 et 100" loading="lazy"/> </div>
         <h4>Calcul des probabilités avec Excel</h4>
         <p>Les illustrations ci-dessous montrent comment le calcul sous Excel a été réalisé. </p>
-        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi4.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi4.png"  class="img-fluid img-thumbnail" alt="Pour n = 20 et p = 0,03 : 0,544 avec la loi binomiale, 0,549 avec la loi de Poisson" loading="lazy"/> </div>
         <p>Les deux premières valeurs du tableau s'obtienne avec les formules de la loi normale et la loi de poisson.  On remarquera que les paramètres utilisés diffèrent.</p>
         <div class="row text-center">
-          <div class="col-6"> <img src="img/qualite/controle/comparaisonloi2.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
-          <div class="col-6"> <img src="img/qualite/controle/comparaisonloi3.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+          <div class="col-6"> <img src="img/qualite/controle/comparaisonloi2.png"  class="img-fluid img-thumbnail" alt="Saisie de LOI.BINOMIALE.N dans le tableau de comparaison" loading="lazy"/> </div>
+          <div class="col-6"> <img src="img/qualite/controle/comparaisonloi3.png"  class="img-fluid img-thumbnail" alt="Saisie de LOI.POISSON.N dans le tableau de comparaison" loading="lazy"/> </div>
         </div>
         <h4>Probabilités cumulées</h4>
         <p>Il est également possible de calculer les probabilités cumulées pour chaque valeur correspondante de d. En supposant que les lots sont acceptables si les échantillons prélevés contiennent au plus le nombre de défectueux indiqué en première colonne, nous obtenons le tableau ci-après : </p>
-        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi5.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi5.png"  class="img-fluid img-thumbnail" alt="Tableau comparant les probabilités cumulées des lois binomiale et de Poisson" loading="lazy"/> </div>
         <p>Dans ce nouveau tableau les probabilités sont cumulés.  C'est-à-dire que, par exemple, pour le calcul de la probabilité, on fera la somme de  0,5438 + 0,3364 ce qui est égale à 0,8802. À mesure que la taille de l'échantillon augmente les probabilités d'acceptation selon la loi de Poisson s'approche de plus en plus de celle obtenue avec la loi binomiale. La loi de Poisson donne donc une bonne approximation lorsque la taille de l'échantillon dépasse 20.</p>
         <p><br>
           Dans Excel, le calcul est très simple, il suffit juste de modifier le dernier paramètre par VRAI au lieu de FAUX. </p>
-        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi6.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/comparaisonloi6.png"  class="img-fluid img-thumbnail" alt="Saisie de LOI.BINOMIALE.N en mode cumulé dans Excel" loading="lazy"/> </div>
         <p>Cela fonctionne aussi bien pour la loi binomiale que pour la loi de Poisson car le paramètre cumulatif est présent dans les deux fonctions.</p>
         <h2> Le plan d'échantillonnage simple</h2>
         <p>Un plan d'échantillonnage simple est caractérisé par deux nombres : </p>
@@ -628,13 +628,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         </div>
         <h4>Exemple</h4>
         <p>On décide de prendre pour exemple les contexte suivant : Le responsable du contrôle qualité à réception reçoit un lot de taille 5000 dans lequel il prélève un échantillon de 80 pièces et sur lequel on applique une limite d'acceptation à 2. </p>
-        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite3.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite3.png"  class="img-fluid img-thumbnail" alt="Plan d'échantillonnage : lot de 5000, échantillon de 80, acceptation jusqu'à 2 défauts, refus au-delà" loading="lazy"/> </div>
         <p>La probabilité d'acceptation dépend de la qualité effective du lot qui le reçoit. La courbe d'efficacité expliquée ci-dessous permet de faire le lien entre ces deux paramètres. </p>
         <h5>Tableau d'efficacité</h5>
-        <div class="text-center"> <img src="img/qualite/controle/courbe-efficacite.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/courbe-efficacite.png"  class="img-fluid img-thumbnail" alt="Tableau de la probabilité d'acceptation Pa selon la proportion de défauts p" loading="lazy"/> </div>
         <p>La probabilité d'acceptation dépend de la qualité effective du lot qu'il reçoit. La courbe d'efficacité expliquée ci-dessous permet de faire le lien entre ces deux paramètres. </p>
         <h5>Courbe</h5>
-        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite2.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite2.png"  class="img-fluid img-thumbnail" alt="Courbe d'efficacité : la probabilité d'acceptation baisse quand la proportion de défauts augmente" loading="lazy"/> </div>
         <p>Le tracé de la courbe d'efficacité nous indique la variation de la probabilité d'acceptation d'un lot en fonction de sa qualité effective. </p>
         <p>La courbe ci-dessus nous permet de faire les constats suivants</p>
         <p>Les lots comprenant 2 % de pièces non-conformes sont acceptés 78 fois sur cent Pa = 0,78 en moyenne. <br>
@@ -644,11 +644,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
         <p> La courbe d'efficacité d'un plan d'échantillonnage simple dépend de n de c </p>
         <h5> Effets de la variation de N sur la courbe d'efficacité. </h5>
         <p>Pour une même valeur de <strong class="text-orange">c, </strong>plus la valeur de <strong class="text-orange">n </strong>est élevée plus la courbe d'efficacité décroît rapidement donnant ainsi une meilleure sélectivité  au contrôle. Il est toutefois accompagné d'un coût de contrôle plus élevé. </p>
-        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite4.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite4.png"  class="img-fluid img-thumbnail" alt="Courbes d'efficacité pour n = 80, 200 et 500 : plus l'échantillon est grand, plus la courbe est raide" loading="lazy"/> </div>
         <h5>Effet de la variation de c sur la courbe d'efficacité. </h5>
         <p>Pour une même taille d'échantillon, une diminution du critère d'acceptation rend la courbe plus discriminatoire. <br>
           La courbe d'efficacité devient alors moins aplatie indiquant un contrôle plus sévère. </p>
-        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite5.png"  class="img-fluid img-thumbnail" alt="Responsive image" loading="lazy"/> </div>
+        <div class="text-center"> <img src="img/qualite/controle/courbeefficacite5.png"  class="img-fluid img-thumbnail" alt="Courbes d'efficacité pour c = 4, 2 et 1 : plus c est petit, plus la courbe se décale vers la gauche" loading="lazy"/> </div>
         <h6>Courbe d'efficacité idéale</h6>
         <p>La courbe d'efficacité idéale est celle qui donne une discrimination parfaite entre les bons lots et les mauvais lots.
           Imaginons une situation où il est accepté uniquement les lots ayant moins de 5 % de produit non-conformes. La courbe idéale est une courbe pour laquelle la probabilité d'acceptation est de 100 % des lots compris entre 0 et 5% de produit non-conforme et  une probabilité d'acceptation de 0 % des lots ayant plus de 5 % de produits non-conforme. Pour obtenir une telle courbe, il est nécessaire de faire un contrôle de 100 % des effectifs. </p>
