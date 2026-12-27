@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation SPC - Analyse de Capabilité</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <script src="https://unpkg.com/recharts/umd/Recharts.js"></script>
+
+    <script src="https://unpkg.com/lucide-react/dist/lucide-react.min.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Animation personnalisée pour le mandrin */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- ADAPTATION DES IMPORTS POUR LE FICHIER HTML ---
+        // Au lieu de 'import ... from ...', on récupère les objets globaux chargés par les scripts ci-dessus.
+        
+        const { useState, useEffect, useRef, useMemo } = React;
+        
+        // Récupération des icônes Lucide
+        const { Play, Pause, RotateCcw, Package, Info, Calculator, Clock, CheckCircle, XCircle, AlertTriangle, FastForward, Percent } = lucideReact;
+        
+        // Récupération des composants Recharts
+        const { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, ReferenceArea, ResponsiveContainer, ComposedChart, Area, Scatter, Customized } = Recharts;
+
+        // --- DÉBUT DU CODE UTILISATEUR ---
+
+        // --- UTILITAIRES MATHÉMATIQUES ---
+
+        const generateNormal = (mean, stdDev) => {
+            let u = 0, v = 0;
+            while (u === 0) u = Math.random();
+            while (v === 0) v = Math.random();
+            const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+            return mean + z * stdDev;
+        };
+
+        // Fonction d'erreur (approximation pour CDF Normale)
+        const erf = (x) => {
+            const a1 =  0.254829592;
+            const a2 = -0.284496736;
+            const a3 =  1.421413741;
+            const a4 = -1.453152027;
+            const a5 =  1.061405429;
+            const p  =  0.3275911;
+
+            const sign = (x < 0) ? -1 : 1;
+            x = Math.abs(x);
+
+            const t = 1.0 / (1.0 + p * x);
+            const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+
+            return sign * y;
+        };
+
+        // Cumulative Distribution Function (CDF) Loi Normale Standard
+        const normalCDF = (x, mean, stdDev) => {
+            return 0.5 * (1 + erf((x - mean) / (stdDev * Math.sqrt(2))));
+        };
+
+        // Constantes pour n=3
+        const D2_FACTOR = 1.693; // Pour estimer Sigma
+        const D4_FACTOR = 2.574; // Pour UCL Range (n=3)
+        const A2_FACTOR = 1.023; // Pour UCL/LCL X-bar (n=3)
+
+        // Calcul Médiane
+        const calculateMedian = (values) => {
+            if (values.length === 0) return 0;
+            const sorted = [...values].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        };
+
+        // Fonction de formatage de l'heure
+        const formatTimeAxis = (lotId) => {
+            const startHour = 8;
+            const minutesPerLot = 15;
+            const totalMinutes = lotId * minutesPerLot;
+            const hour = startHour + Math.floor(totalMinutes / 60);
+            const minute = totalMinutes % 60;
+            return `${hour}h${minute.toString().padStart(2, '0')}`;
+        };
+
+        // Génération des données pour l'histogramme
+        const prepareHistogramData = (data, usl, lsl, mean, stdDev) => {
+            if (data.length < 5) return [];
+
+            const values = data.map(d => d.value);
+            const min = Math.min(...values, lsl - (usl-lsl)*0.2);
+            const max = Math.max(...values, usl + (usl-lsl)*0.2);
+            
+            const binCount = 20; // Plus de finesse
+            const binWidth = (max - min) / binCount;
+            const histogramData = [];
+
+            for (let i = 0; i < binCount; i++) {
+                const binStart = min + i * binWidth;
+                const binEnd = binStart + binWidth;
+                const binMid = (binStart + binEnd) / 2;
+                
+                const count = values.filter(v => v >= binStart && v < binEnd).length;
+                
+                // Calcul pour la courbe de Gauss (hauteur relative)
+                const pdf = (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((binMid - mean) / stdDev, 2));
+                const gaussValue = pdf * values.length * binWidth;
+
+                histogramData.push({
+                    bin: parseFloat(binMid.toFixed(3)),
+                    count: count,
+                    gauss: gaussValue
+                });
+            }
+            return histogramData;
+        };
+
+        // --- COMPOSANTS UI ---
+
+        const Card = ({ children, title, className = "" }) => (
+            <div className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden ${className}`}>
+                {title && <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 font-semibold text-slate-700 flex items-center gap-2">{title}</div>}
+                <div className="p-4">{children}</div>
+            </div>
+        );
+
+        const StatRow = ({ label, value, unit = "", highlight = false }) => (
+            <div className={`flex justify-between items-center py-1 border-b border-slate-100 last:border-0 ${highlight ? 'bg-yellow-50 -mx-1 px-1 rounded' : ''}`}>
+                <span className="text-slate-500 text-sm">{label}</span>
+                <span className={`font-mono font-medium ${highlight ? 'text-red-600 font-bold' : 'text-slate-700'}`}>{typeof value === 'number' ? value.toFixed(3) : value} {unit}</span>
+            </div>
+        );
+
+        const KPICard = ({ label, value, subtext, status = "neutral", tooltip, type = "standard" }) => {
+            const colors = {
+                neutral: "text-slate-800",
+                success: "text-green-600",
+                warning: "text-amber-600",
+                danger: "text-red-600",
+            };
+            const bgColors = {
+                standard: "bg-slate-50 border-slate-200",
+                shortTerm: "bg-blue-50 border-blue-200",
+                longTerm: "bg-purple-50 border-purple-200",
+                defect: "bg-red-50 border-red-200"
+            };
+            return (
+                <div className={`${bgColors[type] || bgColors.standard} p-3 rounded-lg border flex flex-col items-center justify-center relative group min-h-[90px]`}>
+                    <div className="text-[10px] uppercase tracking-wider mb-1 flex items-center gap-1 text-slate-500 font-semibold">
+                        {label}
+                        {tooltip && <Info size={12} className="cursor-help" />}
+                    </div>
+                    <div className={`text-2xl font-bold ${colors[status]}`}>{value}</div>
+                    {subtext && <div className="text-xs text-slate-400 mt-1 text-center">{subtext}</div>}
+                    {tooltip && (
+                        <div className="absolute bottom-full mb-2 hidden group-hover:block w-56 bg-slate-800 text-white text-xs p-2 rounded z-20 text-center shadow-lg">
+                            {tooltip}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // --- VISUALISATION PIÈCE & TOUR (SVG) ---
+
+        const LatheAnimation = ({ animatingPiece, speed }) => {
+            return (
+                <div className="w-full h-40 bg-slate-800 rounded-lg relative overflow-hidden border-2 border-slate-700 flex items-center">
+                    <div className="absolute inset-0 opacity-10" style={{backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '20px 20px'}}></div>
+                    <div className="absolute left-0 h-32 w-24 bg-slate-600 flex items-center justify-center border-r-4 border-slate-900 z-10 shadow-xl">
+                        <div className={`w-20 h-24 border-4 border-dashed border-slate-400 rounded-sm ${animatingPiece ? 'animate-spin-slow' : ''}`} style={{animationDuration: '3s'}}></div>
+                        <span className="absolute text-slate-300 text-xs font-bold transform -rotate-90">MANDRIN</span>
+                    </div>
+                    <div className="absolute left-24 h-12 bg-gradient-to-b from-yellow-700 via-yellow-600 to-yellow-800 w-32 z-0"></div>
+                    <div className="absolute left-24 flex items-center z-0">
+                        <div className="h-12 w-8 bg-gradient-to-b from-yellow-700 via-yellow-600 to-yellow-800 border-r border-yellow-900"></div>
+                        <div className={`relative flex items-center transition-all duration-500 ease-out ${animatingPiece ? 'translate-x-32 opacity-0 delay-300' : 'translate-x-0 opacity-100 duration-0'}`}>
+                            <div className="h-14 w-10 bg-gradient-to-b from-yellow-300 via-yellow-100 to-yellow-400 border border-yellow-600 rounded-sm shadow-sm flex items-center justify-center">
+                               <span className="text-[8px] text-yellow-800 font-mono font-bold">L2</span>
+                            </div>
+                            <div className="h-8 w-16 bg-gradient-to-b from-yellow-400 via-yellow-200 to-yellow-500 border-y border-r border-yellow-600 rounded-r-sm flex items-center justify-center relative">
+                                {animatingPiece && (
+                                     <span className="absolute -top-6 text-xs font-bold text-yellow-400 bg-slate-900/80 px-1 rounded shadow whitespace-nowrap">
+                                        L1: {animatingPiece.value.toFixed(3)}
+                                     </span>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div 
+                        className={`absolute left-[220px] top-0 w-4 bg-gray-700 border-2 border-gray-900 rounded-b shadow-lg z-20 transition-all duration-300 ease-in-out`}
+                        style={{
+                            height: animatingPiece ? '60%' : '10%',
+                            transform: animatingPiece ? 'translateY(0)' : 'translateY(-10px)'
+                        }}
+                    >
+                        <div className="absolute bottom-1 left-1 right-1 h-3 bg-yellow-600"></div>
+                    </div>
+                    {animatingPiece && (
+                         <div className="absolute left-[220px] top-1/2 w-4 h-4 z-30">
+                             <div className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></div>
+                         </div>
+                    )}
+                    <div className="absolute right-4 flex flex-col items-center">
+                        <div className="text-xs text-slate-400 mb-2">Convoyeur</div>
+                        {animatingPiece ? (
+                            animatingPiece.isConform ? 
+                            <CheckCircle className="text-green-500 w-8 h-8 animate-bounce delay-500" /> : 
+                            <XCircle className="text-red-500 w-8 h-8 animate-pulse delay-500" />
+                        ) : (
+                            <div className="w-8 h-8 border-2 border-slate-700 rounded-full border-dashed opacity-20"></div>
+                        )}
+                    </div>
+                    {animatingPiece && animatingPiece.batchId && (
+                        <div className="absolute bottom-2 right-2 text-xs bg-slate-900 text-white px-2 py-1 rounded">
+                            Prélèvement {formatTimeAxis(animatingPiece.batchId)} - Pc {animatingPiece.indexInBatch}/3
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // --- COMPOSANT GAUSSIEN X-BARRE (PETIT VIOLON) ---
+        const GaussianOverlay = (props) => {
+            const { xAxis, yAxis, data } = props;
+            if (!xAxis || !yAxis || !data) return null;
+
+            return (
+                <g className="gaussian-layer">
+                    {data.map((entry, index) => {
+                        if (!entry.mean || !entry.sigmaEstimate || entry.sigmaEstimate === 0) return null;
+                        if (entry.id > 30) return null;
+
+                        const cx = xAxis.scale(entry.id);
+                        const sigma = entry.sigmaEstimate;
+                        const widthPixels = 30; // Un peu moins large
+                        let pathD = `M ${cx} ${yAxis.scale(entry.mean - 3 * sigma)}`;
+                        
+                        for (let i = -3; i <= 3; i += 0.5) {
+                            const yVal = entry.mean + i * sigma;
+                            const yPx = yAxis.scale(yVal);
+                            const density = Math.exp(-0.5 * i * i); 
+                            const xOffset = density * widthPixels;
+                            pathD += ` L ${cx + xOffset} ${yPx}`;
+                        }
+                        for (let i = 3; i >= -3; i -= 0.5) {
+                            const yVal = entry.mean + i * sigma;
+                            const yPx = yAxis.scale(yVal);
+                            const density = Math.exp(-0.5 * i * i); 
+                            const xOffset = -density * widthPixels; 
+                            pathD += ` L ${cx + xOffset} ${yPx}`;
+                        }
+                        pathD += " Z";
+                        return (
+                            <path key={`gauss-${index}`} d={pathD} fill="#8b5cf6" fillOpacity={0.2} stroke="#8b5cf6" strokeWidth={1} strokeOpacity={0.5} />
+                        );
+                    })}
+                </g>
+            );
+        };
+
+        // --- COMPOSANT GAUSSIEN COLORÉ POUR DISTRIBUTION (VERT/ROUGE) ---
+        const ColoredGaussianCurve = (props) => {
+            const { xAxis, yAxis, width, height, data, lsl, usl, mean, stdDev } = props;
+            if (!xAxis || !yAxis || !data || !stdDev) return null;
+
+            // On va tracer la courbe complète point par point
+            const maxFreq = Math.max(...data.map(d => d.count), 1);
+            
+            // On génère un path SVG continu
+            const points = [];
+            const step = (usl - lsl) / 50; // Résolution
+            const startX = Math.min(...data.map(d=>d.bin));
+            const endX = Math.max(...data.map(d=>d.bin));
+            
+            const xMin = startX - 3 * step;
+            const xMax = endX + 3 * step;
+
+            // Fonction locale pour avoir Y en pixels
+            const getY = (xVal) => {
+                const pdf = (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((xVal - mean) / stdDev, 2));
+                const binWidth = data[1] ? data[1].bin - data[0].bin : 0.1;
+                const scaleFactor = props.totalCount * binWidth; 
+                const yVal = pdf * scaleFactor;
+                return yAxis.scale(yVal);
+            };
+
+            // Construction des zones
+            // 1. Queue Gauche ( < LSL ) -> Rouge
+            let pathRedLeft = `M ${xAxis.scale(xMin)} ${yAxis.scale(0)}`;
+            for (let x = xMin; x <= lsl; x += (lsl-xMin)/10) {
+                pathRedLeft += ` L ${xAxis.scale(x)} ${getY(x)}`;
+            }
+            pathRedLeft += ` L ${xAxis.scale(lsl)} ${yAxis.scale(0)} Z`;
+
+            // 2. Zone Verte ( LSL -> USL ) -> Vert
+            let pathGreen = `M ${xAxis.scale(lsl)} ${yAxis.scale(0)}`;
+            for (let x = lsl; x <= usl; x += (usl-lsl)/20) {
+                pathGreen += ` L ${xAxis.scale(x)} ${getY(x)}`;
+            }
+            pathGreen += ` L ${xAxis.scale(usl)} ${yAxis.scale(0)} Z`;
+
+            // 3. Queue Droite ( > USL ) -> Rouge
+            let pathRedRight = `M ${xAxis.scale(usl)} ${yAxis.scale(0)}`;
+            for (let x = usl; x <= xMax; x += (xMax-usl)/10) {
+                pathRedRight += ` L ${xAxis.scale(x)} ${getY(x)}`;
+            }
+            pathRedRight += ` L ${xAxis.scale(xMax)} ${yAxis.scale(0)} Z`;
+
+            return (
+                <g>
+                    <path d={pathRedLeft} fill="#ef4444" fillOpacity={0.4} stroke="#ef4444" strokeWidth={1} />
+                    <path d={pathGreen} fill="#22c55e" fillOpacity={0.3} stroke="#22c55e" strokeWidth={2} />
+                    <path d={pathRedRight} fill="#ef4444" fillOpacity={0.4} stroke="#ef4444" strokeWidth={1} />
+                </g>
+            );
+        };
+
+        // --- APPLICATION PRINCIPALE ---
+
+        function App() {
+            const [params, setParams] = useState({
+                target: 1.000, tolerance: 0.050, processSigma: 0.020, // Sigma un peu plus grand pour voir des rebuts par défaut
+                meanOffset: 0.000, driftPerPiece: 0.000, speed: 400, 
+            });
+
+            const [data, setData] = useState([]);
+            const [batches, setBatches] = useState([]);
+            const [isRunning, setIsRunning] = useState(false);
+            const [totalProduced, setTotalProduced] = useState(0);
+            const [accumulatedDrift, setAccumulatedDrift] = useState(0);
+            const [animatingPiece, setAnimatingPiece] = useState(null);
+            
+            const productionQueue = useRef([]);
+            const isProcessingQueue = useRef(false);
+            const pendingBatchesQueue = useRef([]);
+
+            const USL = params.target + params.tolerance;
+            const LSL = params.target - params.tolerance;
+
+            // --- MOTEUR DE PRODUCTION ---
+            const generatePieceData = (batchId, indexInBatch) => {
+                const effectiveMean = params.target + params.meanOffset + accumulatedDrift;
+                const value = generateNormal(effectiveMean, params.processSigma);
+                const isConform = value >= LSL && value <= USL;
+                
+                setAccumulatedDrift(prev => prev + params.driftPerPiece);
+                
+                return {
+                id: totalProduced + 1 + (productionQueue.current.length),
+                value: parseFloat(value.toFixed(3)),
+                timestamp: new Date().toLocaleTimeString(),
+                isConform,
+                batchId,
+                indexInBatch
+                };
+            };
+
+            const processQueue = () => {
+                if (isProcessingQueue.current || productionQueue.current.length === 0) {
+                    if (productionQueue.current.length === 0) setIsRunning(false);
+                    return;
+                }
+                
+                isProcessingQueue.current = true;
+                const currentPiece = productionQueue.current.shift();
+                
+                setAnimatingPiece(currentPiece);
+                setTotalProduced(prev => prev + 1);
+
+                setTimeout(() => {
+                    setData(prev => [...prev, currentPiece]);
+                    
+                    if (currentPiece.indexInBatch === 3) {
+                        if (pendingBatchesQueue.current.length > 0) {
+                            const nextBatch = pendingBatchesQueue.current.shift();
+                            if (nextBatch.id === currentPiece.batchId) {
+                                setBatches(prev => [...prev, nextBatch]);
+                            }
+                        } else {
+                            setBatches(prev => { return [...prev]; });
+                        }
+                    }
+                    
+                    setAnimatingPiece(null);
+                    isProcessingQueue.current = false;
+                    
+                    if (productionQueue.current.length > 0) {
+                        setTimeout(processQueue, 50);
+                    }
+                }, params.speed * 0.8);
+            };
+
+            const runFullSimulation = () => {
+                if (batches.length >= 30) return;
+
+                setIsRunning(true);
+                let currentDrift = accumulatedDrift;
+                let currentTotal = totalProduced + productionQueue.current.length;
+                
+                const startBatchId = batches.length + 1;
+                const countToMake = 30 - batches.length;
+                
+                for (let i = 0; i < countToMake; i++) {
+                    const batchId = startBatchId + i;
+                    const batchPieces = [];
+                    const batchValues = [];
+
+                    for (let j = 1; j <= 3; j++) {
+                        const effectiveMean = params.target + params.meanOffset + currentDrift;
+                        const value = generateNormal(effectiveMean, params.processSigma);
+                        const isConform = value >= LSL && value <= USL;
+                        currentDrift += params.driftPerPiece; 
+
+                        const piece = {
+                            id: currentTotal + (i * 3) + j,
+                            value: parseFloat(value.toFixed(3)),
+                            timestamp: new Date().toLocaleTimeString(),
+                            isConform,
+                            batchId,
+                            indexInBatch: j
+                        };
+                        
+                        batchPieces.push(piece);
+                        batchValues.push(piece.value);
+                        productionQueue.current.push(piece);
+                    }
+
+                    const mean = batchValues.reduce((a,b)=>a+b,0)/3;
+                    const range = Math.max(...batchValues) - Math.min(...batchValues);
+                    const sigmaEstimate = range / D2_FACTOR; 
+                    const sorted = [...batchValues].sort((a,b) => a-b);
+                    const median = sorted[1]; 
+
+                    pendingBatchesQueue.current.push({ 
+                        id: batchId, 
+                        timestamp: batchPieces[0].timestamp,
+                        values: batchValues,
+                        v1: batchPieces[0].value,
+                        v2: batchPieces[1].value,
+                        v3: batchPieces[2].value,
+                        mean: mean,
+                        median: median,
+                        range: range,
+                        sigmaEstimate: sigmaEstimate
+                    });
+                }
+
+                setAccumulatedDrift(currentDrift);
+                if (!isProcessingQueue.current) {
+                    processQueue();
+                }
+            };
+
+            const triggerBatchSample = () => {
+                if (batches.length >= 30) return;
+
+                const batchId = batches.length + 1;
+                const p1 = generatePieceData(batchId, 1);
+                const p2 = generatePieceData(batchId, 2);
+                const p3 = generatePieceData(batchId, 3);
+
+                const values = [p1.value, p2.value, p3.value];
+                const mean = values.reduce((a,b)=>a+b,0)/3;
+                const range = Math.max(...values) - Math.min(...values);
+                const sigmaEstimate = range / D2_FACTOR; 
+                
+                const sorted = [...values].sort((a,b) => a-b);
+                const median = sorted[1]; 
+
+                setBatches(prev => [...prev, { 
+                    id: batchId, 
+                    timestamp: p1.timestamp,
+                    values: values,
+                    v1: p1.value,
+                    v2: p2.value,
+                    v3: p3.value,
+                    mean: mean,
+                    median: median,
+                    range: range,
+                    sigmaEstimate: sigmaEstimate
+                }]);
+                
+                productionQueue.current.push(p1, p2, p3);
+                processQueue();
+            };
+
+            // --- STATISTIQUES AVEC REBUTS ---
+            const stats = useMemo(() => {
+                if (data.length < 2) return { 
+                    mean: 0, median: 0, range: 0, stdDevOverall: 0, stdDevWithin: 0, 
+                    cp: 0, cpk: 0, pp: 0, ppk: 0, count: 0, avgRange: 0,
+                    pctBelowLSL: 0, pctAboveUSL: 0, pctTotalNOK: 0
+                };
+
+                const allValues = data.map(d => d.value);
+                const n = allValues.length;
+                const mean = allValues.reduce((a, b) => a + b, 0) / n;
+                const median = calculateMedian(allValues);
+                const range = Math.max(...allValues) - Math.min(...allValues);
+
+                const variance = allValues.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1);
+                const stdDevOverall = Math.sqrt(variance);
+
+                const pp = (USL - LSL) / (6 * stdDevOverall);
+                const ppu = (USL - mean) / (3 * stdDevOverall);
+                const ppl = (mean - LSL) / (3 * stdDevOverall);
+                const ppk = Math.min(ppu, ppl);
+
+                let stdDevWithin = 0;
+                let cp = 0;
+                let cpk = 0;
+                let avgRange = 0;
+
+                if (batches.length > 0) {
+                    const ranges = batches.map(b => Math.max(...b.values) - Math.min(...b.values));
+                    const rBar = ranges.reduce((a, b) => a + b, 0) / ranges.length;
+                    avgRange = rBar;
+                    stdDevWithin = rBar / D2_FACTOR;
+
+                    if (stdDevWithin > 0) {
+                        cp = (USL - LSL) / (6 * stdDevWithin);
+                        const cpu = (USL - mean) / (3 * stdDevWithin);
+                        const cpl = (mean - LSL) / (3 * stdDevWithin);
+                        cpk = Math.min(cpu, cpl);
+                    }
+                }
+
+                // CALCUL DES POURCENTAGES DE REBUTS THEORIQUES (Population Gaussienne)
+                const probBelow = normalCDF(LSL, mean, stdDevOverall);
+                const probAbove = 1 - normalCDF(USL, mean, stdDevOverall);
+                
+                const pctBelowLSL = probBelow * 100;
+                const pctAboveUSL = probAbove * 100;
+                const pctTotalNOK = pctBelowLSL + pctAboveUSL;
+
+                return { 
+                    mean, median, range, stdDevOverall, stdDevWithin, 
+                    cp, cpk, pp, ppk, count: n, avgRange,
+                    pctBelowLSL, pctAboveUSL, pctTotalNOK
+                };
+            }, [data, batches, USL, LSL]);
+
+            const histoData = useMemo(() => prepareHistogramData(data, USL, LSL, stats.mean, stats.stdDevOverall), [data, USL, LSL, stats.mean, stats.stdDevOverall]);
+
+            // LIMITES DE CONTROLE CALCULEES
+            const rChartUCL = stats.avgRange * D4_FACTOR;
+            const xChartUCL = stats.mean + A2_FACTOR * stats.avgRange;
+            const xChartLCL = stats.mean - A2_FACTOR * stats.avgRange;
+
+            const handleReset = () => {
+                setIsRunning(false);
+                setData([]);
+                setBatches([]);
+                setTotalProduced(0);
+                setAccumulatedDrift(0);
+                productionQueue.current = [];
+                pendingBatchesQueue.current = [];
+                isProcessingQueue.current = false;
+                setAnimatingPiece(null);
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-100 p-4 font-sans text-slate-800">
+                <div className="max-w-7xl mx-auto space-y-4">
+                    
+                    {/* HEADER */}
+                    <header className="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div className="flex items-center gap-3">
+                        <div className="bg-blue-600 p-2 rounded-lg text-white">
+                        <Calculator size={24} />
+                        </div>
+                        <div>
+                        <h1 className="text-xl font-bold text-slate-800">Analyse Capabilité (X̄ / R)</h1>
+                        <p className="text-sm text-slate-500">Prélèvements tous les 15 min (n=3) | Calcul Cp/Cpk et Rebuts Théoriques</p>
+                        </div>
+                    </div>
+                    <div className="flex gap-4 items-center">
+                        <div className="bg-slate-100 px-3 py-1 rounded text-xs font-mono text-slate-500 border border-slate-200">
+                            <span className="text-red-500 font-bold mr-2">USL: {USL.toFixed(3)}</span> 
+                            <span className="text-green-600 font-bold mr-2">Cible: {params.target.toFixed(3)}</span> 
+                            <span className="text-red-500 font-bold">LSL: {LSL.toFixed(3)}</span>
+                        </div>
+                    </div>
+                    </header>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    
+                    {/* GAUCHE */}
+                    <div className="lg:col-span-3 space-y-4">
+                        <Card title="Paramètres Procédé">
+                        <div className="space-y-4 text-sm">
+                            <div>
+                            <label className="block font-medium mb-1 text-slate-600">Cible (mm)</label>
+                            <input type="number" step="0.001" value={params.target} onChange={(e) => setParams({...params, target: parseFloat(e.target.value)})} className="w-full border rounded p-2" />
+                            </div>
+                            <div>
+                            <label className="block font-medium mb-1 text-slate-600">Tolérance (+/- mm)</label>
+                            <input type="number" step="0.001" value={params.tolerance} onChange={(e) => setParams({...params, tolerance: parseFloat(e.target.value)})} className="w-full border rounded p-2" />
+                            </div>
+                            
+                            <hr className="border-slate-100"/>
+                            
+                            <div>
+                            <div className="flex justify-between items-end mb-1">
+                                <label className="block font-medium text-slate-600">Centrage</label>
+                                <span className={`text-xs font-bold px-1 rounded ${params.meanOffset !== 0 ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'}`}>
+                                    {params.meanOffset > 0 ? '+' : ''}{params.meanOffset.toFixed(3)}
+                                </span>
+                            </div>
+                            <input type="range" min="-0.1" max="0.1" step="0.005" value={params.meanOffset} onChange={(e) => setParams({...params, meanOffset: parseFloat(e.target.value)})} className="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600" />
+                            <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-1 select-none">
+                                <span>-0.1</span><span>-0.05</span><span>0</span><span>+0.05</span><span>+0.1</span>
+                            </div>
+                            </div>
+
+                            <div>
+                            <div className="flex justify-between items-end mb-1">
+                                <label className="block font-medium text-slate-600">Dispersion (Sigma)</label>
+                                <span className="text-xs font-bold px-1 rounded bg-slate-100 text-slate-700">
+                                    σ = {params.processSigma.toFixed(3)}
+                                </span>
+                            </div>
+                            <input type="range" min="0.001" max="0.05" step="0.001" value={params.processSigma} onChange={(e) => setParams({...params, processSigma: parseFloat(e.target.value)})} className="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600" />
+                            <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-1 select-none">
+                                <span>0.001</span><span>0.01</span><span>0.02</span><span>0.03</span><span>0.04</span><span>0.05</span>
+                            </div>
+                            </div>
+                        </div>
+                        </Card>
+
+                        <Card title="Prélèvements">
+                        <button 
+                            onClick={triggerBatchSample}
+                            disabled={isRunning || isProcessingQueue.current || batches.length >= 30}
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg flex items-center justify-center font-bold mb-2 transition disabled:opacity-50"
+                        >
+                            <Package size={18} className="mr-2" /> 
+                            {batches.length >= 30 ? "Terminé (30/30)" : "1 Lot (3 pcs)"}
+                        </button>
+                        
+                        <button 
+                            onClick={runFullSimulation}
+                            disabled={batches.length >= 30 || isRunning}
