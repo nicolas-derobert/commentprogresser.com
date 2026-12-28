@@ -61,12 +61,11 @@
 <ul>
 <li>La dispersion du processus qui est égale à <strong>6σ</strong></li>
 <li>L’intervalle de tolérance <strong>IT</strong> de la caractéristique</li></ul>
-<figure> <img src="img/qualite/msp/msp1.jpg" alt="Formule calcule capabilité" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/capabilite-formule-sigma.png" alt="C = intervalle de tolérance / dispersion = IT / 6σ" loading="lazy" width="470" height="120"> </figure>
 <p>Dans la mesure où la capabilité est calculée à partir d’un échantillon, nous devons utiliser l'<a href="statistique-parametre-statistiques-moyenne-mediane-etendue-ecart-type.html#estimateurecarttype">écart-type estimé</a> désigné par <strong>s</strong>. La formule sera donc&nbsp;:</p>
-<figure> <img src="img/qualite/msp/msp2.jpg" alt="Formule calcule capabilité avec écart-type estimé
-" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/capabilite-formule-s.png" alt="C = intervalle de tolérance / dispersion = IT / 6s" loading="lazy" width="470" height="120"> </figure>
 <p>La capabilité du processus de fabrication pourra alors être calculée avec la formule suivante&nbsp;:</p>
-<figure> <img src="img/qualite/msp/msp2.jpg" alt="Responsive image" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/capabilite-formule-s.png" alt="C = intervalle de tolérance / dispersion = IT / 6s" loading="lazy" width="470" height="120"> </figure>
 <p>Les indicateurs de capabilité sont le <strong>Cp</strong> et le <strong>Cpk</strong></p>
 <h3>La capabilité notée Cp</h3>
 <figure> <img src="img/qualite/msp/msp8.png" alt="Formule calcule capabilité Cp
@@ -76,20 +75,18 @@
 <p>Dans la représentation ci-dessus on peut clairement indiquer que le processus de fabrication est <strong>capable.</strong></p>
 <h3>La capabilité notée Cpk</h3>
 <p>Cet indicateur mesure le décentrage par rapport à la moyenne.</p>
-<figure> <img src="img/qualite/msp/msp9.png" alt="Formule calcule capabilité Cpk" loading="lazy"> </figure>
-<figure> <img src="img/qualite/msp/msp10.png" alt="Formule calcule capabilité Cpk - tolérance la plus proche" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/cpk-definition.png" alt="Cpk = distance entre la moyenne et la tolérance la plus proche / demi-dispersion" loading="lazy" width="640" height="120"> </figure>
+<figure> <img src="img/qualite/msp/cpk-formule.png" alt="Cpk = min (Ts − x̄ ; x̄ − Ti) / 3s" loading="lazy" width="400" height="120"> </figure>
 <p>Autrement dit, il existe deux cas possibles et donc deux calculs possibles pour le Cpk</p>
 <ul>
 <li><strong> cas n°1</strong>: la moyenne est plus proche de la tolérance supérieure.</li></ul>
-<figure> <img src="img/qualite/msp/msp15.jpg" alt="Capabilité Cpk - tolérance la plus proche supérieure" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/cpk-moyenne-proche-tolerance-superieure.png" alt="Courbe de Gauss dont la moyenne est plus proche de la tolérance supérieure Ts" loading="lazy" width="700" height="385"> </figure>
 <p>Dans ce cas, le calcul sera&nbsp;:</p>
-<figure> <img src="img/qualite/msp/msp13.png" alt="Capabilité Cpk - tolérance la plus proche supérieure -
-calcul" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/cpk-calcul-tolerance-superieure.png" alt="Cpk = (Ts − x̄) / 3s" loading="lazy" width="250" height="120"> </figure>
 <p><strong> cas n°2</strong>&nbsp;: la moyenne est plus proche de la tolérance inférieure.</p>
-<figure> <img src="img/qualite/msp/msp16.jpg" alt="Capabilité Cpk - Capabilité Cpk - tolérance la plus proche inférieure
-" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/cpk-moyenne-proche-tolerance-inferieure.png" alt="Courbe de Gauss dont la moyenne est plus proche de la tolérance inférieure Ti" loading="lazy" width="700" height="385"> </figure>
 <p>Dans ce cas, le calcul sera&nbsp;:</p>
-<figure> <img src="img/qualite/msp/msp14.png" alt="Formule Capabilité Cpk - tolérance la plus proche inférieure" loading="lazy"> </figure>
+<figure> <img src="img/qualite/msp/cpk-calcul-tolerance-inferieure.png" alt="Cpk = (x̄ − Ti) / 3s" loading="lazy" width="250" height="120"> </figure>
 <p>L’évaluation de la qualité se fait sur un échantillon, à partir duquel on va estimer le niveau de qualité moyen d’une production.</p>
 <div class="sources">
 <aside class="livre">
