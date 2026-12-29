@@ -8,6 +8,15 @@ if(burger)burger.addEventListener('click',function(){var o=menu.classList.toggle
 d.addEventListener('click',function(e){if(!e.target.closest('.tete'))ferme()});
 d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var b=bs.filter(function(x){return x.getAttribute('aria-expanded')==='true'})[0];if(b){ferme();b.focus()}else if(menu&&menu.classList.contains('ouvert')){burger.click();burger.focus()}});
 
+// onglets d'une fiche : #onglet, ou #titre situé dans un onglet
+var no=d.querySelector('.onglets');
+if(no){var lo=[].slice.call(no.querySelectorAll('a')),pans=[].slice.call(d.querySelectorAll('.pan')),duo=d.querySelector('.duo');
+var ouvre=function(id){var p=d.getElementById(id);if(!p||pans.indexOf(p)<0)p=pans[0];pans.forEach(function(x){x.hidden=x!==p});duo.hidden=p.hasAttribute('data-large');lo.forEach(function(a){if(a.hash==='#'+p.id){a.setAttribute('aria-current','true');no.scrollLeft=a.offsetLeft-no.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});return p};
+var route=function(debut){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}var e=h&&d.getElementById(h),p=e&&e.closest('.pan');ouvre(p?p.id:'');if(e&&p!==e&&p)e.scrollIntoView();else if(!debut||(p&&h)){var y=no.parentNode.getBoundingClientRect().top+scrollY;if(scrollY>y||(p&&debut))scrollTo({top:y-1,behavior:'instant'})}};
+lo.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);route()})});
+d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.hash)setTimeout(route,0)});
+addEventListener('hashchange',function(){route()});addEventListener('popstate',function(){route()});route(true)}
+
 // page « Toutes les fiches »
 var q=d.getElementById('q');
 if(q){var net=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
