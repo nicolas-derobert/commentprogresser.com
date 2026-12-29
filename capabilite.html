@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css?v=6">
-<link rel="stylesheet" href="css/capabilite.css">
-<script src="js/capabilite.js" defer></script>
+<link rel="stylesheet" href="css/capabilite.css?v=2">
+<script src="js/capabilite.js?v=2" defer></script>
 <script src="js/site.js?v=3" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-MBNV45C"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GT-MBNV45C');
@@ -40,14 +40,20 @@
 </header>
 <main id="contenu">
 <div class="cadre tetiere"><nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="./#outils">Outils en ligne</a></li><li>Simulateur de capabilité</li></ol></nav>
-<h1>Analyse Capabilité (<span class="moy">X</span> / R)</h1>
-<dl class="reperes"><div><dt>Prélèvements</dt><dd>3 pièces toutes les 15 min</dd></div><div><dt>LSL</dt><dd id="lsl"></dd></div><div><dt>Cible</dt><dd id="cib"></dd></div><div><dt>USL</dt><dd id="usl"></dd></div></dl></div>
-<noscript><p class="cadre">Activez JavaScript dans votre navigateur pour utiliser ce simulateur.</p></noscript>
-<div class="cadre"><section class="poste" aria-label="Atelier simulé">
+<div class="haut"><div><h1>Analyse Capabilité (<span class="moy">X</span> / R)</h1>
+<dl class="reperes"><div><dt>Prélèvements</dt><dd>3 pièces toutes les 15 min</dd></div><div><dt>LSL</dt><dd id="lsl"></dd></div><div><dt>Cible</dt><dd id="cib"></dd></div><div><dt>USL</dt><dd id="usl"></dd></div></dl>
+<noscript><p>Activez JavaScript dans votre navigateur pour utiliser ce simulateur.</p></noscript>
+<section class="poste" aria-label="Atelier simulé">
 <div class="scene" id="scene"></div>
 <div class="pupitre"><div class="actions"><button type="button" class="btn plein" id="un">Produire 1 lot</button><button type="button" class="btn" id="tous">Aller jusqu’à 30 lots</button><button type="button" class="btn" id="pause" disabled>Pause</button><button type="button" class="btn" id="zero" disabled>Recommencer</button></div><p class="etat"><span id="e1">Machine à l’arrêt</span><span id="e2"></span></p></div>
 <p class="muet" id="dit" role="status"></p>
 </section>
+</div>
+<aside class="expl" aria-labelledby="ex-t"><h2 id="ex-t">Ce qui se passe</h2>
+<ol id="ex"><li><b>La machine usine</b><span id="x1"></span></li><li><b>Le capteur mesure</b><span id="x2"></span></li><li><b>Le tri sépare</b><span id="x3"></span></li><li><b>Le calcul suit le procédé</b><span id="x4"></span></li></ol>
+<p class="bilan" id="ex-b"></p></aside>
+</div></div>
+<div class="cadre">
 <div class="sim">
 <section class="regl2"><h2>Réglages du procédé</h2>
 <div class="graphe" id="ga"></div><p class="prev" id="prev"></p>
@@ -62,7 +68,7 @@
 <p class="aide">Cp et Cpk : dispersion à court terme, estimée avec les étendues. Pp et Ppk : dispersion de toutes les pièces. Capable à partir de 1,33, non capable en dessous de 1. <a href="qualite-assurance-msp-capabilite.html">Lire la fiche Capabilité</a></p>
 <figure><figcaption>Carte des moyennes (mm)<span id="gx-l"></span></figcaption><div class="graphe" id="gx"></div><ul class="legende"><li><i class="r"></i>Moyenne du lot</li><li><i class="r h"></i>Hors limites de contrôle</li><li><i class="v"></i>Dispersion estimée du lot</li><li><i class="li"></i>LSC et LIC : limites de contrôle</li></ul></figure>
 <figure><figcaption>Carte des étendues (mm)<span id="gr-l"></span></figcaption><div class="graphe" id="gr"></div></figure>
-<figure><figcaption>Distribution des pièces<span id="gh-l"></span></figcaption><div class="graphe" id="gh"></div><ul class="legende"><li><i></i>Dans la tolérance</li><li><i class="h"></i>Hors tolérance</li><li><i class="c"></i>Courbe de Gauss</li><li><i class="q"></i>Rebuts théoriques</li></ul></figure>
+<figure><figcaption>Distribution des pièces<span id="gh-l"></span></figcaption><div class="graphe" id="gh"></div><ul class="legende"><li><i></i>Dans la tolérance</li><li><i class="ro"></i>Hors tolérance</li><li><i class="c"></i>Courbe de Gauss</li><li><i class="q"></i>Rebuts théoriques</li></ul></figure>
 <section><h2>Statistiques</h2><dl class="vals"><div><dt>Pièces mesurées</dt><dd id="v-n">–</dd></div><div><dt>Pièces hors tolérance</dt><dd id="v-r">–</dd></div><div><dt>Moyenne (mm)</dt><dd id="v-m">–</dd></div><div><dt>Médiane (mm)</dt><dd id="v-med">–</dd></div><div><dt>Étendue totale (mm)</dt><dd id="v-et">–</dd></div><div><dt>Étendue moyenne (mm)</dt><dd id="v-rb">–</dd></div><div><dt>Sigma court terme</dt><dd id="v-sw">–</dd></div><div><dt>Sigma global</dt><dd id="v-so">–</dd></div><div><dt>Rebuts sous LSL</dt><dd id="v-b">–</dd></div><div><dt>Rebuts au-dessus de USL</dt><dd id="v-h">–</dd></div></dl></section>
 <details><summary>Voir les mesures de chaque lot</summary><div class="tab"><table><thead><tr><th scope="col">Heure</th><th scope="col">Pièce 1</th><th scope="col">Pièce 2</th><th scope="col">Pièce 3</th><th scope="col">Moyenne</th><th scope="col">Étendue</th></tr></thead><tbody id="lignes"></tbody></table></div></details>
 </div></div>

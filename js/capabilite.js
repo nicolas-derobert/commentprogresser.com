@@ -36,7 +36,7 @@ function classes(vals,u,l){const it=u-l,a=Math.min(l-it*.2,...vals),z=Math.max(u
  vals.forEach(v=>{let i=Math.floor((v-l)/w+1e-7);if(Math.abs(v-u)<1e-7)i=Math.ceil((u-l)/w-1e-7)-1;c[borne(i,i0,i1-1)-i0].n++});return{c,w}}
 function histo(el,S){const W=el.clientWidth,H=el.clientHeight,G=36,Dr=10,h=32,b=H-30,{u,l}=lim(),{c,w}=classes(data,u,l),a=c[0].a,z=c[c.length-1].b,
  g=v=>S&&S.so?Math.exp(-.5*((v-S.m)/S.so)**2)/(S.so*Math.sqrt(2*Math.PI))*S.n*w:0,top=Math.max(4,...c.map(q=>q.n),S?g(S.m):0)*1.08,x=v=>G+(v-a)/(z-a)*(W-G-Dr),y=n=>b-n/top*(b-h),st=Math.max(1,pas(0,top,4));
- let s=`<defs><linearGradient id="hb" x2="0" y2="1"><stop stop-color="#5BA0CE"/><stop offset="1" stop-color="#1D5F8E"/></linearGradient><linearGradient id="ho" x2="0" y2="1"><stop stop-color="#F08A45"/><stop offset="1" stop-color="#BF4A00"/></linearGradient></defs>`+R('z2',x(l),h-6,x(u)-x(l),b-h+6);
+ let s=`<defs><linearGradient id="hb" x2="0" y2="1"><stop stop-color="#5BA0CE"/><stop offset="1" stop-color="#1D5F8E"/></linearGradient><linearGradient id="ho" x2="0" y2="1"><stop stop-color="#E0605A"/><stop offset="1" stop-color="#B71C1C"/></linearGradient></defs>`+R('z2',x(l),h-6,x(u)-x(l),b-h+6);
  for(let n=0;n<=top;n+=st)s+=L(n?'g-gr':'g-ax',G,y(n),W-Dr,y(n))+T(G-8,y(n)+5,Math.round(n),'end');
  const sx=pas(a,z,W<520?3:7),dx=Math.max(2,Math.ceil(-Math.log10(sx)-EPS));for(let v=Math.ceil(a/sx-EPS)*sx;v<=z+EPS;v+=sx)if(x(v)>G+14&&x(v)<W-20)s+=T(x(v),H-4,f(v,dx),'middle');
  c.forEach(q=>{if(!q.n)return;const X=x(q.a)+1,B=Math.max(1,x(q.b)-x(q.a)-2),Y=y(q.n),r=Math.min(4,B/2,b-Y),hors=q.b<=l+EPS||q.a>=u-EPS;s+=`<path fill="url(#${hors?'ho':'hb'})" d="M${X} ${b}V${Y+r}q0 ${-r} ${r} ${-r}h${B-2*r}q${r} 0 ${r} ${r}V${b}Z"/>`});
@@ -49,7 +49,7 @@ function histo(el,S){const W=el.clientWidth,H=el.clientHeight,G=36,Dr=10,h=32,b=
 // aperçu du réglage, avant toute production
 function apercu(){const el=$('ga'),W=el.clientWidth,H=el.clientHeight,b=H-6,h=24,m=P.cible+P.centre,D=Math.max(P.tol*1.5,Math.abs(P.centre)+3.2*P.sigma),a=P.cible-D,z=P.cible+D,{u,l}=lim(),x=v=>(v-a)/(z-a)*W,y=v=>b-Math.exp(-.5*((v-m)/P.sigma)**2)*(b-h-6),
  tr=(p,q)=>{const d=[];for(let i=0;i<=90;i++){const t=p+(q-p)*i/90;d.push(x(t).toFixed(1)+' '+y(t).toFixed(1))}return`M${x(p)} ${b}L${d.join('L')}L${x(q)} ${b}Z`};
- let s=R('z2',x(l),h-4,x(u)-x(l),b-h+4)+`<path fill="#2571A5" d="${tr(l,u)}"/><path fill="#D35400" d="${tr(a,l)}"/><path fill="#D35400" d="${tr(u,z)}"/>`+L('g-ax',0,b,W,b)+L('g-lim',x(l),h-6,x(l),b)+L('g-lim',x(u),h-6,x(u),b)+L('g-moy',x(P.cible),h-6,x(P.cible),b)+T(x(l),14,'LSL','middle','fort')+T(x(u),14,'USL','middle','fort')+T(x(P.cible),14,'Cible','middle','fort');
+ let s=R('z2',x(l),h-4,x(u)-x(l),b-h+4)+`<path fill="#2571A5" d="${tr(l,u)}"/><path fill="#C62828" d="${tr(a,l)}"/><path fill="#C62828" d="${tr(u,z)}"/>`+L('g-ax',0,b,W,b)+L('g-lim',x(l),h-6,x(l),b)+L('g-lim',x(u),h-6,x(u),b)+L('g-moy',x(P.cible),h-6,x(P.cible),b)+T(x(l),14,'LSL','middle','fort')+T(x(u),14,'USL','middle','fort')+T(x(P.cible),14,'Cible','middle','fort');
  svg(el,W,H,s,'Dispersion attendue avec ces réglages');const cp=P.tol/(3*P.sigma),ck=(P.tol-Math.abs(P.centre))/(3*P.sigma);$('prev').textContent=`Réglage : Cp ${f(cp,2)}, Cpk ${f(ck,2)}`}
 // cadrans
 const pt=(v,r)=>{const t=Math.PI*(1-borne(v,0,2)/2);return(80+r*Math.cos(t)).toFixed(1)+' '+(78-r*Math.sin(t)).toFixed(1)},arc=(a,b,c)=>`<path d="M${pt(a,62)}A62 62 0 0 1 ${pt(b,62)}" fill="none" stroke="${c}" stroke-width="15"/>`;
@@ -58,13 +58,23 @@ $('nok-g').innerHTML=`<svg viewBox="0 0 160 90" aria-hidden="true">${Array.from(
 const niveau=v=>!isFinite(v)?'En attente':v>=1.33?'Capable':v>=1?'Limite':'Non capable';
 function lecture(S){if(!S||!lots.length)return'Réglez le procédé, puis produisez un premier lot.';const n=lots.length,peu=n<10?` Cette estimation repose sur ${n} lot${n>1?'s':''} seulement.`:'';let t;
  if(S.cpk>=1.33)t='Le procédé est capable.';else if(S.cp>=1.33)t=`La dispersion convient, mais le procédé est décentré de ${f(Math.abs(S.m-P.cible))} mm. Recentrez-le.`;else if(S.cp>=1)t=S.cp-S.cpk>.15?'La dispersion est à la limite et le procédé est décentré. Recentrez-le d’abord.':'Le procédé est à la limite. Réduisez la dispersion.';else t='La dispersion est trop grande pour cette tolérance. Un recentrage ne suffira pas.';return t+peu}
+// bloc « Ce qui se passe »
+const ligne=(i,t,m)=>{const e=$(i);if(e.innerHTML!==t)e.innerHTML=t;e.className=m?'mal':''},etapes=a=>{[...$('ex').children].forEach((e,i)=>e.classList.toggle('actif',a.includes(i+1)))};
+function explique(S){const k=lim(),v=data[data.length-1],l=lots[lots.length-1],o=v==null||ok(v),nr=data.filter(x=>!ok(x)).length,n=data.length;
+ ligne('x1',`Un axe après l’autre. Moyenne visée ${f(P.cible+P.centre)} mm, sigma ${f(P.sigma)} mm.`);
+ ligne('x2',v==null?'Chaque axe passe sous le capteur.':`Dernier axe : ${f(v)} mm.`);
+ ligne('x3',v==null?`De ${f(k.l)} à ${f(k.u)} mm : bac bleu. Sinon : bac rouge.`:o?`Entre ${f(k.l)} et ${f(k.u)} mm : bac bleu.`:`${v>k.u?'Au-dessus de '+f(k.u):'En dessous de '+f(k.l)} mm : bac rouge.`,!o);
+ ligne('x4',l?`Moyenne du lot <span class="moy">X</span> : ${f(l.m)} mm.<br>Étendue du lot R : ${f(l.r)} mm.`:'Trois axes font un lot : une moyenne <span class="moy">X</span> et une étendue R.');
+ let t;if(!n)t='Produisez un lot pour commencer.';else if(!nr)t=`<b>Aucun rebut sur ${n} pièces.</b> ${S&&S.cpk>=1.33?'La marge est confortable des deux côtés.':'La marge reste faible : un rebut peut arriver.'}`;
+ else{const dec=S&&S.cp-S.cpk>.15;t=`<b>${nr} rebut${nr>1?'s':''} sur ${n} pièces.</b> ${S&&S.cp>=1.33?(dec?'Le procédé est décalé par rapport à la cible.':'Des pièces produites avec un ancien réglage comptent encore.'):dec?'Les pièces varient trop et le procédé est décalé.':'Les pièces varient trop pour cette tolérance.'}`}
+ ligne('ex-b',t,nr)}
 function rendu(){const k=lim(),S=calcul(data,lots,k.u,k.l),fini=lots.length>=MAX,on=!!prod;
  $('usl').textContent=f(k.u);$('lsl').textContent=f(k.l);$('cib').textContent=f(P.cible);const lc=lecture(S);if($('lect').textContent!==lc)$('lect').textContent=lc;
  for(const i of['cp','cpk','pp','ppk']){const v=S?S[i]:NaN,e=$(i+'t');$(i).textContent=f(v,2);e.textContent=niveau(v);e.className=!isFinite(v)?'':v>=1.33?'bon':v<1?'mal':'';document.querySelector(`[data-cad=${i}] .aig`).style.transform=`rotate(${isFinite(v)?borne(v,0,2)*90:0}deg)`}
- const nk=S?S.bas+S.haut:NaN;$('nok').textContent=S?f(nk,2)+' %':'–';$('nokt').textContent=S?`${Math.round(nk*100).toLocaleString('fr-FR')} sur 10 000`:'En attente';const nb=S?Math.round(nk):0;cases.forEach((c,i)=>c.setAttribute('fill',!S?'#DCE6ED':i<nb?'#D35400':'#8FBCDA'));
+ const nk=S?S.bas+S.haut:NaN;$('nok').textContent=S?f(nk,2)+' %':'–';$('nokt').textContent=S?`${Math.round(nk*100).toLocaleString('fr-FR')} sur 10 000`:'En attente';const nb=S?Math.round(nk):0;cases.forEach((c,i)=>c.setAttribute('fill',!S?'#DCE6ED':i<nb?'#C62828':'#8FBCDA'));
  const nr=data.filter(v=>!ok(v)).length,V=[['v-n',data.length],['v-r',nr],['v-m',S&&f(S.m)],['v-med',S&&f(S.med)],['v-et',S&&f(S.et)],['v-rb',S&&f(S.rb)],['v-sw',S&&f(S.sw,4)],['v-so',S&&f(S.so,4)],['v-b',S&&f(S.bas,2)+' %'],['v-h',S&&f(S.haut,2)+' %']];V.forEach(q=>{$(q[0]).textContent=q[1]==null||q[1]===false?'–':q[1]});
  $('un').disabled=$('tous').disabled=on||fini;$('un').textContent=fini?'30 lots produits':'Produire 1 lot';$('pause').disabled=!on;$('pause').textContent=on&&prod.pause?'Reprendre':'Pause';$('zero').disabled=!data.length&&!on;
- carte($('gx'),true,S);carte($('gr'),false,S);histo($('gh'),S);dir('gh-l',data.length?`${nr} pièce${nr>1?'s':''} hors tolérance sur ${data.length}`:'',nr);
+ explique(S);carte($('gx'),true,S);carte($('gr'),false,S);histo($('gh'),S);dir('gh-l',data.length?`${nr} pièce${nr>1?'s':''} hors tolérance sur ${data.length}`:'',nr);
  $('lignes').innerHTML=lots.map(l=>`<tr><td>${heure(l.id)}</td>${l.v.map(v=>`<td${ok(v)?'':' class="mal"'}>${f(v)}${ok(v)?'':' (hors tolérance)'}</td>`).join('')}<td>${f(l.m)}</td><td>${f(l.r)}</td></tr>`).join('')||'<tr><td colspan="6">Aucun prélèvement pour l’instant.</td></tr>'}
 // atelier animé
 $('scene').innerHTML=`<svg id="sc" viewBox="0 -14 1180 354" aria-hidden="true"><defs>
@@ -72,6 +82,7 @@ $('scene').innerHTML=`<svg id="sc" viewBox="0 -14 1180 354" aria-hidden="true"><
 <linearGradient id="sol" x2="0" y2="1"><stop stop-color="#A9BAC7"/><stop offset="1" stop-color="#C6D3DC"/></linearGradient>
 <linearGradient id="tole" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDF2F6"/><stop offset="1" stop-color="#CBD7E0"/></linearGradient>
 <linearGradient id="bleu" x2="0" y2="1"><stop stop-color="#3B86BA"/><stop offset="1" stop-color="#174F78"/></linearGradient>
+<linearGradient id="rouge" x2="0" y2="1"><stop stop-color="#DB3A34"/><stop offset="1" stop-color="#A31515"/></linearGradient>
 <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#E27A32"/><stop offset="1" stop-color="#B84700"/></linearGradient>
 <linearGradient id="acier" x2="0" y2="1"><stop stop-color="#5C6B78"/><stop offset=".22" stop-color="#D9E2E9"/><stop offset=".36" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#8797A4"/><stop offset="1" stop-color="#3C4954"/></linearGradient>
 <linearGradient id="brut" x2="0" y2="1"><stop stop-color="#5B4220"/><stop offset=".3" stop-color="#C39A58"/><stop offset=".7" stop-color="#8E6A33"/><stop offset="1" stop-color="#4A3415"/></linearGradient>
@@ -92,8 +103,8 @@ $('scene').innerHTML=`<svg id="sc" viewBox="0 -14 1180 354" aria-hidden="true"><
 <g id="vol"></g>
 <g id="palp"><rect x="645" y="150" width="12" height="26" fill="url(#acier)"/><circle cx="651" cy="178" r="4.5" fill="#D35400"/></g><rect x="610" y="126" width="82" height="34" rx="5" fill="url(#bleu)"/><path d="M618 133h66" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
 <rect x="554" y="16" width="194" height="100" rx="8" fill="#22384A"/><rect x="561" y="23" width="180" height="86" rx="4" fill="#0D1C29"/><text id="lu" x="700" y="62" text-anchor="end" font-size="35" fill="#fff">–</text><text x="706" y="62" font-size="15" fill="#B9CAD7">mm</text><path d="M575 91H727" stroke="#55707F" stroke-width="3" stroke-linecap="round"/><path d="M613 91H689" stroke="#6BA6CE" stroke-width="7"/><path d="M613 82v18M689 82v18M651 85v12" stroke="#fff" stroke-width="2"/><path id="cur" d="M0 88l-7-11h14z" fill="#fff" transform="translate(651)"/>
-<path d="M892 280H1148L1144 318H896z" fill="url(#bleu)"/><path d="M886 222h12v62h-12zM1142 222h12v62h-12z" fill="url(#bleu)"/><text x="1020" y="306" text-anchor="middle" fill="#fff" font-size="19" id="nc">Conformes 0</text>
-<path d="M716 262H864V296H716z" fill="#4F2205"/><g id="tas2"></g><g id="vol2"></g><path d="M716 290H864L860 326H720z" fill="url(#orange)"/><path d="M711 260h10v34h-10zM859 260h10v34h-10z" fill="url(#orange)"/><text x="790" y="315" text-anchor="middle" fill="#fff" font-size="19" id="nr">Rebuts 0</text>
+<path d="M892 280H1148L1144 318H896z" fill="url(#bleu)"/><path d="M886 222h12v62h-12zM1142 222h12v62h-12z" fill="url(#bleu)"/><text x="1020" y="306" text-anchor="middle" fill="#fff" font-size="22" id="nc">Conformes 0</text>
+<path d="M716 262H864V296H716z" fill="#4A0D0D"/><g id="tas2"></g><g id="vol2"></g><path d="M716 290H864L860 326H720z" fill="url(#rouge)"/><path d="M711 260h10v34h-10zM859 260h10v34h-10z" fill="url(#rouge)"/><text x="790" y="315" text-anchor="middle" fill="#fff" font-size="22" id="nr">Rebuts 0</text>
 <g><rect x="414" y="10" width="14" height="28" rx="3" fill="#8797A4"/><rect id="f1" x="411" y="0" width="20" height="13" rx="3" fill="#8A5A3C"/><rect id="f2" x="411" y="13" width="20" height="13" fill="#4E6E60"/></g>
 <rect x="28" y="34" width="440" height="274" rx="10" fill="url(#tole)" stroke="#9FB3C3"/><path d="M28 258H468V298a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="url(#bleu)"/><path d="M40 268H456" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><path d="M354 46V250" stroke="#B4C4D0" stroke-width="2"/><path d="M456 196h12v36h-12z" fill="#2B3B48"/>
 <rect x="56" y="64" width="294" height="182" rx="9" fill="#8FA3B3"/><rect x="66" y="74" width="274" height="162" rx="4" fill="url(#nuit)"/>
@@ -109,7 +120,7 @@ const sc=$('sc'),pos=(e,x,y,s=1,r=0)=>e.setAttribute('transform',`translate(${x.
 const vol=neuf($('vol'),14,['use',{href:'#axe',visibility:'hidden'}]),vol2=neuf($('vol2'),6,['use',{href:'#axe',visibility:'hidden'}]),mors=neuf($('mors'),3,['rect',{x:150,width:26,rx:2}]),rain=neuf($('rain'),3,['rect',{x:112,width:34,rx:1}]),cop=neuf($('copeaux'),12,['path',{d:'M-5 0q5-8 9 0t-4 5'}]);
 let th=0,cam=0,vue=0,dernier=0,raf=0;
 function tasser(){const p=(g,n,x0,pasx,parL,y0,py,e)=>{let s='';for(let i=0;i<n;i++)s+=`<use href="#axe" transform="translate(${x0+(i%parL)*pasx+(Math.floor(i/parL)%2)*8} ${y0-Math.floor(i/parL)*py}) scale(${e})"/>`;$(g).innerHTML=s};p('tas',Math.min(stock[0],12),929,58,4,269,17,.8);p('tas2',Math.min(stock[1],4),762,46,2,283,12,.62);$('nc').textContent='Conformes '+stock[0];$('nr').textContent='Rebuts '+stock[1]}
-function afficher(v,on){$('lu').textContent=v==null?'–':f(v);const o=v==null||ok(v);$('lu').setAttribute('fill',o?'#fff':'#FF9B5C');$('cur').setAttribute('transform',`translate(${v==null?651:651+borne((v-P.cible)/P.tol,-2,2)*38})`);$('cur').setAttribute('fill',o?'#fff':'#FF9B5C')}
+function afficher(v,on){$('lu').textContent=v==null?'–':f(v);const o=v==null||ok(v);$('lu').setAttribute('fill',o?'#fff':'#FF7B73');$('cur').setAttribute('transform',`translate(${v==null?651:651+borne((v-P.cible)/P.tol,-2,2)*38})`);$('cur').setAttribute('fill',o?'#fff':'#FF7B73')}
 function tourner(u,on){// u : avancement de l'usinage, 0 à 1
  for(let k=0;k<3;k++){const t=th+k*2.094,s=Math.sin(t),c=Math.cos(t),h=6+14*Math.abs(c);mors[k].setAttribute('y',(155+36*s-h/2).toFixed(1));mors[k].setAttribute('height',h.toFixed(1));mors[k].setAttribute('opacity',c>-.25?1:0);const hr=1+9*Math.max(0,c);rain[k].setAttribute('y',(155+48*s-hr/2).toFixed(1));rain[k].setAttribute('height',hr.toFixed(1));rain[k].setAttribute('opacity',c>0?1:0)}
  const coupe=u>.12&&u<.86,x=u<.12?330-22*(u/.12):u<.86?308-112*(u-.12)/.74:196+134*(u-.86)/.14,ra=v=>v>276?10:v>236?15:21,y=u<.12?155-60+50*(u/.12):u<.86?155-ra(x):134-39*Math.min(1,(u-.86)/.05);
@@ -119,17 +130,17 @@ function tourner(u,on){// u : avancement de l'usinage, 0 à 1
 function chemin(t,bon){// t : trajet de la pièce après la machine, 0 à 1
  if(t<.4)return[430+221*t/.4,206,.95,0];if(t<.54)return[651,206,.95,0];if(t<.74)return[651+139*(t-.54)/.2,206,.95,0];
  if(!bon){const p=borne((t-.76)/.2,0,1);return[790,206+76*p*p,.95-.2*p,0]}if(t<.86)return[790+78*(t-.74)/.12,206,.95,0];const p=(t-.86)/.14;return[868+72*p,206+62*p*p,.95-.15*p,38*p*(1-p)*4*.6]}
-function image(ts){raf=0;const dt=Math.min(60,ts-(dernier||ts));dernier=ts;let suivi=null,palp=0,ver=0,u=0,usine=false;let iv=0,ir=0;
+function image(ts){raf=0;const dt=Math.min(60,ts-(dernier||ts));dernier=ts;let suivi=null,palp=0,ver=0,u=0,usine=false;let iv=0,ir=0;const act=[];
  if(prod&&!prod.pause){prod.t+=dt;th+=dt*.021}
- if(prod){const{C,D,t,l}=prod;const k=Math.floor(t/C);usine=k<l.length;const Cv=C<500?700:C;u=usine?(t%Cv)/Cv:0;
+ if(prod){const{C,D,t,l}=prod;const k=Math.floor(t/C);usine=k<l.length;if(usine)act.push(1);if(lots.length&&prod.lu&&t-prod.lu<1500)act.push(4);const Cv=C<500?700:C;u=usine?(t%Cv)/Cv:0;
   for(let i=prod.i0;i<l.length;i++){const o=l[i],a=(t-(i+1)*C)/D;if(a<0){if(!suivi&&t>=i*C)suivi=[200];break}
-   if(a>=.47&&!o.lu){o.lu=1;mesurer(o)}
+   if(a>=.47&&!o.lu){o.lu=1;mesurer(o);if(o.j===3)prod.lu=t}
    if(a>=1){if(!o.fini){o.fini=1;stock[ok(o.v)?0:1]++;tasser()}if(i===prod.i0)prod.i0++;continue}
-   const bon=ok(o.v),c=chemin(a,bon),e=!bon&&a>.76?vol2[ir++]:vol[iv++];if(!suivi)suivi=c;if(e){e.setAttribute('visibility','visible');pos(e,...c)}
+   act.push(a<.54?2:3);const bon=ok(o.v),c=chemin(a,bon),e=!bon&&a>.76?vol2[ir++]:vol[iv++];if(!suivi)suivi=c;if(e){e.setAttribute('visibility','visible');pos(e,...c)}
    if(a>.4&&a<.54)palp=Math.max(palp,Math.sin((a-.4)/.14*Math.PI));if(!bon&&a>.74&&a<.9)ver=Math.max(ver,Math.sin((a-.74)/.16*Math.PI))}
   $('bande').setAttribute('stroke-dashoffset',(-t*(C<500?.3:.11)%20).toFixed(1));$('hr').textContent=heure(l[Math.min(k,l.length-1)].id);$('av').setAttribute('width',(58*Math.min(1,t/(l.length*C))).toFixed(1))}
  for(;iv<vol.length;iv++)vol[iv].setAttribute('visibility','hidden');for(;ir<vol2.length;ir++)vol2[ir].setAttribute('visibility','hidden');
- $('palp').setAttribute('transform',`translate(0 ${(12*palp).toFixed(1)})`);$('verin').setAttribute('transform',`translate(0 ${(24*ver).toFixed(1)})`);tourner(u,usine&&!prod.pause);
+ etapes(prod&&!prod.pause?act:[]);$('palp').setAttribute('transform',`translate(0 ${(12*palp).toFixed(1)})`);$('verin').setAttribute('transform',`translate(0 ${(24*ver).toFixed(1)})`);tourner(u,usine&&!prod.pause);
  $('f2').setAttribute('fill',prod&&!prod.pause?'#3FBF82':'#4E6E60');$('f1').setAttribute('fill',prod&&prod.pause?'#FF8A3D':'#8A5A3C');
  const cible=!suivi?cam:prod.C<500?651-vue/2:suivi[0]-vue/2;cam+=(borne(cible,0,1180-vue)-cam)*(dt?.09:0);cam=borne(cam,0,1180-vue);sc.setAttribute('viewBox',`${cam.toFixed(1)} -14 ${vue.toFixed(0)} 354`);
  if(prod&&prod.i0>=prod.l.length)finir();if(prod&&!prod.pause)raf=requestAnimationFrame(image)}
@@ -147,7 +158,7 @@ const cas=b=>{const[s,o]=b.dataset.cas.split(' ').map(Number);return[borne(Math.
 document.querySelectorAll('[data-cas]').forEach(b=>b.onclick=()=>{const[s,o]=cas(b);$('p-s').value=s;$('p-o').value=o;lire()});
 for(const i of['p-c','p-t','p-o','p-s'])$(i).addEventListener('input',lire);$('un').onclick=()=>produire(1);$('tous').onclick=()=>produire(MAX);$('zero').onclick=zero;$('pause').onclick=()=>{if(!prod)return;prod.pause=!prod.pause;rendu();lancer()};
 for(const i of['gx','gr','gh']){const g=$(i),b=document.createElement('div');b.className='bulle';b.hidden=true;g.parentNode.appendChild(b);g.addEventListener('pointermove',e=>{const t=e.target.getAttribute&&e.target.getAttribute('data-t');if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false;const r=g.parentNode.getBoundingClientRect();let x=e.clientX-r.left+14;if(x+b.offsetWidth>r.width)x=Math.max(0,x-b.offsetWidth-28);b.style.left=x+'px';b.style.top=e.clientY-r.top-b.offsetHeight-10+'px'});g.addEventListener('pointerleave',()=>{b.hidden=true})}
-const taille=()=>{const w=$('scene').clientWidth;if(!w)return;vue=Math.min(1180,Math.max(400,w*1.25));lire();lancer()};let w0=0;new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==w0){w0=w;taille()}}).observe($('scene'));
+const taille=()=>{const w=$('scene').clientWidth;if(!w)return;vue=w>=620?1180:Math.max(400,w*1.25);lire();lancer()};let w0=0;new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==w0){w0=w;taille()}}).observe($('scene'));
 // à l'ouverture, huit lots sont déjà produits
 {let v;for(let i=1;i<=8;i++)for(let j=1;j<=3;j++){v=+normale(P.cible+P.centre,P.sigma).toFixed(3);mesurer({id:i,j,v},true);stock[ok(v)?0:1]++}tasser();afficher(v);$('hr').textContent=heure(8);$('e1').textContent='Machine à l’arrêt, 8 lots produits'}
 window.capa={calcul,lot,classes,cdf,produire,avance:ms=>{for(let i=0;i<ms;i+=16){if(raf)cancelAnimationFrame(raf);dernier=dernier||1;image(dernier+16)}},etat:()=>({lots,data,stock,prod})};
