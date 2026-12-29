@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/capabilite.css?v=3">
-<script src="js/capabilite.js?v=3" defer></script>
+<link rel="stylesheet" href="css/capabilite.css?v=4">
+<script src="js/capabilite.js?v=4" defer></script>
 <script src="js/site.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-MBNV45C"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GT-MBNV45C');
@@ -44,8 +44,9 @@
 <dl class="reperes"><div><dt>Prélèvements</dt><dd id="r-p">3 pièces sur 50, toutes les 15 min</dd></div><div><dt>LSL</dt><dd id="lsl"></dd></div><div><dt>Cible</dt><dd id="cib"></dd></div><div><dt>USL</dt><dd id="usl"></dd></div></dl>
 <noscript><p>Activez JavaScript dans votre navigateur pour utiliser ce simulateur.</p></noscript>
 <section class="poste" aria-label="Atelier simulé">
+<div class="pupitre"><div class="tailles"><div><label for="p-b">Nombre de lots</label><input type="number" id="p-b" min="1" max="10" step="1" value="10" inputmode="numeric" autocomplete="off" aria-describedby="err-l"></div><div><label for="p-l">Taille du lot</label><input type="number" id="p-l" min="2" max="100" step="1" value="50" inputmode="numeric" autocomplete="off" aria-describedby="err-l"></div><div><label for="p-n">Taille du prélèvement</label><input type="number" id="p-n" min="2" max="10" step="1" value="3" inputmode="numeric" autocomplete="off" aria-describedby="err-l"></div><p id="err-l" role="alert"></p></div><div class="actions"><button type="button" class="btn plein" id="un">Produire 1 lot</button><button type="button" class="btn" id="tous">Terminer les 10 lots</button><button type="button" class="btn" id="pause" disabled>Pause</button><button type="button" class="btn" id="zero" disabled>Recommencer</button></div><p class="etat"><span id="e1">Machine à l’arrêt</span><span id="e2"></span></p></div>
 <div class="scene" id="scene"></div>
-<div class="pupitre"><div class="tailles"><label for="p-l">Taille du lot</label><input type="number" id="p-l" min="2" max="500" step="1" value="50" inputmode="numeric" autocomplete="off" aria-describedby="err-l"><label for="p-n">Taille du prélèvement</label><input type="number" id="p-n" min="2" max="10" step="1" value="3" inputmode="numeric" autocomplete="off" aria-describedby="err-l"><p id="err-l" role="alert"></p></div><div class="actions"><button type="button" class="btn plein" id="un">Produire 1 lot</button><button type="button" class="btn" id="tous">Aller jusqu’à 30 lots</button><button type="button" class="btn" id="pause" disabled>Pause</button><button type="button" class="btn" id="zero" disabled>Recommencer</button></div><p class="etat"><span id="e1">Machine à l’arrêt</span><span id="e2"></span></p></div>
+<div class="aire"><ul class="bacs" id="bacs" tabindex="0" aria-label="Un bac par lot"></ul><ul class="legende"><li><i class="b-m"></i>Mesurée</li><li><i class="b-n"></i>Non mesurée</li><li><i class="b-r"></i>Rebut retiré</li></ul></div>
 <p class="muet" id="dit" role="status"></p>
 </section>
 </div>
