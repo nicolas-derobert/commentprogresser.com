@@ -47,3 +47,4 @@
 @media(max-width:600px){.aire{padding:14px 0 12px}.bacs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:138px;overflow-x:auto;padding:4px 14px 10px;position:relative}.aire .legende{padding-inline:14px;margin-top:6px}.vals{columns:1}.tailles div{flex:1 0 100%;justify-content:space-between}.tailles input{width:92px}.pupitre .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.pupitre .btn{padding-inline:8px}.etat{min-height:3.4em;align-content:start}.kpi dd{font-size:25px}.compare{gap:12px}.compare dd{font-size:22px}#gg{height:440px}.compare dt{font-size:15px}}
 
 @media(max-width:600px){.capa-t h1{line-height:1.5}}.capa-t h1 .nb{white-space:nowrap}
+.theo details{scroll-margin-top:84px}
