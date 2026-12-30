@@ -60,22 +60,22 @@
 <div class="c6">
 <figure><img src="img/six-sigma/formules-six-sigma-dpu-dpmo.svg" alt="Six sigma DPU et DPMO" width="400" height="200"></figure> </div> </div>
 <h2 id="le-dpu-defauts-par-unite">Le DPU - défauts par unité</h2>
-<p>Le <strong>DPU</strong> est simplement le rapport entre le<strong> nombre de défauts</strong> par rapport au <strong>nombre d’unités produites</strong>.&nbsp;</p>
+<p>Le <strong>DPU</strong> est simplement le rapport entre le<strong> nombre de défauts</strong> et le <strong>nombre d’unités produites</strong>.&nbsp;</p>
 <p>On peut également le formuler comme étant le nombre total de défauts trouvés dans un échantillon divisé par la taille de l’échantillon. Pour le calculer, nous divisons simplement le nombre total de défauts par le nombre d’unités.</p>
 <h3>Exemple calcul de DPU</h3>
 <div class="cadre-l">
 <p class="tc">Exemple dans le secteur des services</p>
 <div class="rangee">
 <div class="c6">
-<p>Prenons l’exemple d’une entreprise traitement des demandes de financement. Ce mois -ci l’entreprise a traiter 200 dossiers. A postériori le traitement de ces dossiers a été contrôlé. Ce contrôle a mis en évidence 12 erreurs.</p>
-<p>Pour effectuer le calcul, on divisera alors le nombre de défauts 12 par le nombre d’unités 200, il y a donc 0,06 défauts par unité. <br> Il est important de noter q’une seule demande peut comporter plusieurs erreurs.</p> </div>
+<p>Prenons l’exemple d’une entreprise qui traite des demandes de financement. Ce mois-ci, l’entreprise a traité 200 dossiers. A posteriori, le traitement de ces dossiers a été contrôlé. Ce contrôle a mis en évidence 12 erreurs.</p>
+<p>Pour effectuer le calcul, on divisera alors le nombre de défauts 12 par le nombre d’unités 200, il y a donc 0,06 défauts par unité. <br> Il est important de noter qu’une seule demande peut comporter plusieurs erreurs.</p> </div>
 <div class="c6">
 <figure><img src="img/six-sigma/formules-six-sigma-dpu-dossiers.svg" alt="Six sigma DPU exemple dossier" loading="lazy" width="400" height="300"></figure> </div> </div></div>
 <div class="cadre-l">
 <p class="tc">Exemple dans le secteur industriel</p>
 <div class="rangee">
 <div class="c6">
-<p>Prenons cette fois-ci une usine automobile. En une&nbsp; semaine, 1 000 nouvelles voitures sont produites. Sur ces véhicules produits, nous avons trouvé 9 000 défauts. Lorsque nous divisons le nombre d’unités produites 1 000 par le nombre de défauts 9 000, nous obtenons un DPU de 9 défauts par unité.</p> </div>
+<p>Prenons cette fois-ci une usine automobile. En une&nbsp; semaine, 1 000 nouvelles voitures sont produites. Sur ces véhicules produits, nous avons trouvé 9 000 défauts. Lorsque nous divisons le nombre de défauts, 9 000, par le nombre d’unités produites, 1 000, nous obtenons un DPU de 9 défauts par unité.</p> </div>
 <div class="c6">
 <figure><img src="img/six-sigma/formules-six-sigma-dpu-voitures.svg" alt="Six sigma DPU exemple voiture" loading="lazy" width="400" height="400"></figure> </div> </div> </div>
 
@@ -89,39 +89,39 @@
 <p class="tc">Exemple dans le secteur des services</p>
 <div class="rangee">
 <div class="c6">
-<p>Reprenons l’exemple de traitement de demandes de financement.&nbsp; 20 champs différents doivent être correctement remplis pour effectuer correctement la demande. 20 sera le nombre de champs ou d’endroits où une erreur pourrait survenir. Cette valeur doit être multiplié par le nombre de demandes. 20 fois 200 équivaut à 2250 opportunités d’erreur dans nos 75 unités.</p>
+<p>Reprenons l’exemple de traitement de demandes de financement.&nbsp; 20 champs différents doivent être correctement remplis pour effectuer correctement la demande. 20 sera le nombre de champs ou d’endroits où une erreur pourrait survenir. Cette valeur doit être multipliée par le nombre de demandes. 20 fois 200 équivaut à 4 000 opportunités d’erreur dans nos 200 dossiers.</p>
 <p>Pour calculer le DPMO, nous divisons d’abord les défauts par les opportunités, puis nous multiplions ce nombre par 1 million.</p>
-<p>Dans notre exemple, il y a eu 12 erreurs, nous avons calculé les opportunités. Et a constaté que les 30 champs sur 75 applications représentaient 2 250 opportunités d’erreur. Ensuite, nous avons divisé 12 par 2250 et nous obtenons 0,00533. Multiplier ce nombre par 1 million, nous donne nos défauts par million d’opportunités de 5333.</p> </div>
+<p>Dans notre exemple, il y a eu 12 erreurs. Les 20 champs des 200 dossiers représentent 4 000 opportunités d’erreur. Nous divisons 12 par 4 000 et nous obtenons 0,003. En multipliant ce nombre par 1 million, nous obtenons 3 000 défauts par million d’opportunités.</p> </div>
 <div class="c6">
 <figure><img src="img/six-sigma/formules-six-sigma-dpmo-dossiers.svg" alt="Six sigma DPU exemple voiture" loading="lazy" width="400" height="400"></figure> </div> </div> </div>
 <div class="cadre-l">
 <p class="tc">Exemple dans le secteur industriel</p>
 <div class="rangee">
 <div class="c6">
-<p>Si nous reprenons notre exemple automobile. Nous avons constaté que nous avions en moyenne 9 défauts par véhicule ou 9 000 défauts sur 1 000 véhicules. Disons qu’il y a 500 possibilités de défaut dans chaque véhicule, en fait, il y en a probablement beaucoup plus. Si l’on multiplie le nombre d’opportunités par véhicule par le nombre de véhicules. Nous constatons que nous avons 500 000 opportunités de défauts. N’oubliez pas que pour obtenir DPMO, nous divisons d’abord le nombre de défaut que nous divisons par le nombre de défauts par opportunités. Nous avons 9 000 défauts, donc nous divisons 9 000 par 500 000, cela équivaut à 0,018, nous multiplions ensuite cela par 1 million.</p> </div>
+<p>Reprenons notre exemple automobile. Nous avons constaté que nous avions en moyenne 9 défauts par véhicule ou 9 000 défauts sur 1 000 véhicules. Disons qu’il y a 500 possibilités de défaut dans chaque véhicule, en fait, il y en a probablement beaucoup plus. Si l’on multiplie le nombre d’opportunités par véhicule par le nombre de véhicules, nous constatons que nous avons 500 000 opportunités de défauts. N’oubliez pas que pour obtenir le DPMO, nous divisons d’abord le nombre de défauts par le nombre d’opportunités. Nous avons 9 000 défauts, donc nous divisons 9 000 par 500 000, cela équivaut à 0,018, nous multiplions ensuite cela par 1 million. Nous obtenons un DPMO de 18 000.</p> </div>
 <div class="c6">
 <figure><img src="img/six-sigma/formules-six-sigma-dpmo-voitures.svg" alt="Six sigma DPU exemple voiture" loading="lazy" width="400" height="400"></figure> </div> </div> </div>
-<p class="note"><b>Astuce&nbsp;:</b> Si vous avez déjà calculé le <strong>DPU</strong> ou les défauts par unité, vous pouvez utiliser une formule un peu plus simple. Vous pouvez diviser le DPU par le défauts par unité par le nombre d’opportunités par unité, puis multiplier cela par 1 million. Comme vous pouvez le voir, vous obtiendrez le même résultat. Cette mesure nous donne une perspective différente sur les erreurs et les défauts.</p>
+<p class="note"><b>Astuce&nbsp;:</b> Si vous avez déjà calculé le <strong>DPU</strong> ou les défauts par unité, vous pouvez utiliser une formule un peu plus simple. Vous pouvez diviser le DPU par le nombre d’opportunités par unité, puis multiplier cela par 1 million. Comme vous pouvez le voir, vous obtiendrez le même résultat. Cette mesure nous donne une perspective différente sur les erreurs et les défauts.</p>
 
 </section>
 <section class="pan" id="o-rendement-global" aria-label="Rendement global">
 <h2 id="le-rendement-global-combine">Le rendement global combiné</h2>
-<p>Le <strong>rendement global combiné</strong> est la probabilité qu’un processus comportant plus d’une étape produise une erreur ou une unité sans défaut. Cela s’applique également lorsque plusieurs composants sont utilisés pour créer un seul produit. Avant de pouvoir calculer le rendement global combiné, nous devons calculer le rendement du premier passage pour chaque opération ou chaque composant.</p>
+<p>Le <strong>rendement global combiné</strong> est la probabilité qu’un processus comportant plus d’une étape produise une unité sans défaut. Cela s’applique également lorsque plusieurs composants sont utilisés pour créer un seul produit. Avant de pouvoir calculer le rendement global combiné, nous devons calculer le rendement du premier passage pour chaque opération ou chaque composant.</p>
 <h3>Le rendement de premier passage</h3>
 <p>Le <strong>rendement de premier passage</strong> n’est en fait qu’un complément de notre calcul des <strong>DPU</strong> défauts par unité.</p>
 <div class="cadre-l">
 <p class="tc">Calcul du rendement de premier passage avec un exemple</p>
 <div class="rangee">
 <div class="c6">
-<p>Prenons un exemple, disons que nous produisons 200 unités, et nous trouvons 12 défauts. Nous divisons 12 par 200 et nous obtenons un DPU de 0,06. Nous pouvons obtenir le complément de notre calcul DPU en le soustrayant de 1. Dans ce cas, la réponse est 0,94. Nous pouvons interpréter cela comme signifiant que nous avons 94% de bonne qualité. Cela signifie également que pour toute pièce individuelle, il y a une probabilité de 0,94 qu’elle soit sans défaut. C’est notre <strong>rendement de premier&nbsp; passage</strong>.</p></div>
+<p>Prenons un exemple, disons que nous produisons 200 unités, et nous trouvons 12 défauts. Nous divisons 12 par 200 et nous obtenons un DPU de 0,06. Nous pouvons obtenir le complément de notre calcul DPU en le soustrayant de 1. Dans ce cas, la réponse est 0,94. Nous pouvons interpréter cela comme signifiant que nous avons 94&nbsp;% de bonne qualité. Cela signifie également que pour toute pièce individuelle, il y a une probabilité de 0,94 qu’elle soit sans défaut. C’est notre <strong>rendement de premier&nbsp; passage</strong>.</p></div>
 <div class="c6">
 <figure><img src="img/six-sigma/rendement-de-premier-passage.svg" alt="Six sigma DPU exemple voiture" loading="lazy" width="400" height="400"></figure></div> </div> </div>
 <h3>Calcul du rendement global combiné</h3>
 <div class="cadre-l">
-<p class="tc">Calcul du avec un exemple</p>
+<p class="tc">Calcul avec un exemple</p>
 <div class="rangee">
 <div class="c6">
-<p>Ajoutons maintenant quelques composants supplémentaires à notre assemblage. Nous avons maintenant trois composants dans notre assemblage. Le rendement du premier passage pour ces composants est de 0,94, 0,96, 0,95 et 0,96. Notre assemblage pourrait avoir un défaut provenant de l’un de ces composants.<br> Selon la règle de multiplication de la probabilité, nous pouvons trouver la probabilité que plusieurs événements se produisent en même temps en multipliant les probabilités individuelles.<br> Ainsi, si nous multiplions le rendement au premier passage ou la probabilité de bonnes pièces pour chaque composant ensemble, nous pouvons obtenir la probabilité que l’assemblage soit sans défaut.</p>
+<p>Ajoutons maintenant quelques composants supplémentaires à notre assemblage. Nous avons maintenant trois composants dans notre assemblage. Le rendement du premier passage pour ces composants est de 0,94, 0,96 et 0,95. Notre assemblage pourrait avoir un défaut provenant de l’un de ces composants.<br> Selon la règle de multiplication de la probabilité, nous pouvons trouver la probabilité que plusieurs événements se produisent en même temps en multipliant les probabilités individuelles.<br> Ainsi, si nous multiplions le rendement au premier passage ou la probabilité de bonnes pièces pour chaque composant ensemble, nous pouvons obtenir la probabilité que l’assemblage soit sans défaut.</p>
 <p>La réponse arrondie est 0,86. Autrement dit, il n’y a qu’une probabilité de 0,86 que ces trois composants produisent un bon assemblage. Imaginez comment cela fonctionne dans des produits complexes comme un ordinateur ou une transmission automobile. Plus il y a de composants ou d’étapes dans le processus, plus il y a de chances d’échec.</p></div>
 <div class="c6">
 <figure><img src="img/six-sigma/rendement-global-combin%C3%A9.svg" alt="Six sigma DPU exemple voiture" loading="lazy" width="400" height="400"></figure></div> </div> </div>

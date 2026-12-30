@@ -49,7 +49,7 @@
 <section class="pan" id="o-loi-de-bernoulli" aria-label="Loi de Bernoulli">
 <p>Avant d’aborder la loi binomiale, il est important de comprendre ce qu’est la <strong>loi de Bernoulli</strong>.</p>
 <h2 id="i-la-loi-de-bernoulli">I) La loi de Bernoulli</h2>
-<h3>Dénombrement d’un variable qualitative binaire</h3>
+<h3>Dénombrement d’une variable qualitative binaire</h3>
 <p>Une bonne manière de résumer une variable binaire consiste à procéder à un dénombrement.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli1.png" alt="dénombrement" width="237" height="96"> </figure>
 <h3>Transformation d’une variable binaire en une variable de Bernoulli</h3>
@@ -66,7 +66,7 @@
 <h3>Calcul des paramètres</h3>
 <p>Cette transformation permet alors de calculer les paramètres statistiques suivants&nbsp;:</p>
 <h4>Moyenne</h4>
-<p>La moyenne est égale à la somme des modalités codées 1 divisé par le nombre de valeur <strong><em>N</em></strong>.</p>
+<p>La moyenne est égale à la somme des modalités codées 1 divisée par le nombre de valeurs <strong><em>N</em></strong>.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli41.png" alt="Moyenne" width="107" height="71" loading="lazy"> </figure>
 <p>Elle est donc égale à la proportion <strong>P</strong> de la modalité codée 1.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli42.png" alt="m = P" width="85" height="43" loading="lazy"> </figure>
@@ -74,68 +74,60 @@
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli43.png" alt="m = 21 / 30 = 0,7" width="162" height="74" loading="lazy"> </figure>
 <h4>Variance</h4>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli51.png" alt="σ² = p (1 − p)" loading="lazy" width="158" height="48"> </figure>
-<p>La variance d’une variable de Bernoulli a une propriété particulière puisque que, au maximum, elle peut atteindre 0.25.</p>
+<p>La variance d’une variable de Bernoulli a une propriété particulière puisqu’elle peut atteindre au maximum 0,25.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli6.png" alt="La variance d'une variable de Bernoulli" loading="lazy" width="933" height="372"> </figure>
 <p>Dans notre exemple, elle est égale à&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli52.png" alt="σ² = 0,7 × 0,3 = 0,21" width="160" height="86" loading="lazy"> </figure>
-<h4>Ecart-type</h4>
+<h4>Écart-type</h4>
 <p>l’écart-type est, bien évidemment, égal à la racine carrée de la variance.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/bernoulli5.png" alt="σ = √(p (1 − p))" loading="lazy" width="177" height="59"> </figure>
-<h3>Epreuve de Bernoulli</h3>
+<h3>Épreuve de Bernoulli</h3>
 <p>Une épreuve de Bernoulli est une expérience aléatoire dont l’issue se traduit soit par un "succès" soit par un "échec".</p>
-<h4>Notation:</h4>
+<h4>Notation&nbsp;:</h4>
 <ul>
 <li><strong> p</strong> est la probabilité de <strong>succès</strong> à un essai</li>
 <li><strong> q</strong> est la probabilité <strong>d’échec</strong> à un essai. <em>q </em>= (1 - <em>p</em>)</li></ul>
 <h4>Exemple avec Pile ou Face</h4>
-<figure> <img src="img/statistique/distribution/bernoulli/pileface.png" alt="Epreuve de Bernoulli - Pièce pile ou face" loading="lazy" width="518" height="204"> </figure>
+<figure> <img src="img/statistique/distribution/bernoulli/pileface.png" alt="Épreuve de Bernoulli - Pièce pile ou face" loading="lazy" width="518" height="204"> </figure>
 <h5>Avec 2 jets</h5>
 <p>Si on jette 2 fois la pièce, 4 situations sont possibles.</p>
-<p>Chacune de ces situations a 25% de chance de se produire.</p>
+<p>Chacune de ces situations a 25&nbsp;% de chances de se produire.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/2jets.png" alt="Les quatre résultats possibles de deux lancers d'une pièce, chacun de probabilité 0,25" loading="lazy" width="533" height="298"> </figure>
 <h6>Quelle est la probabilité de tirer une seule fois pile&nbsp;?</h6>
-<p>Elle est présente dans la situation 1 et dans la situation 2. Il faut donc faire la somme de ces 2 situations soit une probabilité de 5%.</p>
+<p>Elle est présente dans la situation 1 et dans la situation 2. Il faut donc faire la somme de ces 2 situations soit une probabilité de 50&nbsp;%.</p>
 <h6>Quelle est la probabilité de tirer deux fois pile&nbsp;?</h6>
-<p>Elle est présente dans la situation 4 uniquement, la probabilité est donc de 0.25.</p>
-<h5>Avec 3 jets</h5>
-<p>Si on jette 3 fois la pièce, 4 situations sont possibles.</p>
-<p>Chacune de ces situations a 25% de chance de se produire.</p>
-<figure> <img src="img/statistique/distribution/bernoulli/2jets.png" alt="Les quatre résultats possibles de deux lancers d'une pièce, chacun de probabilité 0,25" loading="lazy" width="533" height="298"> </figure>
+<p>Elle est présente dans la situation 4 uniquement, la probabilité est donc de 0,25.</p>
 <h6>Quelle est la probabilité que le résultat du premier jet soit pile et que le second soit face&nbsp;?</h6>
-<p>Elle est présente uniquement dans la situation 1. La probabilité est de 25%.</p>
-<h6>Quelle est la probabilité de tirer une seule fois pile&nbsp;?</h6>
-<p>Elle est présente dans la situation 1 et dans la situation 2. Il faut donc faire la somme de ces 2 situations soit une probabilité de 50%.</p>
-<h6>Quelle est la probabilité de tirer deux fois pile&nbsp;?</h6>
-<p>Elle est présente dans la situation 4 uniquement, la probabilité est donc de 25%.</p>
-<h5>3 jets avec un même probabilité pour pile ou face</h5>
+<p>Elle est présente uniquement dans la situation 1. La probabilité est de 25&nbsp;%.</p>
+<h5>3 jets avec une même probabilité pour pile ou face</h5>
 <p>Voici un exemple avec 3 jets&nbsp;:</p>
-<p>Chacune de ces situations à une probabilité de 0.125 de survenir.</p>
+<p>Chacune de ces situations a une probabilité de 0,125 de survenir.</p>
 <figure> <img src="img/statistique/distribution/bernoulli/3jets.png" alt="Les huit résultats possibles de trois lancers d'une pièce, chacun de probabilité 0,125" loading="lazy" width="571" height="354"> </figure>
-<p>Lorsque nous prenons l’exemple d’une pièce de monnaie non truquée la probabilité respective de chaque côté de la pièce est de 0.5. En conséquence, les probabilités de chaque situation sont les mêmes.</p>
-<h5>3 jets avec un probabilité différente de trouver pile ou face</h5>
-<p>Si nous prenons par exemple une pièce truquée dont la probabilité de tomber sur pile n’est que de 0.3 alors les probabilités de chaque situation seront changées.</p>
-<p>Avec cette pièce truquée, la probabilité de tomber 3 fois sur pile n’est que de 2.7%.</p>
-<figure> <img src="img/statistique/distribution/bernoulli/3jetstruc.png" alt="Epreuve de Bernoulli - Pièce pile ou face 3 jets" loading="lazy" width="666" height="342"> </figure>
+<p>Lorsque nous prenons l’exemple d’une pièce de monnaie non truquée, la probabilité respective de chaque côté de la pièce est de 0,5. En conséquence, les probabilités de chaque situation sont les mêmes.</p>
+<h5>3 jets avec une probabilité différente de trouver pile ou face</h5>
+<p>Si nous prenons par exemple une pièce truquée dont la probabilité de tomber sur pile n’est que de 0,3, alors les probabilités de chaque situation seront changées.</p>
+<p>Avec cette pièce truquée, la probabilité de tomber 3 fois sur pile n’est que de 2,7&nbsp;%.</p>
+<figure> <img src="img/statistique/distribution/bernoulli/3jetstruc.png" alt="Épreuve de Bernoulli - Pièce pile ou face 3 jets" loading="lazy" width="666" height="342"> </figure>
 <h5>Généralisation</h5>
-<p>La probabilité de trouver 1 fois pile pour n lancés peut se généraliser avec la formule suivante&nbsp;:</p>
+<p>La probabilité de trouver 1 fois pile pour n lancers peut se généraliser avec la formule suivante&nbsp;:</p>
 <figure><img src="img/statistique/distribution/bernoulli/bernoulli7.png" alt="P(X = 1 fois) = P (1 − P)^(n − 1)" loading="lazy" width="236" height="33"></figure>
-<p>La probabilité de trouver k fois pile pour n lancés peut se généraliser avec la formule suivante&nbsp;: <img src="img/statistique/distribution/bernoulli/bernoulli8.png" alt="P(X = k fois pile) = P^k (1 − P)^(n − k)" loading="lazy" width="251" height="40"></p>
-<p>Cette probabilité ne correspond qu’à une situation donnée. (Par exemple la situation 1). Pour connaître la probabilité de toutes les situations possibles, il faut calculer le nombre de combinaisons dans laquelle ce cas de figure arrive. (Voir chapitre combinaison ci-dessous)</p>
+<p>La probabilité de trouver k fois pile pour n lancers peut se généraliser avec la formule suivante&nbsp;: <img src="img/statistique/distribution/bernoulli/bernoulli8.png" alt="P(X = k fois pile) = P^k (1 − P)^(n − k)" loading="lazy" width="251" height="40"></p>
+<p>Cette probabilité ne correspond qu’à une situation donnée. (Par exemple la situation 1). Pour connaître la probabilité de toutes les situations possibles, il faut calculer le nombre de combinaisons dans lesquelles ce cas de figure arrive. (Voir chapitre combinaison ci-dessous)</p>
 <h5>Combinaison</h5>
 <p>Notation&nbsp;:</p>
 <ul>
 <li><strong> n</strong> correspond au nombre d’objets de l’ensemble</li>
 <li><strong> r</strong> correspond au nombre d’objets du sous-ensemble choisi parmi les n objets.</li></ul>
-<p>Une combinaison est une sélection de <strong>r</strong> élément parmi un jeu de <strong>n</strong> objets distincts (sans prise en compte de l’ordre) parmi lesquels les <strong>r</strong> éléments sont sélectionnés. Le symbole <strong><sub>n</sub>C<sub>r</sub></strong> est utilisé pour désigner le nombre de possibilités de choisir <strong>r</strong> élément parmi <strong>n</strong>.</p>
+<p>Une combinaison est une sélection de <strong>r</strong> éléments parmi un jeu de <strong>n</strong> objets distincts (sans prise en compte de l’ordre) parmi lesquels les <strong>r</strong> éléments sont sélectionnés. Le symbole <strong><sub>n</sub>C<sub>r</sub></strong> est utilisé pour désigner le nombre de possibilités de choisir <strong>r</strong> éléments parmi <strong>n</strong>.</p>
 <figure> <img src="img/statistique/statdistributioncombinaison.gif" alt="Formule des combinaisons&nbsp;: nCr = n! / (r! (n − r)!)" loading="lazy" width="115" height="35">   </figure>
 <ul>
-<li>n! représente le produit de tous les entier de n à 1</li>
-<li>r! représente le produit de tous les entier de r à 1</li></ul>
-<p>Rappel le symbole"!" signifie factoriel et se calcule comme suit&nbsp;: n!=n*(n-1)(n-2)...</p>
+<li>n&nbsp;! représente le produit de tous les entiers de n à 1</li>
+<li>r&nbsp;! représente le produit de tous les entiers de r à 1</li></ul>
+<p>Rappel&nbsp;: le symbole "!" signifie factoriel et se calcule comme suit&nbsp;: n!=n*(n-1)(n-2)...</p>
 <div class="cadre-l">
-<div class="tc">Exemple: Jetons</div>
-<p class="cadre-l">Imaginons que nous ayons 4 jetons de quatre couleurs différentes&nbsp;: Vert, bleu, jaune et rouge. On demande à une personne de piocher à l’aveugle deux jetons.<br> Combien de combinaisons (de couples) possibles la personne pourra t’elle tirer&nbsp;?</p>
-<p><strong>Interprétation de l’énoncé</strong>&nbsp;: Il y a 4 jetons dans l’ensemble donc <strong>n</strong> sera égale à 4. <br> L’individu sélectionne 2 jetons parmi 4 donc <strong>r</strong> sera égale à 2. On cherche le nombre de combinaisons possibles qui sera calculé avec la formule ci-dessous.</p>
+<div class="tc">Exemple&nbsp;: Jetons</div>
+<p class="cadre-l">Imaginons que nous ayons 4 jetons de quatre couleurs différentes&nbsp;: vert, bleu, jaune et rouge. On demande à une personne de piocher à l’aveugle deux jetons.<br> Combien de combinaisons (de couples) possibles la personne pourra-t-elle tirer&nbsp;?</p>
+<p><strong>Interprétation de l’énoncé</strong>&nbsp;: Il y a 4 jetons dans l’ensemble donc <strong>n</strong> sera égal à 4. <br> L’individu sélectionne 2 jetons parmi 4 donc <strong>r</strong> sera égal à 2. On cherche le nombre de combinaisons possibles qui sera calculé avec la formule ci-dessous.</p>
 <p>Le résultat de notre exemple donne&nbsp;:</p>
 <figure> <img src="img/statistique/statdistributioncombinaison2.gif" alt="4C2 = 4! / (2! (4 − 2)!)" loading="lazy" width="119" height="35"> </figure>
 <figure> <img src="img/statistique/statdistributioncombinaison3.gif" alt="4C2 = (4 × 3 × 2) / (2 × 2) = 6" loading="lazy" width="140" height="33"> </figure>
@@ -144,46 +136,46 @@
 </section>
 <section class="pan" id="o-loi-binomiale" aria-label="Loi binomiale">
 <h2 id="ii-la-distribution-binomiale">II) La distribution binomiale</h2>
-<p>La distribution binomiale décrit la distribution de probabilités lorsqu’il y a <strong>2 résultats possibles</strong> à chaque essai. (appelé succès ou échec)</p>
+<p>La distribution binomiale décrit la distribution de probabilités lorsqu’il y a <strong>2 résultats possibles</strong> à chaque essai (appelés succès et échec).</p>
 <p>Le résultat d’un essai doit être <strong>indépendant</strong> des résultats des autres essais.</p>
 <p>La loi binomiale s’applique donc quand il y a un <strong>nombre défini de répétitions</strong> d’une même expérience dans les mêmes conditions.</p>
 <p>La probabilité de succès est <strong>constante</strong> à chaque tirage.</p>
 <h3>Cas d’utilisation de la loi binomiale</h3>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead class="f-bleu"><tr> <th scope="col">Cas</th> <th scope="col">Exemple</th> </tr> </thead> <tbody> <tr> <td>Variables discrètes</td> <td>1,2,3,4...</td> </tr> <tr> <td>Deux résultats possibles</td> <td>Nombre "pair "ou"impair"; "coté pile" ou "coté face"&nbsp;; produit "bon" ou "défectueux"</td> </tr> <tr> <td>Essais répétitifs et dans les mêmes conditions</td> <td>Les lancés de pièces de monnaie dans des conditions identiques.</td> </tr> <tr> <td>Essais indépendants</td> <td>Le résultat du premier lancé de pièces n’a pas d’incidence sur le second lancé.</td> </tr> </tbody> </table></div>
+<table> <thead class="f-bleu"><tr> <th scope="col">Cas</th> <th scope="col">Exemple</th> </tr> </thead> <tbody> <tr> <td>Variables discrètes</td> <td>1,2,3,4...</td> </tr> <tr> <td>Deux résultats possibles</td> <td>Nombre "pair" ou "impair"&nbsp;; "côté pile" ou "côté face"&nbsp;; produit "bon" ou "défectueux"</td> </tr> <tr> <td>Essais répétitifs et dans les mêmes conditions</td> <td>Les lancers de pièces de monnaie dans des conditions identiques.</td> </tr> <tr> <td>Essais indépendants</td> <td>Le résultat du premier lancer de pièce n’a pas d’incidence sur le second lancer.</td> </tr> </tbody> </table></div>
 <p>La notion de combinaison doit être présentée avant d’aborder l’utilisation des probabilités binomiales.</p>
 <h4>Calcul de la probabilité binomiale avec une formule</h4>
 <p>La formule de calcul du nombre de combinaisons est utilisée par la formule de la loi binomiale.</p>
-<p>Le succès est le résultat pour lequel nous souhaitons déterminer la distribution de probabilité. Pour calculer la probabilité d’obtenir <strong>r</strong> succès en <strong>n</strong> essai il faut utiliser la formule suivante&nbsp;:</p>
+<p>Le succès est le résultat pour lequel nous souhaitons déterminer la distribution de probabilité. Pour calculer la probabilité d’obtenir <strong>r</strong> succès en <strong>n</strong> essais, il faut utiliser la formule suivante&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/bernoulli/binomialeformule.png" alt="Formule de la loi binomiale&nbsp;: P(r) = C(n, r) × p^r × (1 − p)^(n − r)" loading="lazy" width="194" height="19"> </figure>
 <p>Notation&nbsp;:</p>
 <ul>
-<li><strong> n</strong> correspond au nombre d’objet de l’ensemble</li>
-<li><strong> r</strong> correspond au nombre d’objet du sous-ensemble choisi parmi les n objets</li>
+<li><strong> n</strong> correspond au nombre d’objets de l’ensemble</li>
+<li><strong> r</strong> correspond au nombre d’objets du sous-ensemble choisi parmi les n objets</li>
 <li><strong> p</strong> est la probabilité de succès à un essai</li>
 <li><strong> q</strong> est la probabilité d’échec à un essai.</li>
 <li><strong>P(r)</strong> est la probabilité d’obtenir <em>r </em>succès</li></ul>
-<p>Lors du même essai la <strong>somme</strong> de la probabilité de succès <strong>p</strong> et de la probabilité d’échec <strong>q</strong> est égale à 1&nbsp;: <strong>p+k=1</strong></p>
+<p>Lors du même essai, la <strong>somme</strong> de la probabilité de succès <strong>p</strong> et de la probabilité d’échec <strong>q</strong> est égale à 1&nbsp;: <strong>p+q=1</strong></p>
 <div class="cadre-l">
-<div class="tc">Exemple: Contrôle d’entrée marchandise</div>
-<p class="cadre-l">Dans le service de contrôle d’entrée, un qualiticien souhaite savoir quel risque il prend lors du contrôle des pièces d’un fournisseur "laqualitécameconnait". Le qualiticien sait par expérience que ce fournisseur lui fournit 5% de pièces non-conformes et livre des lots d’une quantité de 400 pièces.<br> Le contrôle qualité effectue habituellement un contrôle par échantillonnage de 8 pièces sur les 400 pièces livrées.</p>
-<p>Quel est le risque que sur les <strong>8 pièces</strong> prélevés qu’un défaut soit détecté alors que le lot présente <strong>5%</strong> de pièces non-conformes&nbsp;?</p>
+<div class="tc">Exemple&nbsp;: Contrôle d’entrée marchandise</div>
+<p class="cadre-l">Dans le service de contrôle d’entrée, un qualiticien souhaite savoir quel risque il prend lors du contrôle des pièces d’un fournisseur "laqualitécameconnait". Le qualiticien sait par expérience que ce fournisseur lui fournit 5&nbsp;% de pièces non conformes et livre des lots d’une quantité de 400 pièces.<br> Le contrôle qualité effectue habituellement un contrôle par échantillonnage de 8 pièces sur les 400 pièces livrées.</p>
+<p>Quelle est la probabilité que, sur les <strong>8 pièces</strong> prélevées, un défaut soit détecté alors que le lot présente <strong>5&nbsp;%</strong> de pièces non conformes&nbsp;?</p>
 <p><strong>Interprétation de l’énoncé</strong>&nbsp;:</p>
 <ul>
 <li>n=8</li>
 <li>r=1</li>
-<li>p=0.05</li>
-<li>q=95</li></ul>
+<li>p=0,05</li>
+<li>q=0,95</li></ul>
 <figure><img src="img/statistique/statdistributionbinomiale1.gif" alt="Loi binomiale&nbsp;: P(r) = nCr × p^r × q^(n − r)" loading="lazy" width="169" height="17"></figure> <br>
 <figure><img src="img/statistique/statdistributionbinomiale2.gif" alt="P(1) = 8C1 × 0,05¹ × 0,95^(8 − 1) = 8 × 0,05 × 0,698 = 0,28" width="379" height="18" loading="lazy"></figure>
-<p>Il a donc 28% de chance de tomber sur 1 défaut.</p>  </div>
+<p>Il a donc 28&nbsp;% de chances de tomber sur 1 défaut.</p>  </div>
 <p>Ce qui intéressera le qualiticien est la probabilité de détecter un défaut ou plus dans l’échantillon. Pour ce faire, nous devons additionner les probabilités de détecter 1, 2, 3...8 défauts.</p>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead><tr> <th scope="col">Résultats</th> <th scope="col">Note de l’examen</th> </tr> </thead> <tbody> <tr> <td>P(r=0)</td> <td>66,34%</td> </tr> <tr> <td>P(r=1)</td> <td>28%</td> </tr> <tr> <td>P(r=2)</td> <td>5,15%</td> </tr> <tr> <td>P(r=3)</td> <td>0,54%</td> </tr> <tr> <td>P(r=4)</td> <td>0,04%</td> </tr> <tr> <td>P(r=5)</td> <td>0%</td> </tr> <tr> <td>P(r=6)</td> <td>0%</td> </tr> <tr> <td>P(r=7)</td> <td>0%</td> </tr> <tr> <td>P(r=8)</td> <td>0%</td> </tr> <tr> <td>Total</td> <td>100%</td> </tr> </tbody> </table></div>
-<p>Avec ce type d’échantillonnage le contrôle d’entrée ne détectera de pièces non-conformes que dans 33% des cas.</p>
-<p class="cadre-l">27,93% 5,15% 0,54% 0,04%= 33%</p>
-<p>Il y a donc seulement 33% de chances de détecter des non-conformités avec cette taille de prélèvement.</p>
-<p><strong>Note</strong>&nbsp;: Il est possible d’arriver à ce résultat sans passer par le calcul. En effet, il existe une table binomiale qui permet de trouver les résultats de façon rapide. Elle est disponible sur le lien suivant&nbsp;: <a href="http://www.cheneliere.info/cfiles/complementaire/complementaire_gm/fichiers/gestionqualite/gestionqual_tablesdeloi.pdf" target="_blank" rel="noopener">Table de la loi binomiale</a> .</p>
+<table> <thead><tr> <th scope="col">Résultats</th> <th scope="col">Note de l’examen</th> </tr> </thead> <tbody> <tr> <td>P(r=0)</td> <td>66,34&nbsp;%</td> </tr> <tr> <td>P(r=1)</td> <td>28&nbsp;%</td> </tr> <tr> <td>P(r=2)</td> <td>5,15&nbsp;%</td> </tr> <tr> <td>P(r=3)</td> <td>0,54&nbsp;%</td> </tr> <tr> <td>P(r=4)</td> <td>0,04&nbsp;%</td> </tr> <tr> <td>P(r=5)</td> <td>0&nbsp;%</td> </tr> <tr> <td>P(r=6)</td> <td>0&nbsp;%</td> </tr> <tr> <td>P(r=7)</td> <td>0&nbsp;%</td> </tr> <tr> <td>P(r=8)</td> <td>0&nbsp;%</td> </tr> <tr> <td>Total</td> <td>100&nbsp;%</td> </tr> </tbody> </table></div>
+<p>Avec ce type d’échantillonnage, le contrôle d’entrée ne détectera de pièces non conformes que dans 34&nbsp;% des cas.</p>
+<p class="cadre-l">27,93&nbsp;% + 5,15&nbsp;% + 0,54&nbsp;% + 0,04&nbsp;% = 33,66&nbsp;%, soit environ 34&nbsp;%</p>
+<p>Il y a donc seulement 33&nbsp;% de chances de détecter des non-conformités avec cette taille de prélèvement.</p>
+<p><strong>Note</strong>&nbsp;: Il est possible d’arriver à ce résultat sans passer par le calcul. En effet, il existe une table binomiale qui permet de trouver les résultats de façon rapide. Elle est disponible sur le lien suivant&nbsp;: <a href="http://www.cheneliere.info/cfiles/complementaire/complementaire_gm/fichiers/gestionqualite/gestionqual_tablesdeloi.pdf" target="_blank" rel="noopener">Table de la loi binomiale</a>.</p>
 <h2 id="autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</h2>
 <ul class="liens">
 <li><a href="statistiques.html"><span><img src="img/cartes/statistiques.webp" alt="" loading="lazy"></span><span>Les bases</span></a></li>

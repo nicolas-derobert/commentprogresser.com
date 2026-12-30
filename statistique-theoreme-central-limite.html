@@ -50,51 +50,51 @@
 <section class="pan" id="o-comprendre" aria-label="Comprendre">
 <h2 id="pourquoi-le-theoreme-central-limite-est-important">Pourquoi le théorème central limite est important&nbsp;?</h2>
 <p>Le <strong>théorème central limite</strong> est sans doute le théorème le plus important des statistiques. C’est le théorème qui nous est le plus utile pour les expérimentations que nous faisons dans le monde. Il est utilisé pour les démarches inférentielles.</p>
-<p>Alors n’ayez pas peur de ce nom abstrait, et lancez vous dans la découverte de ses secrets.</p>
+<p>Alors n’ayez pas peur de ce nom abstrait, et lancez-vous dans la découverte de ses secrets.</p>
 <h2 id="les-fondements-du-theoreme-central-limite">Les fondements du théorème central limite</h2>
 <h3>La distribution d’échantillonnage des moyennes</h3>
 <h4>Comment construire la distribution d’échantillonnage des moyennes&nbsp;?</h4>
 <p>Pour comprendre le théorème, je vous propose de découvrir le mécanisme de construction d’échantillonnage en 6 étapes.</p>
-<p><strong>Etape 1</strong>&nbsp;: Prenons comme exemple la population suivante pour laquelle nous pouvons visualiser la distribution. On notera que la distribution ne suit aucune loi. Elle est totalement aléatoire.</p>
+<p><strong>Étape 1</strong>&nbsp;: Prenons comme exemple la population suivante pour laquelle nous pouvons visualiser la distribution. On notera que la distribution ne suit aucune loi. Elle est totalement aléatoire.</p>
 <p>Sur la gauche, vous trouverez l’ensemble des individus.<br> Sur la droite, vous trouverez sa distribution totalement aléatoire.</p>
 <figure><img src="img/statistique/echantillonage/distributionexemplepopulation.png" alt="Population" width="407" height="197"></figure>
-<p><strong>Etape 2&nbsp;: </strong> Prélevons 5 échantillons<br> Note&nbsp;: La taille de l’échantillon est de 15 éléments.</p>
+<p><strong>Étape 2&nbsp;: </strong> Prélevons 5 échantillons<br> Note&nbsp;: La taille de l’échantillon est de 15 éléments.</p>
 <figure><img src="img/statistique/echantillonage/distributionexemple.png" alt=" la distribution des échantillons" loading="lazy" width="385" height="628"></figure>
-<p><strong>Etape 3</strong>&nbsp;: On calcul les moyennes et on les positionne sur un graphique</p>
+<p><strong>Étape 3</strong>&nbsp;: On calcule les moyennes et on les positionne sur un graphique</p>
 <figure><img src="img/statistique/echantillonage/distributionexempleechantillon2.png" alt=" la distribution d'échantillonnage des moyennes" loading="lazy" width="189" height="804"></figure>
 <p>On peut maintenant visualiser les prémices d’une distribution d’échantillonnage avec ces 5 premiers échantillons.</p>
 <figure><img src="img/statistique/echantillonage/distributionexempleechantillon3.png" alt=" la distribution d'échantillonnage " loading="lazy" width="189" height="151"></figure>
-<p>Imaginons que vous ayez prélevé un grand nombre échantillons voici à quoi ressemblerait la distribution.</p>
+<p>Imaginons que vous ayez prélevé un grand nombre d’échantillons&nbsp;: voici à quoi ressemblerait la distribution.</p>
 <figure><img src="img/statistique/echantillonage/distributionexempleechantillon4.png" alt=" la distribution d'échantillonnage 2" loading="lazy" width="189" height="147"></figure>
-<p>On remarque que les moyennes des échantillons ont tendance à se rapprocher de la moyenne de la population car les valeurs extrêmes s’équilibrent. La moyenne d’échantillon est une approximation de la moyenne de la population. En effet, la plupart des valeurs sont proches de la moyenne de la population, tout en ne correspondant jamais exactement à celle-ci. Toutefois, on remarque qu’il existe un lien entre a moyenne d’échantillon et la moyenne de la population.<br> <br> En conséquence, on peut affirmer que la moyenne de la distribution d’échantillonnage correspond à la moyenne de la population.</p>
+<p>On remarque que les moyennes des échantillons ont tendance à se rapprocher de la moyenne de la population car les valeurs extrêmes s’équilibrent. La moyenne d’échantillon est une approximation de la moyenne de la population. En effet, la plupart des valeurs sont proches de la moyenne de la population, tout en ne correspondant jamais exactement à celle-ci. Toutefois, on remarque qu’il existe un lien entre la moyenne d’échantillon et la moyenne de la population.<br> <br> En conséquence, on peut affirmer que la moyenne de la distribution d’échantillonnage correspond à la moyenne de la population.</p>
 
 </section>
 <section class="pan" id="o-le-theoreme" aria-label="Le théorème">
-<h2 id="ce-que-dit-le-theoreme-central-limite">Ce que dit le théorème central limite&nbsp;?</h2>
-<p class="cadre-l"><strong>1.A</strong>) Si la taille de l’échantillon est suffisamment grand (&gt;30) alors la distribution d’échantillonnage se rapproche de la distribution de la loi normale. <br> <strong>1.B</strong>) Si la distribution de la population est distribuée selon la loi normale, la distribution d’échantillonnage suit une loi normale indépendamment de la taille de l’échantillon.</p>
+<h2 id="ce-que-dit-le-theoreme-central-limite">Ce que dit le théorème central limite</h2>
+<p class="cadre-l"><strong>1.A</strong>) Si la taille de l’échantillon est suffisamment grande (&gt;30), alors la distribution d’échantillonnage se rapproche de la distribution de la loi normale. <br> <strong>1.B</strong>) Si la distribution de la population est distribuée selon la loi normale, la distribution d’échantillonnage suit une loi normale indépendamment de la taille de l’échantillon.</p>
 <figure><img src="img/statistique/echantillonage/distributionechantillon3.png" alt="Echantillonnage" loading="lazy" width="386" height="199"></figure>
 <p class="cadre-l"><strong>2)</strong> La moyenne de la distribution d’échantillonnage des moyennes des échantillons est égale à la moyenne de la distribution de la population originale.</p>
 <figure><img src="img/statistique/echantillonage/echantillonnageformule1.png" alt="La moyenne de la distribution d'échantillonnage des moyennes des échantillons est égale à la moyenne de la distribution de la population originale" width="100" height="35" loading="lazy"> </figure>
 <figure><img src="img/statistique/echantillonage/distributionexempleechantillon5.png" alt="La moyenne de la distribution d'échantillonnage " loading="lazy" width="292" height="274"></figure>
 <p>Cela est vrai quelle que soit la forme de la distribution originale. <br> Voici quelques exemples.</p>
 <figure><img src="img/statistique/echantillonage/distributionexempleechantillon6.png" alt="théorème central limite" loading="lazy" width="293" height="505"></figure>
-<p><strong>3)</strong> l’écart-type de la moyenne <strong>m</strong> est égale à l’écart-type des valeurs de l’échantillon population divisée par la racine carrée de la taille d’échantillon.</p>
+<p><strong>3)</strong> l’écart-type de la moyenne <strong>m</strong> est égal à l’écart-type des valeurs de la population divisé par la racine carrée de la taille d’échantillon.</p>
 <figure><img src="img/statistique/echantillonage/echantillonnageformule2.png" alt="l'écart-type de la distribution d'échantillonnage est égale à l'écart-type de la population divisé par la racine carrée de la taille d'échantillon." width="60" height="34" loading="lazy"> </figure>
 <div class="cadre-l">
 <p><strong>Remarques</strong></p>
-<p>Il ne faut pas confondre l’écart-type <strong>s</strong> des valeurs de l’échantillon est-ce avec l’écart-type de la moyenne <strong>S<sub>m</sub></strong>.</p>
+<p>Il ne faut pas confondre l’écart-type <strong>s</strong> des valeurs de l’échantillon avec l’écart-type de la moyenne <strong>S<sub>m</sub></strong>.</p>
 <p>De plus, cette formule ne s’applique que si la taille de l’échantillon est négligeable par rapport à la taille de la population, c’est-à-dire n &lt; 10&nbsp;% de la taille de la population.</p> </div>
-<p>Avec cette formule, on peut faire les constats suivants&nbsp;: Plus le σ de la population diminue plus le σ <sub><span class="moy">X</span></sub> diminue. Egalement plus <strong>n</strong> augmente plus σ <sub><span class="moy">X</span></sub> diminue.</p>
+<p>Avec cette formule, on peut faire les constats suivants&nbsp;: plus le σ de la population diminue, plus le σ <sub><span class="moy">X</span></sub> diminue. De même, plus <strong>n</strong> augmente, plus σ <sub><span class="moy">X</span></sub> diminue.</p>
 <h3>Détermination de l’intervalle de confiance d’une moyenne</h3>
-<p>Le théorème central limite va nous aider pour estimer la valeur de la moyenne inconnue d’une population à partir d’une observation <strong>d’un seul échantillon</strong>. Ils nous faut donc estimer l’intervalle dans lequel la moyenne inconnue à la plus grande probabilité de se trouver.</p>
-<p>On sait (voir dossier <a href="statistique-distribution-loi-normale.html">loi normale</a> ) qu’il y a 95&nbsp;% de chance que la moyenne μ de la population se trouve compris dans l’intervalle <strong>m</strong>-1.96 et +1.96. <br> On appel cet intervalle de confiance, Intervalle de confiance à 95&nbsp;%</p>
+<p>Le théorème central limite va nous aider pour estimer la valeur de la moyenne inconnue d’une population à partir d’une observation <strong>d’un seul échantillon</strong>. Il nous faut donc estimer l’intervalle dans lequel la moyenne inconnue a la plus grande probabilité de se trouver.</p>
+<p>On sait (voir dossier <a href="statistique-distribution-loi-normale.html">loi normale</a>) qu’il y a 95&nbsp;% de chances que la moyenne μ de la population se trouve comprise dans l’intervalle compris entre <strong>m</strong> - 1,96&nbsp;S<sub>m</sub> et <strong>m</strong> + 1,96&nbsp;S<sub>m</sub>. <br> On appelle cet intervalle l’intervalle de confiance à 95&nbsp;%</p>
 <h2 id="distribution-d-echantillonnage-de-pourcentage">Distribution d’échantillonnage de pourcentage</h2>
-<p>La distribution d’échantillonnage de pourcentage est une distribution des pourcentages de tous les échantillons possibles qui peuvent être pris dans une situation donnée, ou les échantillons sont des échantillons simples d’un nombre fixe n.</p>
+<p>La distribution d’échantillonnage de pourcentage est une distribution des pourcentages de tous les échantillons possibles qui peuvent être pris dans une situation donnée, où les échantillons sont des échantillons simples d’un nombre fixe n.</p>
 <p>Rappel des notations</p>
 <ul>
 <li><strong> π</strong> est le pourcentage de population.</li>
 <li><strong>N</strong> est la taille de la population</li>
-<li><strong>X</strong> est le nombre d’individu</li>
+<li><strong>X</strong> est le nombre d’individus</li>
 <li><strong>μ<sub>p</sub></strong> est la moyenne de la distribution d’échantillonnage des pourcentages</li>
 <li><strong>p</strong> est le pourcentage de l’échantillon</li>
 <li><strong>σ<sub>p</sub></strong> est l’écart-type de la distribution d’échantillonnage des pourcentages</li></ul>
@@ -102,20 +102,20 @@
 <p>Calcul de la moyenne de la population</p>
 <figure><img src="img/statistique/echantillonage/echantillonnageformule3.png" alt="Moyenne de la distribution d'échantillonnage des pourcentages" width="139" height="71" loading="lazy"></figure>
 <p>La moyenne de distribution d’échantillonnage est égale à la moyenne de la population.</p>
-<figure><img src="img/statistique/echantillonage/echantillonnageformule4.png" alt="La moyenne de distribution d'échantillonnage est égale à la moynne de la population." width="139" height="45" loading="lazy"></figure>
+<figure><img src="img/statistique/echantillonage/echantillonnageformule4.png" alt="La moyenne de distribution d'échantillonnage est égale à la moyenne de la population." width="139" height="45" loading="lazy"></figure>
 <h4>Écart-type de la distribution d’échantillonnage des pourcentages</h4>
-<p>L’erreur type du pourcentage est égale à l’écart-type de la distribution d’échantillonnage des pourcentages et est représenté par&nbsp;: <strong>σ<sub>p</sub></strong></p>
+<p>L’erreur type du pourcentage est égale à l’écart-type de la distribution d’échantillonnage des pourcentages et est représentée par&nbsp;: <strong>σ<sub>p</sub></strong></p>
 <p>La formule est la suivante&nbsp;:</p>
 <figure><img src="img/statistique/echantillonage/echantillonnageformule5.png" alt="Ecart type de la distribution d'échantillonnage des pourcentages" width="312" height="105" loading="lazy"></figure>
 <div class="cadre-l">
-<div class="tc">Exemple: Nombre de mots dans un livre</div>
-<p class="cadre-l">Par exemple, si on prend la longueur des mots d’un livre, on sait que ces longueurs ne suivent pas une loi normale, par contre si on prend comme échantillon une page du livre, et que l’on fait la même chose pour toutes les pages du livre on verra que les moyennes suivront une loi normale.</p>  </div>
+<div class="tc">Exemple&nbsp;: Nombre de mots dans un livre</div>
+<p class="cadre-l">Par exemple, si on prend la longueur des mots d’un livre, on sait que ces longueurs ne suivent pas une loi normale&nbsp;; par contre, si on prend comme échantillon une page du livre, et que l’on fait la même chose pour toutes les pages du livre, on verra que les moyennes suivront une loi normale.</p>  </div>
 <div class="cadre-l">
 <div class="tc">   Pour en savoir plus, consultez cette source&nbsp;!</div>
-<p>Pour aller plus loin consulter également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
+<p>Pour aller plus loin, consultez également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h2 id="autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</h2>
 <ul class="liens">
@@ -136,7 +136,7 @@
 <nav class="apres" aria-label="Fiches voisines"><a href="statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.html"><span class="p p-statistiques"><img src="img/cartes/statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.webp" alt="" width="64" height="64" loading="lazy"></span><span><span>Fiche précédente</span>Estimation de paramètres</span></a><a href="statistique-tests-statistiques.html"><span class="p p-statistiques"><img src="img/cartes/statistique-tests-statistiques.svg" alt="" width="64" height="64" loading="lazy"></span><span><span>Fiche suivante</span>Tests statistiques</span></a></nav>
 </article>
 <aside class="marge">
-<nav aria-labelledby="m1"><p class="mt" id="m1">Sur cette page</p><ul><li><a href="#pourquoi-le-theoreme-central-limite-est-important">Pourquoi le théorème central limite est important ?</a></li><li><a href="#les-fondements-du-theoreme-central-limite">Les fondements du théorème central limite</a></li><li><a href="#ce-que-dit-le-theoreme-central-limite">Ce que dit le théorème central limite ?</a></li><li><a href="#distribution-d-echantillonnage-de-pourcentage">Distribution d’échantillonnage de pourcentage</a></li><li><a href="#autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</a></li></ul></nav>
+<nav aria-labelledby="m1"><p class="mt" id="m1">Sur cette page</p><ul><li><a href="#pourquoi-le-theoreme-central-limite-est-important">Pourquoi le théorème central limite est important ?</a></li><li><a href="#les-fondements-du-theoreme-central-limite">Les fondements du théorème central limite</a></li><li><a href="#ce-que-dit-le-theoreme-central-limite">Ce que dit le théorème central limite</a></li><li><a href="#distribution-d-echantillonnage-de-pourcentage">Distribution d’échantillonnage de pourcentage</a></li><li><a href="#autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</a></li></ul></nav>
 <nav aria-labelledby="m3"><p class="mt" id="m3">Aller plus loin</p><ul><li><a href="statistique-echantillonnage.html"><span class="p p-statistiques"><img src="img/cartes/statistique-echantillonnage.svg" alt="" width="64" height="64" loading="lazy"></span><span>Échantillonnage</span></a></li><li><a href="statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.html"><span class="p p-statistiques"><img src="img/cartes/statistique-estimation-parametres-moyenne-mediane-etendue-ecart-type.webp" alt="" width="64" height="64" loading="lazy"></span><span>Estimation de paramètres</span></a></li><li><a href="statistique-theoreme-central-limite.html" aria-current="page"><span class="p p-statistiques"><img src="img/cartes/statistique-theoreme-central-limite.webp" alt="" width="64" height="64" loading="lazy"></span><span>Théorème central limite</span></a></li><li><a href="statistique-tests-statistiques.html"><span class="p p-statistiques"><img src="img/cartes/statistique-tests-statistiques.svg" alt="" width="64" height="64" loading="lazy"></span><span>Tests statistiques</span></a></li><li><a href="statistique-regression-tests-statistiques.html"><span class="p p-statistiques"><img src="img/cartes/statistique-regression-tests-statistiques.svg" alt="" width="64" height="64" loading="lazy"></span><span>Tests statistiques : l’essentiel</span></a></li></ul></nav>
 <div><p class="mt">Former votre équipe</p><p>Des formations sur mesure aux outils qualité, au contrôle, à la résolution de problèmes et aux tableaux de bord.</p><a class="btn" href="formation-resolution-probleme.html">Voir les formations</a></div>
 <div><p class="mt">Partager cette page</p><ul><li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcommentprogresser.com%2Fstatistique-theoreme-central-limite.html" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://wa.me/?text=https%3A%2F%2Fcommentprogresser.com%2Fstatistique-theoreme-central-limite.html" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcommentprogresser.com%2Fstatistique-theoreme-central-limite.html" target="_blank" rel="noopener">Facebook</a></li></ul></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paramètres statistiques : Moyenne, Médiane, Etendue, Ecart-type</title>
+<title>Paramètres statistiques : Moyenne, Médiane, Étendue, Ecart-type</title>
 <meta name="p:domain_verify" content="92ed2d339ad4c676e08627f08e4752e2">
 <meta name="description" content="Les paramètres statistiques permettent de résumer la distribution d'une variable quantitative.Il y a 2 types de paramètres : position et dispersion">
 <meta name="author" content="Nicolas Dérobert">
@@ -46,7 +46,7 @@
 </header>
 <main id="contenu">
 <div class="cadre tetiere"><nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="toutes-les-fiches.html#statistiques">Statistiques</a></li><li>Moyenne, médiane, écart-type</li></ol></nav>
-<h1>Paramètres statistiques : Moyenne, Médiane, Etendue, Ecart-type...</h1></div>
+<h1>Paramètres statistiques : moyenne, médiane, étendue, écart-type...</h1></div>
 <div class="barre-o"><nav class="cadre onglets" aria-label="Parties de la page"><a href="#o-fichier-exemple" aria-current="true">Fichier exemple</a><a href="#o-les-parametres">Les paramètres</a></nav></div>
 <div class="cadre duo">
 <article class="cours">
@@ -80,22 +80,22 @@
 <li><a href="#etendue">Étendue </a></li>
 <li><a href="#iqr">IQR</a></li>
 <li><a href="#variance">Variance</a></li>
-<li><a href="#ecartype">Ecartype</a></li>
-<li><a href="#estimateurecarttype">Estimateur écart type </a></li>
-<li><a href="#estimateurecarttypeetendue">Estimateur écart type calculé à partir de l’étendue </a></li></ul>
+<li><a href="#ecartype">Écart-type</a></li>
+<li><a href="#estimateurecarttype">Estimateur écart-type </a></li>
+<li><a href="#estimateurecarttypeetendue">Estimateur écart-type calculé à partir de l’étendue </a></li></ul>
 <h3>Les paramètres élémentaires</h3>
 <h4 id="nombre">Comptabiliser le nombre de valeurs</h4>
 <p>La première question que l’on peut se poser lorsque l’on a un jeu de données à analyser est de déterminer le nombre de valeurs.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques3.jpg" alt="Nombre de valeurs" width="257" height="46"> </figure>
-<h4 id="somme">Somme de valeurs</h4>
+<h4 id="somme">Somme des valeurs</h4>
 <p>Un autre paramètre utile est de connaître la somme de ces valeurs.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques10.jpg" alt="Nombre de valeurs&nbsp;: 50. Somme des valeurs&nbsp;: 556" loading="lazy" width="259" height="67"> </figure>
 <h4>Valeurs extrêmes</h4>
-<p>Les valeurs extrêmes sont les valeurs minimum et maximum.</p>
+<p>Les valeurs extrêmes sont les valeurs minimale et maximale.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques19.jpg" alt="Valeurs extrêmes" loading="lazy" width="255" height="46"> </figure>
 <h3>Les paramètres de position</h3>
 <h4>Tendance centrale</h4>
-<p>Ces paramètres permettent de rendre de compte du point d’équilibre du jeu de donnée.</p>
+<p>Ces paramètres permettent de rendre compte du point d’équilibre du jeu de données.</p>
 <h5 id="moyenne">Moyenne</h5>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques11.jpg" alt="Moyenne" loading="lazy" width="185" height="193"> </figure>
 <p>La moyenne se calcule en divisant la somme des valeurs par le nombre d’observations.</p>
@@ -110,8 +110,8 @@
 <li>Sensible aux valeurs extrêmes.</li>
 <li>Mauvais résumé si la distribution est très dissymétrique</li></ul>
 <h5 id="mediane">Médiane</h5>
-<p>Pour trouver la médiane, il faut classer les valeurs du plus petit au plus grand.Il suffit de regarder ou se trouve le chiffre médian dans une distribution. Il y a autant de sujets inférieurs à la médiane que supérieurs à la médiane.</p>
-<p>Il s’agit donc de la distribution qui la partage en <strong>deux parties égales</strong>.</p>
+<p>Pour trouver la médiane, il faut classer les valeurs de la plus petite à la plus grande. Il suffit de regarder où se trouve le chiffre médian dans une distribution. Il y a autant de sujets inférieurs à la médiane que supérieurs à la médiane.</p>
+<p>Il s’agit donc de la valeur qui partage la distribution en <strong>deux parties égales</strong>.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametre-statistique-mediane-methode.png" alt="Médiane" loading="lazy" width="1103" height="1489"> </figure>
 <h6>À retenir - médiane</h6>
 <p>Ses propriétés&nbsp;:</p>
@@ -119,31 +119,31 @@
 <li>La médiane est peu sensible aux valeurs extrêmes</li>
 <li>Ne se prête pas bien aux calculs mathématiques.</li></ul>
 <h5 id="mode">Mode</h5>
-<p>Il s’agit de la valeur la plus fréquemment retrouvé. Il s’agit de la valeur associée à la plus grande fréquence (absolue ou relative)</p>
+<p>Il s’agit de la valeur la plus fréquemment retrouvée. Il s’agit de la valeur associée à la plus grande fréquence (absolue ou relative)</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametre-statistique-modes-tableau.png" alt="Mode dans tableau" loading="lazy" width="321" height="865"> </figure>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametre-statistique-modes.png" alt="Mode sur graphique" loading="lazy" width="587" height="306"> </figure>
 <h6>À retenir - Mode</h6>
 <p>Ses propriétés&nbsp;:</p>
 <ul>
 <li>Il est possible d’avoir plusieurs modes.</li>
-<li>Les modes relatifs sont toutes les valeurs précédées ou suivies de valeurs de fréquences inférieures.</li></ul>
+<li>Les modes relatifs sont toutes les valeurs précédées et suivies de valeurs de fréquence inférieure.</li></ul>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques8.jpg" alt="Parametres de position" loading="lazy" width="263" height="97"> </figure>
 <h4 id="quantiles">Quantiles</h4>
 <p>Les quantiles divisent la distribution en plusieurs secteurs d’intérêt.</p>
 <h5>Quartiles</h5>
 <p>Les quantiles habituellement calculés sont les quartiles&nbsp;:</p>
 <ul>
-<li>Q1: 25% des valeurs sont inférieures au premier quartile</li>
-<li>Q2 ou médiane: 50% des valeurs sont inférieures au deuxième quartile</li>
-<li>Q3&nbsp;: 75% des valeurs sont inférieures au troisième quartile</li></ul>
+<li>Q1&nbsp;: 25&nbsp;% des valeurs sont inférieures au premier quartile</li>
+<li>Q2 ou médiane&nbsp;: 50&nbsp;% des valeurs sont inférieures au deuxième quartile</li>
+<li>Q3&nbsp;: 75&nbsp;% des valeurs sont inférieures au troisième quartile</li></ul>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques17.jpg" alt="les quartiles" loading="lazy" width="302" height="528"> </figure>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametre-statistique-quartiles.png" alt="les quartiles" loading="lazy" width="586" height="307"> </figure>
-<p>On interprète le graphique de façon suivante&nbsp;:</p>
+<p>On interprète le graphique de la façon suivante&nbsp;:</p>
 <ul>
-<li>25% des valeurs sont inférieures ou égale à 9</li>
-<li>50% des valeurs sont inférieures ou égale à 12</li>
-<li>75% des valeurs sont inférieures ou égale à 14</li></ul>
-<p>Il est possible de choisir d’autre quantiles tel que Déciles, les Centiles, ou des Percentiles particuliers (par exemple 5% ou 95%).</p>
+<li>25&nbsp;% des valeurs sont inférieures ou égales à 9</li>
+<li>50&nbsp;% des valeurs sont inférieures ou égales à 12</li>
+<li>75&nbsp;% des valeurs sont inférieures ou égales à 14</li></ul>
+<p>Il est possible de choisir d’autres quantiles, tels que les déciles, les centiles ou des percentiles particuliers (par exemple 5&nbsp;% ou 95&nbsp;%).</p>
 <h6>À retenir - Quantiles</h6>
 <p>Ses propriétés&nbsp;:</p>
 <ul>
@@ -154,22 +154,22 @@
 <li>Percentiles particuliers</li></ul></li></ul>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h3>Les paramètres de dispersion</h3>
 <p>Ces paramètres rendent compte de l’étalement des données. Cela permet de montrer si les données sont éloignées ou proches de la moyenne.</p>
 <h4 id="etendue">Étendue</h4>
-<p>Il s’agit de différence entre les valeurs extrêmes de la distribution.</p>
+<p>Il s’agit de la différence entre les valeurs extrêmes de la distribution.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques19.jpg" alt="Étendue" loading="lazy" width="255" height="46"> </figure>
-<h5>À retenir - Etendue</h5>
+<h5>À retenir - Étendue</h5>
 <p>Ses propriétés&nbsp;:</p>
 <ul>
 <li>Le plus facile à calculer</li>
 <li>Très sensible aux valeurs extrêmes</li>
 <li>Indépendant de la valeur de position</li>
-<li>Ne tient pas compte des valeurs comprises entre les valeurs minimum et maximum</li></ul>
+<li>Ne tient pas compte des valeurs comprises entre les valeurs minimale et maximale</li></ul>
 <h4 id="iqr">Intervalle Interquartile IQR</h4>
-<p>Il s’agit de la différence entre les valeurs du troisième et premier quartile.</p>
+<p>Il s’agit de la différence entre les valeurs du troisième et du premier quartile.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques20.jpg" alt="Intervalle Interquartile IQR" loading="lazy" width="245" height="40"> </figure>
 <p>IQR = 14 - 9 = 5</p>
 <h5>À retenir - IQR</h5>
@@ -180,23 +180,23 @@
 <h4 id="ecartalamoyenne">Écarts à la moyenne</h4>
 <p>Il s’agit des écarts de chaque valeur par rapport à la moyenne.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques21.jpg" alt="Écarts à la moyenne" loading="lazy" width="161" height="777"></figure>
-<h5>À retenir - Ecart à la moyenne</h5>
+<h5>À retenir - Écart à la moyenne</h5>
 <ul>
 <li>On constate des écarts positifs et des écarts négatifs.</li>
-<li>L’addition de tous ces écarts donne comme résultat une valeur égale. Cela ne permet pas de donner d’information sur la dispersion.</li>
+<li>L’addition de tous ces écarts donne comme résultat une valeur égale à zéro. Cela ne permet pas de donner d’information sur la dispersion.</li>
 <li>Il s’agit des valeurs absolues des écarts à la moyenne</li></ul>
 <h4 id="ecartmoyenabsolu">L’écart absolu moyen</h4>
 <p>Il s’agit de la moyenne arithmétique des valeurs absolues des écarts de chaque valeur par rapport à la moyenne.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques30.png" alt="L'écart  absolu moyen" loading="lazy" width="398" height="1141"></figure>
 <p>Sur cette dernière ligne, vous visualisez la moyenne calculée à partir des valeurs de cette même colonne.</p>
-<h5>À retenir - Ecart moyen absolu</h5>
+<h5>À retenir - Écart moyen absolu</h5>
 <ul>
 <li>Prend en compte toutes les observations et montre la dispersion des données autour de la moyenne.</li>
 <li>Peu sensible aux valeurs extrêmes</li>
-<li>Relativement simple à calculer et comprendre.</li>
+<li>Relativement simple à calculer et à comprendre.</li>
 <li>Il ne permet pas la réalisation de calculs ultérieurs car les signes algébriques sont ignorés.</li></ul>
 <h4 id="variance">Variance</h4>
-<p>Il s’agit de la moyenne des carrés des écarts.<br> Il rend compte de l’éloignement de chaque valeur par rapport à la moyenne.</p>
+<p>Il s’agit de la moyenne des carrés des écarts.<br> Elle rend compte de l’éloignement de chaque valeur par rapport à la moyenne.</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques25.jpg" alt="Variance calcul" loading="lazy" width="189" height="149"> </figure>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques23.png" alt="Variance tableau" loading="lazy" width="501" height="1141"> </figure>
 <h5>À retenir - Variance</h5>
@@ -204,24 +204,24 @@
 <ul>
 <li>Toujours positif</li>
 <li>Dépendant de la valeur de position</li>
-<li>Pas d’unité du même ordre que la valeur étudié</li></ul>
+<li>Pas d’unité du même ordre que la valeur étudiée</li></ul>
 <h4 id="ecartype">Écart-type</h4>
-<p>Il s’agit de la racine carré de la variance</p>
+<p>Il s’agit de la racine carrée de la variance</p>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques26.jpg" alt="Écart-type" loading="lazy" width="187" height="150"> </figure>
 <h5 id="estimateurecarttype">Écart-type établi à partir d’un échantillon</h5>
-<p>Si on prend une série de n observations indépendante x<sub>i</sub> dont la moyenne est <span class="moy"> x </span> .</p>
+<p>Si on prend une série de n observations indépendantes x<sub>i</sub> dont la moyenne est <span class="moy"> x </span>.</p>
 <h6>Soit par l’écart-type expérimental</h6>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques32.png" alt="Écart-type établi à partir d'un échantillon par l'écart-type expérimental" loading="lazy" width="170" height="73"> </figure>
-<p><strong> Remarque</strong>&nbsp;: généralement,&nbsp; le symbole σ est employé pour désigner l’écart-type, et <em>s</em> l’estimateur de l’écart-type. Ainsi, lorsque l’on calcule l’écart-type d’une grandeur à partir d’un échantillon, seule une estimation s de l’écart-type σ peut être obtenue. Le calcul est lui aussi différent puisque l’on utilise un nombre de degrés de liberté de n-1, car on ne connait pas l’ensemble de la population.</p>
+<p><strong> Remarque</strong>&nbsp;: généralement,&nbsp; le symbole σ est employé pour désigner l’écart-type, et <em>s</em> l’estimateur de l’écart-type. Ainsi, lorsque l’on calcule l’écart-type d’une grandeur à partir d’un échantillon, seule une estimation s de l’écart-type σ peut être obtenue. Le calcul est lui aussi différent puisque l’on utilise un nombre de degrés de liberté de n-1, car on ne connaît pas l’ensemble de la population.</p>
 <h6 id="estimateurecarttypeetendue">Soit par l’étendue</h6>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques31.png" alt="Écart-type établi à partir d'un échantillon par l'étendue" loading="lazy" width="93" height="57"> </figure>
 <p><strong> W<sub>s </sub></strong> (noté parfois <strong>R</strong>) est l’étendue et <strong>d<sub>n</sub></strong> est un coefficient dont la valeur dépend de la taille de l’échantillon. <br> Si l’on veut calculer l’écart-type avec cette méthode, on doit supposer que la distribution des valeurs de la population suit une loi normale. Elle est lue dans le tableau suivant&nbsp;:</p>
 <p>La valeur de <strong>d<sub>n</sub></strong> sera récupérée dans le tableau suivant&nbsp;:</p>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead><tr> <th scope="col">n</th> <th scope="col">d2</th> </tr> </thead> <tbody> <tr> <td>2</td> <td>1.128</td> </tr> <tr> <td>3</td> <td>1.693</td> </tr> <tr> <td>4</td> <td>2.059</td> </tr> <tr> <td>5</td> <td>2.326</td> </tr> <tr> <td>6</td> <td>2.534</td> </tr> <tr> <td>7</td> <td>2.704</td> </tr> <tr> <td>8</td> <td>2.847</td> </tr> <tr> <td>9</td> <td>2.970</td> </tr> <tr> <td>10</td> <td>3.078</td> </tr> <tr> <td>11</td> <td>3.173</td> </tr> <tr> <td>12</td> <td>3.258</td> </tr> <tr> <td>13</td> <td>3.336</td> </tr> <tr> <td>14</td> <td>3.407</td> </tr> <tr> <td>15</td> <td>3.472</td> </tr> <tr> <td>16</td> <td>3.532</td> </tr> <tr> <td>17</td> <td>3.588</td> </tr> <tr> <td>18</td> <td>3.640</td> </tr> <tr> <td>19</td> <td>3.689</td> </tr> <tr> <td>20</td> <td>3.735</td> </tr> <tr> <td>21</td> <td>3.778</td> </tr> <tr> <td>22</td> <td>3.819</td> </tr> <tr> <td>23</td> <td>3.858</td> </tr> <tr> <td>24</td> <td>3.895</td> </tr> <tr> <td>25</td> <td>3.931</td> </tr> </tbody> </table></div>
-<p>Si la taille de l’échantillon est supérieur à 10, le meilleur estimateur de σ est l’écart-type expérimental.</p>
+<table> <thead><tr> <th scope="col">n</th> <th scope="col">d2</th> </tr> </thead> <tbody> <tr> <td>2</td> <td>1,128</td> </tr> <tr> <td>3</td> <td>1,693</td> </tr> <tr> <td>4</td> <td>2,059</td> </tr> <tr> <td>5</td> <td>2,326</td> </tr> <tr> <td>6</td> <td>2,534</td> </tr> <tr> <td>7</td> <td>2,704</td> </tr> <tr> <td>8</td> <td>2,847</td> </tr> <tr> <td>9</td> <td>2,970</td> </tr> <tr> <td>10</td> <td>3,078</td> </tr> <tr> <td>11</td> <td>3,173</td> </tr> <tr> <td>12</td> <td>3,258</td> </tr> <tr> <td>13</td> <td>3,336</td> </tr> <tr> <td>14</td> <td>3,407</td> </tr> <tr> <td>15</td> <td>3,472</td> </tr> <tr> <td>16</td> <td>3,532</td> </tr> <tr> <td>17</td> <td>3,588</td> </tr> <tr> <td>18</td> <td>3,640</td> </tr> <tr> <td>19</td> <td>3,689</td> </tr> <tr> <td>20</td> <td>3,735</td> </tr> <tr> <td>21</td> <td>3,778</td> </tr> <tr> <td>22</td> <td>3,819</td> </tr> <tr> <td>23</td> <td>3,858</td> </tr> <tr> <td>24</td> <td>3,895</td> </tr> <tr> <td>25</td> <td>3,931</td> </tr> </tbody> </table></div>
+<p>Si la taille de l’échantillon est supérieure à 10, le meilleur estimateur de σ est l’écart-type expérimental.</p>
 <div class="cadre-l">
-<p class="tc">À retenir - écart type</p>
+<p class="tc">À retenir - écart-type</p>
 <p>Ses propriétés&nbsp;:</p>
 <ul>
 <li>Mesure la dispersion autour de la moyenne</li>
@@ -231,11 +231,11 @@
 <li>Sensible aux valeurs extrêmes</li></ul> </div>
 <p>Si la distribution suit une loi normale, il est possible de dire que&nbsp;:</p>
 <ul>
-<li>entre le 0 et ±1σ vous aurez <strong>68.3</strong>% de vos observations.</li>
-<li>entre le 0 et ±2σ vous aurez <strong>95.4</strong>% de vos observations.</li>
-<li>entre le 0 et ±3σ vous aurez <strong>99.7</strong>.% de vos observations.</li></ul>
+<li>entre -1σ et +1σ, vous aurez <strong>68,3</strong>&nbsp;% de vos observations.</li>
+<li>entre -2σ et +2σ, vous aurez <strong>95,4</strong>&nbsp;% de vos observations.</li>
+<li>entre -3σ et +3σ, vous aurez <strong>99,7</strong>&nbsp;% de vos observations.</li></ul>
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametre-statistique-minimum-loi-normale-ecart-type.png" alt="distribution qui suit une loi normale avec dispersion" loading="lazy" width="465" height="397"> </figure>
-<p>Vous trouverez un dossier complet sur ce sujet sur la page <a href="statistique-distribution-loi-normale.html">distribution normale</a> .</p>
+<p>Vous trouverez un dossier complet sur ce sujet sur la page <a href="statistique-distribution-loi-normale.html">distribution normale</a>.</p>
 <h3>Combinaison position/dispersion</h3>
 <h4>Le coefficient de variation</h4>
 <p>Il combine les paramètres de moyenne et d’écart-type.</p>
@@ -243,12 +243,12 @@
 <figure> <img src="img/statistique/statistiquedescriptive/univarie/quantitative/parametresstatistiques29.jpg" alt="Le coefficient de variation" loading="lazy" width="196" height="150"> </figure>
 <h3>Détection de valeurs aberrantes</h3>
 <h4>Règle de J. Tukey</h4>
-<p>Une valeur aberrante est une donnée qui s’écarte de façon marquée de l’ensemble des autres données. Une règle pratiques utilisées pour identifier une valeur aberrante est la suivante&nbsp;:</p>
-<p><strong>Règle</strong>&nbsp;: Une donnée peut-être appeler valeur aberrante si elle s’écarte d’une distance d’au moins 1,5x au-dessus du troisième quartile ou en dessous du premier quartier.</p>
-<p>Une valeur aberrante doit être examinée avec soin pour identifier la cause d’éventuelles de cet écart important par rapport à l’ensemble des données.</p>
+<p>Une valeur aberrante est une donnée qui s’écarte de façon marquée de l’ensemble des autres données. Une règle pratique utilisée pour identifier une valeur aberrante est la suivante&nbsp;:</p>
+<p><strong>Règle</strong>&nbsp;: Une donnée peut être appelée valeur aberrante si elle s’écarte d’une distance d’au moins 1,5 fois l’intervalle interquartile (IQR) au-dessus du troisième quartile ou en dessous du premier quartile.</p>
+<p>Une valeur aberrante doit être examinée avec soin pour identifier la cause éventuelle de cet écart important par rapport à l’ensemble des données.</p>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h2 id="autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</h2>
 <ul class="liens">

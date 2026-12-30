@@ -52,7 +52,7 @@
 <article class="cours">
 <section class="pan" id="o-comprendre" aria-label="Comprendre">
 <h2 id="qu-est-ce-qu-une-distribution">Qu’est-ce qu’une distribution&nbsp;?</h2>
-<p class="cadre-l">Une <strong>distribution</strong> est une fonction qui associe une <strong>fréquence d’apparition</strong> à une <strong>classe de valeur</strong>. Cette fonction permet de résumer l’information contenue dans un <strong>ensemble de données</strong>.</p>
+<p class="cadre-l">Une <strong>distribution</strong> est une fonction qui associe une <strong>fréquence d’apparition</strong> à une <strong>classe de valeurs</strong>. Cette fonction permet de résumer l’information contenue dans un <strong>ensemble de données</strong>.</p>
 <p>Une distribution n’est pas un graphique. Une distribution est souvent associée à un graphique, mais n’en est pas un. Cette erreur est très répandue. Nous verrons plus loin quelles en sont les raisons.</p>
 <figure><img src="img/statistique/distribution/concept-distribution.PNG" alt="Les distributions statistiques - association" width="609" height="270"></figure>
 <p>Le premier type de représentation est sous forme de tableau.</p>
@@ -65,7 +65,7 @@
 <p class="ln">Statistique épidémiologie</p>
 <p class="la">Thierry Ancelle</p><a class="btn" href="https://www.amazon.fr/gp/product/2224035225/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2224035225&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=039fa8a0628c33e248b25439c375f657" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h3>Distribution de fréquences relatives et distribution de probabilité</h3>
-<p>La <strong>distribution de fréquences</strong> <strong>relatives</strong> comptabilise le nombre de fois qu’un "événement" d’intérêt intervient. Il se base sur des observations.</p>
+<p>La <strong>distribution de fréquences</strong> <strong>relatives</strong> comptabilise le nombre de fois qu’un "événement" d’intérêt intervient. Elle se base sur des observations.</p>
 <ul>
 <li><strong>Exemple </strong>: Par exemple on lance 100 fois un dé et on compte combien de fois chaque face apparaît.</li></ul>
 <p>La <strong>distribution de probabilité,</strong> elle, permet d’approximer la distribution de fréquences d’une population qui est étudiée. Elle <strong>n’est pas </strong>le fruit d’observations.</p>
@@ -76,20 +76,20 @@
 <h2 id="distribution-de-frequences-relatives">Distribution de fréquences relatives</h2>
 <div class="cadre-l">
 <p class="tc">Exemple de variable discrète&nbsp;: Distribution des classes d’âges</p>
-<p>Une enquête est réalisée auprès de 1000 individus Hommes qui ont été interrogés au sujet de leur classe d’âge. Ces individus ont été choisis au hasard sur l’avenue des Champs Elysée. Cette enquête donne le jeu de donnée suivant ci-dessous.</p>
+<p>Une enquête est réalisée auprès de 1 000 hommes qui ont été interrogés au sujet de leur classe d’âge. Ces individus ont été choisis au hasard sur l’avenue des Champs-Élysées. Cette enquête donne le jeu de données ci-dessous.</p>
 <figure> <img src="img/statistique/distribution/distributionjeudedonneesage.png" alt="Extrait des données brutes d'âge" width="108" height="532" loading="lazy"> </figure>
 <p>Vous avez ici un extrait des 21 premières valeurs.</p>
-<p>Pour réaliser l’enquête, la classe d’âge a été déterminée à partir de l’âge des individus. Ainsi, une personne ayant 52 ans appartient à la classe d’âge 50. La variable <strong>classe d’âge</strong> est une <a href="statistique-variables.html">variable discrète</a> , car il y a une rupture entre les différentes classes d’âge.</p>
+<p>Pour réaliser l’enquête, la classe d’âge a été déterminée à partir de l’âge des individus. Ainsi, une personne ayant 52 ans appartient à la classe d’âge 50. La variable <strong>classe d’âge</strong> est une <a href="statistique-variables.html">variable discrète</a>, car il y a une rupture entre les différentes classes d’âge.</p>
 <p><strong>Questions&nbsp;: </strong></p>
 <p><strong>"Quelle est la probabilité que si nous interrogions une nouvelle personne, sa classe d’âge soit 30 ?"</strong></p>
 <p>Grâce à notre connaissance de la distribution, nous pourrons répondre à cette question.</p>
 <p class="tc">Représentation de la distribution sous forme de tableau&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/distributionfrequenceage.png" alt="Tableau des fréquences par classe d'âge" loading="lazy" width="198" height="357"> </figure>
-<p>A partir du jeu de données, on peut établir le tableau de fréquence ci-dessus simplement en dénombrant les individus appartenant à chaque catégorie. Ici, on peut clairement observer l’association d’une fréquence à une classe de valeur.</p>
-<p>Il est possible à partir de ce moment de déterminer la fréquence relative (C’est-à-dire une probabilité). Cette probabilité est calculée en faisant le rapport entre la fréquence et l’effectif total de la population. <strong>p(x)=n<sub>i</sub>/N</strong><br> <br> Par exemple pour la classe d’âge 50, on fera le calcul&nbsp;: 272/1000 = 0.272. <br> <br> On fera de même pour chaque n<sub>i</sub>.<br> Ce résultat est arrondi à 0.3 dans le tableau suivant&nbsp;:</p>
+<p>À partir du jeu de données, on peut établir le tableau de fréquence ci-dessus simplement en dénombrant les individus appartenant à chaque catégorie. Ici, on peut clairement observer l’association d’une fréquence à une classe de valeur.</p>
+<p>Il est possible à partir de ce moment de déterminer la fréquence relative (c’est-à-dire une probabilité). Cette probabilité est calculée en faisant le rapport entre la fréquence et l’effectif total de la population. <strong>p(x)=n<sub>i</sub>/N</strong><br> <br> Par exemple pour la classe d’âge 50, on fera le calcul&nbsp;: 272/1000 = 0,272. <br> <br> On fera de même pour chaque n<sub>i</sub>.<br> Ce résultat est arrondi à 0,3 dans le tableau suivant&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/distributionfrequenceetprobabiliteage.PNG" alt="Tableau des fréquences et des probabilités par classe d'âge" width="315" height="362" loading="lazy"> </figure>
-<p>A partir cette distribution il est possible de répondre à la question soulevée plus haut&nbsp;: <strong>"Quelle est la probabilité que si nous interrogions une nouvelle personne, sa classe d’âge soit 30 ?"</strong> La réponse sera 0.174, On pourra alors affirmer que nous avons environ 20% de chance que cette personne soit de la classe d’âge 30.</p> </div>
-<p>A partir de maintenant vous pouvez toucher du doigt la puissance des statistiques qui permettent de présager d’un résultat avant même d’en d’avoir fait une expérience. Grâce à ce tableau, si vous deviez miser $10 sur la classe d’âge de la prochaine personne interrogée vous miseriez sur la classe d’âge 50 car c’est elle qui a la probabilité d’occurrence la plus grande dans notre exemple.</p>
+<p>À partir de cette distribution, il est possible de répondre à la question soulevée plus haut&nbsp;: <strong>"Quelle est la probabilité que si nous interrogions une nouvelle personne, sa classe d’âge soit 30 ?"</strong> La réponse sera 0,174. On pourra alors affirmer que nous avons environ 17&nbsp;% de chances que cette personne soit de la classe d’âge 30.</p> </div>
+<p>À partir de maintenant vous pouvez toucher du doigt la puissance des statistiques qui permettent de présager d’un résultat avant même d’en avoir fait une expérience. Grâce à ce tableau, si vous deviez miser 10&nbsp;$ sur la classe d’âge de la prochaine personne interrogée, vous miseriez sur la classe d’âge 50 car c’est elle qui a la probabilité d’occurrence la plus grande dans notre exemple.</p>
 <h3>Représentation de la distribution sous forme de graphique</h3>
 <figure> <img src="img/statistique/distribution/distributionfrequenceagegraph.png" alt="Représentation de la distribution sous forme de graphiquee" loading="lazy" width="417" height="361"> </figure>
 <p>La distribution d’une <strong>variable</strong> <strong>discrète</strong> se représente sous forme de graphique en barres. Cela est possible, car il n’y a qu’un nombre limité et fini de catégories.</p>
@@ -101,53 +101,53 @@
 </section>
 <section class="pan" id="o-variable-continue" aria-label="Variable continue">
 <h2 id="variable-continue">Variable continue</h2>
-<h3><strong>Exemple de variable continue</strong>: Distribution des poids</h3>
-<p>Le poids de 1000 individus est recueilli et donne le jeu de données suivant ci-dessous.</p>
+<h3><strong>Exemple de variable continue</strong>&nbsp;: Distribution des poids</h3>
+<p>Le poids de 1 000 individus est recueilli et donne le jeu de données ci-dessous.</p>
 <figure> <img src="img/statistique/distribution/distributionjeudedonnees.png" alt="Extrait d'un tableau de données brutes" width="115" height="533" loading="lazy"> </figure>
-<p>Vous avez ici un extrait des 21 premières valeurs. On remarquera tout de suite qu’il s’agit de <strong>variables</strong> <strong>continues</strong>.</p>
-<p>Maintenant, je vous pose la question suivante&nbsp;: <br> <strong>"Quelle est la probabilité que si nous interrogions une nouvelle personne, son poids soit égale à 60 kg ?"</strong></p>
+<p>Vous avez ici un extrait des 21 premières valeurs. On remarquera tout de suite qu’il s’agit d’une <strong>variable</strong> <strong>continue</strong>.</p>
+<p>Maintenant, je vous pose la question suivante&nbsp;: <br> <strong>"Quelle est la probabilité que si nous interrogions une nouvelle personne, son poids soit égal à 60&nbsp;kg ?"</strong></p>
 <p>C’est grâce à notre connaissance de la distribution que nous pourrons répondre à cette question.</p>
-<h3>Représentation de la distribution sous forme de tableau:</h3>
+<h3>Représentation de la distribution sous forme de tableau&nbsp;:</h3>
 <figure><img src="img/statistique/distribution/distributionfrequence.png" alt="Tableau des fréquences par classe" loading="lazy" width="203" height="357"></figure>
-<p>Le regroupement en classe d’une variable continue engendre une perte d’information. Pour pallier à cela, il est possible de diminuer l'<strong>amplitude des classes</strong> et donc, donc d’augmenter leur nombre.<br> La représentation ci-dessous indique une amplitude de classe de a=10.</p>
-<figure><img src="img/statistique/distribution/distribution-largeur-classe-histogramme.png" alt="Histogramme avec une largeur de classe de 10" loading="lazy" width="501" height="364"></figure>   En agissant sur la largeur de la classe en la diminuant cela a pour conséquence de diminuer l’effectif de chaque classe. Cela implique également une diminution de leur fréquence relative.<br> Cela se traduit par une diminution de la hauteur et de la largeur des barres. En revanche la somme des fréquences relative dans l’air total de l’histogramme est toujours égal à 100&nbsp;% .  <figure><img src="img/statistique/distribution/distribution-impact-augmentation-nombre-classe-graphique.PNG" alt="Trois histogrammes des mêmes données avec de plus en plus de classes&nbsp;: les barres deviennent plus basses" loading="lazy" width="1540" height="354"></figure>  Si on augmente de façon trop importante le nombre de classes, la hauteur de chaque barre diminuera tellement que le graphique deviendra illisible. <br> Pour pallier ce problème, il faut diviser la probabilité <strong>p(x)</strong> par l’amplitude de la classe <strong>a</strong> soit la largeur du rectangle. f(x)=p(x)/a <br>
+<p>Le regroupement en classe d’une variable continue engendre une perte d’information. Pour pallier cela, il est possible de diminuer l’<strong>amplitude des classes</strong> et donc d’augmenter leur nombre.<br> La représentation ci-dessous indique une amplitude de classe de a=10.</p>
+<figure><img src="img/statistique/distribution/distribution-largeur-classe-histogramme.png" alt="Histogramme avec une largeur de classe de 10" loading="lazy" width="501" height="364"></figure>   Réduire la largeur de la classe a pour conséquence de diminuer l’effectif de chaque classe. Cela implique également une diminution de leur fréquence relative.<br> Cela se traduit par une diminution de la hauteur et de la largeur des barres. En revanche la somme des fréquences relatives dans l’aire totale de l’histogramme est toujours égale à 100&nbsp;% .  <figure><img src="img/statistique/distribution/distribution-impact-augmentation-nombre-classe-graphique.PNG" alt="Trois histogrammes des mêmes données avec de plus en plus de classes&nbsp;: les barres deviennent plus basses" loading="lazy" width="1540" height="354"></figure>  Si on augmente de façon trop importante le nombre de classes, la hauteur de chaque barre diminuera tellement que le graphique deviendra illisible. <br> Pour pallier ce problème, il faut diviser la probabilité <strong>p(x)</strong> par l’amplitude de la classe <strong>a,</strong> soit la largeur du rectangle. f(x)=p(x)/a <br>
 <figure><img src="img/statistique/distribution/distribution-impact-augmentation-nombre-classe-graphique-densite.PNG" alt="Trois histogrammes de densité des mêmes données avec de plus en plus de classes&nbsp;: la hauteur reste comparable" loading="lazy" width="1540" height="354"></figure>
-<p>L’air de chaque rectangle représente toujours la fréquence relative de la classe et F de X est appelée densité de fréquence relative.</p>
-<h3>Représentation de la distribution sous forme de ligne continue:</h3>
+<p>L’aire de chaque rectangle représente toujours la fréquence relative de la classe et f(x) est appelée densité de fréquence relative.</p>
+<h3>Représentation de la distribution sous forme de ligne continue&nbsp;:</h3>
 <figure> <img src="img/statistique/distribution/distributionpoidsgraph.png" alt="Représentation de la distribution sous forme de ligne continue" loading="lazy" width="924" height="546"> </figure>
-<p>Comme nous l’avons vue, si on augmente le nombre de classes, la représentation d’une distribution d’une <strong>variable continue</strong> se présente sous la forme d’une ligne continue. Au delà d’un certain nombre de classes, il n’est pas possible de représenter la distribution de cette variable sous forme de barre.</p>
+<p>Comme nous l’avons vu, si on augmente le nombre de classes, la représentation d’une distribution d’une <strong>variable continue</strong> se présente sous la forme d’une ligne continue. Au-delà d’un certain nombre de classes, il n’est pas possible de représenter la distribution de cette variable sous forme de barres.</p>
 <p>Cette ligne s’appelle la fonction de densité de probabilité.</p>
 <div class="cadre-l">
 <p class="tc">Propriétés</p>
 <p>Nous pouvons tirer des propriétés intéressantes.</p>
 <figure><img src="img/statistique/distribution/distribution-poids-graph-amplitude.png" alt="Courbe de distribution avec l'aire comprise entre A et B colorée" loading="lazy" width="977" height="639"></figure>
 <ul>
-<li>L’air contenu sous la courbe entre deux valeurs A et B représente la probabilité que X soit comprise entre A et B.</li>
-<li>L’air contenue sous la courbe avant une valeur représente la probabilité que X soit inférieur à A. L’air contenu sous la courbe après une valeur B représente la probabilité que X soit supérieur à B.</li>
-<li>L’aire sous la courbe représente la somme totale de toutes les probabilités de chaque valeur de la variable X elle est égal à 1.</li></ul> </div>
-<p>Si l’on souhaite connaître la probabilité associée au poids de 60kg, on ne peut pas juste lire la valeur associée&nbsp;:</p>
+<li>L’aire contenue sous la courbe entre deux valeurs A et B représente la probabilité que X soit compris entre A et B.</li>
+<li>L’aire contenue sous la courbe avant une valeur représente la probabilité que X soit inférieur à A. L’aire contenue sous la courbe après une valeur B représente la probabilité que X soit supérieur à B.</li>
+<li>L’aire sous la courbe représente la somme totale de toutes les probabilités de chaque valeur de la variable X&nbsp;: elle est égale à 1.</li></ul> </div>
+<p>Si l’on souhaite connaître la probabilité associée au poids de 60&nbsp;kg, on ne peut pas juste lire la valeur associée&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/distributionpoidsgraph60probabilite.png" alt="Courbe de distribution avec la lecture de la valeur au point 60" width="1204" height="740" loading="lazy"> </figure>
-<p>En effet, il n’y a pas 23% de personnes qui ont exactement un poids de 60kg. La probabilité qu’une personne sélectionnée au hasard fasse exactement 60kg est quasiment de 0.</p>
-<p>Pour pallier ce problème, il est possible de changer légèrement l’énoncé du problème et au lieu de spécifier une valeur précise, préciser plutôt une plage de valeurs. Dans le cas suivant l’aire entre 59 et 61&nbsp;: P (59&lt;x&lt;61). Dans une situation avec des <strong>variables continues</strong>, les probabilités sont représentées par les <strong>aires</strong> en-dessous de la courbe. Plus l’aire sera grande plus la probabilité sera grande.</p>
-<p>Ce calcul pourra se faire en obtenant les valeurs grâce aux tables de la loi normale. Vous pouvez vous référer au dossier <a href="statistique-distribution-loi-normale.html"> loi normale</a> .</p>
+<p>En effet, il n’y a pas 23&nbsp;% de personnes qui ont exactement un poids de 60&nbsp;kg. La probabilité qu’une personne sélectionnée au hasard fasse exactement 60&nbsp;kg est quasiment de 0.</p>
+<p>Pour pallier ce problème, il est possible de changer légèrement l’énoncé du problème et au lieu de spécifier une valeur précise, préciser plutôt une plage de valeurs. Dans le cas suivant, il s’agit de l’aire entre 59 et 61&nbsp;: P (59&lt;x&lt;61). Dans une situation avec des <strong>variables continues</strong>, les probabilités sont représentées par les <strong>aires</strong> au-dessous de la courbe. Plus l’aire sera grande plus la probabilité sera grande.</p>
+<p>Ce calcul pourra se faire en obtenant les valeurs grâce aux tables de la loi normale. Vous pouvez vous référer au dossier <a href="statistique-distribution-loi-normale.html"> loi normale</a>.</p>
 <figure>  <img src="img/statistique/distribution/distributionpoidsgraph60aire59-61.png" alt="Courbe de distribution avec l'aire comprise entre 59 et 61 colorée" width="1204" height="740" loading="lazy"> </figure>
 <div class="cadre-l">
 <div class="tc">   Pour en savoir plus, consultez cette source&nbsp;!</div>
-<p>Pour aller plus loin consulter également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
+<p>Pour aller plus loin, consultez également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
 
 </section>
 <section class="pan" id="o-lois-de-probabilite" aria-label="Lois de probabilité">
 <h2 id="les-lois-de-distribution-de-probabilites">Les lois de distribution de probabilités</h2>
-<p>Théoriquement il existe une infinité de modèles de distribution. Les lois de probabilité se distinguent par&nbsp;:</p>
+<p>Théoriquement, il existe une infinité de modèles de distribution. Les lois de probabilité se distinguent par&nbsp;:</p>
 <ul>
 <li>leurs formes</li>
 <li>leurs paramètres de position</li>
 <li>leurs paramètres de dispersion</li></ul>
 <p>Pour déterminer le modèle que suit un processus, il faut exploiter les informations contenues dans l’échantillon grâce à des méthodes statistiques.</p>
-<p>Une fois que le modèle est déterminé, il est utilisé pour prédire les propriétés de l’ensemble de la population. Dans toute prévision il existe différents degrés de précision. Plus la taille de l’échantillon est grande meilleure est la précision.</p>
+<p>Une fois que le modèle est déterminé, il est utilisé pour prédire les propriétés de l’ensemble de la population. Dans toute prévision, il existe différents degrés de précision. Plus la taille de l’échantillon est grande, meilleure est la précision.</p>
 <p>Les distributions ont des fonctions de densité de probabilité qui leur sont attachées. Elles constituent des lois qui permettent de décrire la manière avec laquelle sont distribuées les valeurs.</p>
-<p>Une distribution de probabilités est simplement une énumération de tous les résultats possibles d’une expérience avec leurs probabilités respectives. Par exemple, le résultat d’un lancé de dés est soit 1,2,3,4,5, ou 6. Ces chiffres correspondent aux résultats possibles. Pour chacun de ces chiffres on associera une probabilité.</p>
-<p>La même logique peut être employée pour déterminer les probabilités relatives des résultats de 2 lancés de dés.</p>
+<p>Une distribution de probabilités est simplement une énumération de tous les résultats possibles d’une expérience avec leurs probabilités respectives. Par exemple, le résultat d’un lancer de dé est soit 1, 2, 3, 4, 5 ou 6. Ces chiffres correspondent aux résultats possibles. Pour chacun de ces chiffres on associera une probabilité.</p>
+<p>La même logique peut être employée pour déterminer les probabilités relatives des résultats de 2 lancers de dé.</p>
 <p>Pour réaliser cette étude il faut d’abord énumérer dans un tableau les résultats possibles&nbsp;:</p>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
 <table> <thead><tr> <th scope="col">Résultats</th> <th scope="col">Probabilité</th> </tr> </thead> <tbody> <tr> <td>2</td> <td></td> </tr> <tr> <td>3</td> <td></td> </tr> <tr> <td>4</td> <td></td> </tr> <tr> <td>5</td> <td></td> </tr> <tr> <td>6</td> <td></td> </tr> <tr> <td>7</td> <td></td> </tr> <tr> <td>8</td> <td></td> </tr> <tr> <td>9</td> <td></td> </tr> <tr> <td>10</td> <td></td> </tr> <tr> <td>11</td> <td></td> </tr> <tr> <td>12</td> <td></td> </tr> <tr> <td>Total</td> <td></td> </tr> </tbody> </table></div>
