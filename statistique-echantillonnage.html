@@ -52,51 +52,51 @@
 <article class="cours">
 <section class="pan" id="o-comprendre" aria-label="Comprendre">
 <h2 id="population-et-echantillon">Population et échantillon</h2>
-<p>Une <strong>population</strong>&nbsp;: L’ensemble des unités considérés par le statisticien. Il peut s’agir par exemple de l’ensemble des élèves d’une école.</p>
-<p><strong>Note</strong>&nbsp;: Lorsque l’on parle de population, on ne parle pas nécessairement d’êtres humain. Par exemple, on pourra considérer comme population, l’ensemble des habitantes de Tunis ou encore les pommes du pommier en bas de chez moi.</p>
-<p>Un <strong>échantillon</strong>&nbsp;: Sous-ensemble de la population choisi pour l’étude. Un échantillon est par nature incomplet, mais peu s’avérer tout à fait suffisant pour atteindre les objectifs de l’étude avec un niveau de confiance suffisant.</p>
+<p>Une <strong>population</strong>&nbsp;: l’ensemble des unités considérées par le statisticien. Il peut s’agir par exemple de l’ensemble des élèves d’une école.</p>
+<p><strong>Note</strong>&nbsp;: Lorsque l’on parle de population, on ne parle pas nécessairement d’êtres humains. Par exemple, on pourra considérer comme population, l’ensemble des habitantes de Tunis ou encore les pommes du pommier en bas de chez moi.</p>
+<p>Un <strong>échantillon</strong>&nbsp;: sous-ensemble de la population choisi pour l’étude. Un échantillon est par nature incomplet, mais peut s’avérer tout à fait suffisant pour atteindre les objectifs de l’étude avec un niveau de confiance suffisant.</p>
 <figure> <img src="img/statistique/echantillonage/populationechantillon.png" alt="Echantillonnage" width="284" height="199"> </figure>
 <p>Les mesures relatives à une <strong>population</strong> sont les <strong>paramètres</strong>. <br> Les mesures relatives à un <strong>échantillon</strong> sont appelées <strong>statistiques (ou estimateurs)</strong>.</p>
 <p>Nous allons voir que les terminologies et les symboles sont différents entre une population et un échantillon.</p>
 <h3>Les symboles</h3>
 <figure><img src="img/statistique/echantillonage/distributionechantillon0.png" alt="Echantillonnage - paramètres population et paramètres échantillon" loading="lazy" width="287" height="199"></figure>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead><tr> <th scope="col">Correspondance</th> <th scope="col"><strong>Population </strong></th> <th scope="col"><strong>Echantillon</strong></th> </tr> </thead> <tbody> <tr> <td>Moyenne</td> <td><p>μ</p></td> <td><p><span class="moy"> x </span></p></td> </tr> <tr> <td>Variance</td> <td><p>α<sup>2</sup></p></td> <td><p>s<sup>2</sup></p></td> </tr> <tr> <td>Ecart-type</td> <td><p>α</p></td> <td><p>s</p></td> </tr> <tr> <td>Taille</td> <td><p><em>N</em></p></td> <td><p>n</p></td> </tr> <tr> <td>Pourcentage</td> <td><p>π</p></td> <td><p><em>p</em></p></td> </tr> </tbody> </table></div>
+<table> <thead><tr> <th scope="col">Correspondance</th> <th scope="col"><strong>Population </strong></th> <th scope="col"><strong>Échantillon</strong></th> </tr> </thead> <tbody> <tr> <td>Moyenne</td> <td><p>μ</p></td> <td><p><span class="moy"> x </span></p></td> </tr> <tr> <td>Variance</td> <td><p>σ<sup>2</sup></p></td> <td><p>s<sup>2</sup></p></td> </tr> <tr> <td>Écart-type</td> <td><p>σ</p></td> <td><p>s</p></td> </tr> <tr> <td>Taille</td> <td><p><em>N</em></p></td> <td><p>n</p></td> </tr> <tr> <td>Pourcentage</td> <td><p>π</p></td> <td><p><em>p</em></p></td> </tr> </tbody> </table></div>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h2 id="pourquoi-faire-de-l-echantillonnage">Pourquoi faire de l’échantillonnage&nbsp;?</h2>
-<p>Lorsque l’on souhaite avoir des informations sur une population, il n’est pas toujours possible de considérer l’ensemble des entités. <br> Si par exemple votre population est l’ensemble des élèves d’une école, il <strong>est possible</strong> d’observer toute la population concernée. (<strong>recensement</strong>)<br> Si votre population est le nombre d’habitants du Maroc, alors là, il est <strong>plus difficile</strong> de faire des observations sur l’ensemble des individus, dans ce cas-là, on peut prélever des échantillons <strong>représentatifs</strong> de la population. L’image obtenue doit être fidèle à la population. L’avantage de l’échantillonnage et d’économiser des ressources.</p>
-<p>L’échantillon doit fournir suffisamment d’information pour qu’une inférence soit possible à propos des caractéristiques de la population ait le niveau de prévision requis. En effet, une estimation de paramètres (Moyenne ou écart type) d’une population à partir d’un échantillon s’accompagne nécessairement d’un <strong>degré de confiance</strong>.</p>
+<p>Lorsque l’on souhaite avoir des informations sur une population, il n’est pas toujours possible de considérer l’ensemble des entités. <br> Si, par exemple, votre population est l’ensemble des élèves d’une école, il <strong>est possible</strong> d’observer toute la population concernée (<strong>recensement</strong>).<br> Si votre population est l’ensemble des habitants du Maroc, il est <strong>plus difficile</strong> de faire des observations sur tous les individus&nbsp;: dans ce cas, on peut prélever des échantillons <strong>représentatifs</strong> de la population. L’image obtenue doit être fidèle à la population. L’avantage de l’échantillonnage est d’économiser des ressources.</p>
+<p>L’échantillon doit fournir suffisamment d’information pour qu’une inférence soit possible à propos des caractéristiques de la population avec le niveau de précision requis. En effet, une estimation de paramètres (moyenne ou écart-type) d’une population à partir d’un échantillon s’accompagne nécessairement d’un <strong>degré de confiance</strong>.</p>
 <h3>Les avantages de l’échantillonnage sont&nbsp;:</h3>
 <ul>
 <li>un coût moins élevé qu’un recensement</li>
 <li>une prise de décision plus rapide</li>
-<li>des destructions de produits limités (cas des contrôles destructifs).</li>
+<li>des destructions de produits limitées (cas des contrôles destructifs).</li>
 <li>la précision des échantillonnages peut être très proche de celle d’un recensement.</li></ul>
 <h3>Les enjeux de l’échantillonnage</h3>
-<p>Or, les résultats des échantillons ne donnent jamais exactement les mêmes valeurs que les caractéristiques de la population. On appelle cela l'<strong>erreur d’échantillonnage ou biais d’échantillonnage</strong>.</p>
-<p>Heureusement, l'<strong>erreur d’échantillonnage</strong> est quantifiable et les résultats obtenus à partir des échantillons sont utilisables pour la prise de décision.</p>
+<p>Les résultats des échantillons ne donnent jamais exactement les mêmes valeurs que les caractéristiques de la population. On appelle cela l’<strong>erreur d’échantillonnage</strong>.</p>
+<p>Heureusement, l’<strong>erreur d’échantillonnage</strong> est quantifiable et les résultats obtenus à partir des échantillons sont utilisables pour la prise de décision.</p>
 <p>En effet, associé à un certain degré de confiance, il sera possible de faire des approximations de la population.</p>
 <h3>Le choix de l’échantillon</h3>
 <p>On appelle <strong>sondage</strong> la méthode utilisée pour échantillonner.</p>
-<p>L’enjeu du choix de l’échantillon est de déterminer de quelles unités doivent être prises en compte pour constituer un échantillon représentatif de la population.</p>
+<p>L’enjeu du choix de l’échantillon est de déterminer quelles unités doivent être prises en compte pour constituer un échantillon représentatif de la population.</p>
 <h4>Les échantillonnages probabilistes</h4>
-<p>Un échantillon probabiliste est un échantillon pour lequel les chances de prélever chaque élément est connu avant même le prélèvement de l’échantillon. On notera les techniques d’échantillonnage suivantes&nbsp;:</p>
+<p>Un échantillon probabiliste est un échantillon pour lequel les chances de prélever chaque élément sont connues avant même le prélèvement de l’échantillon. On notera les techniques d’échantillonnage suivantes&nbsp;:</p>
 <ul>
-<li><strong>l’échantillonnage aléatoire simple&nbsp;: </strong>La probabilité de sélection de chaque membre d’une population a une chance égale d’être inclus à l’intérieur de l’échantillon. On peut, au besoin, utiliser la fonction aléatoire d’un tableur pour faire ce choix. (ALEA.ENTRE.BORNES ou ALEA) .<img src="img/excel/fonctionstat/alea.png" alt="Fonctions Excel ALEA et ALEA.ENTRE.BORNES pour générer des nombres aléatoires" loading="lazy" width="631" height="149"></li>
-<li><strong>Échantillonnage stratifié:</strong> Il s’agit de diviser la population en strates (regroupement par catégorie) distinctes en fonction de l’importance relative de chaque catégorie les résultats sont pondérés. (Les bananes de groupe 1 représente 55% des bananes vendu en France, Le groupe 2 représente 17%, le groupe 3...) Le prélèvement effectué sur les bananes de groupe 1 sera d’avantage pondéré que celui du groupe 2.</li>
-<li><strong>l’échantillonnage en grappes</strong>&nbsp;; la population est, là encore, subdivisée en groupe. Par exemple, prenons le cas d’un contrôle qualité d’un lot de 1000 pièces organisé en plateaux de 20 pièces. Au lieu de prélever 2 pièces dans chacun des 5 plateaux, le qualiticien pourra prélever l’ensemble des pièces dans les plateaux n°10,n°13 n°27,n°30 ,n°43&nbsp;; soit un total de 100 pièces.</li>
-<li><strong>L’échantillonnage systématique: </strong>L’expérimentateur détermine un écart, ou un intervalle, systématique entre chaque unité sélectionnée. Par exemple, toutes les 25 pièces. Par exemple, nous avons un listing de 5000 noms avec l’âge de ces personnes, nous souhaitons un échantillon de 250 personnes, on prélèvera alors le 20<sup>ème</sup> nom, puis le 40<sup>ème</sup> nom, puis le 60<sup>ème</sup> nom etc...</li></ul>
+<li><strong>l’échantillonnage aléatoire simple&nbsp;: </strong>chaque membre d’une population a une chance égale d’être inclus à l’intérieur de l’échantillon. On peut, au besoin, utiliser la fonction aléatoire d’un tableur pour faire ce choix. (ALEA.ENTRE.BORNES ou ALEA) .<img src="img/excel/fonctionstat/alea.png" alt="Fonctions Excel ALEA et ALEA.ENTRE.BORNES pour générer des nombres aléatoires" loading="lazy" width="631" height="149"></li>
+<li><strong>Échantillonnage stratifié&nbsp;:</strong> Il s’agit de diviser la population en strates (regroupement par catégorie) distinctes en fonction de l’importance relative de chaque catégorie&nbsp;; les résultats sont pondérés. (Les bananes du groupe 1 représentent 55&nbsp;% des bananes vendues en France, le groupe 2 représente 17&nbsp;%, le groupe 3...) Le prélèvement effectué sur les bananes du groupe 1 sera davantage pondéré que celui du groupe 2.</li>
+<li><strong>l’échantillonnage en grappes</strong>&nbsp;; la population est, là encore, subdivisée en groupes. Par exemple, prenons le cas d’un contrôle qualité d’un lot de 1000 pièces organisé en plateaux de 20 pièces. Au lieu de prélever 2 pièces dans chacun des 50 plateaux, le qualiticien pourra prélever l’ensemble des pièces dans les plateaux n°10, n°13, n°27, n°30 et n°43, soit un total de 100 pièces.</li>
+<li><strong>L’échantillonnage systématique&nbsp;: </strong>L’expérimentateur détermine un écart, ou un intervalle, systématique entre chaque unité sélectionnée. Par exemple, toutes les 25 pièces. Par exemple, nous avons un listing de 5000 noms avec l’âge de ces personnes, nous souhaitons un échantillon de 250 personnes, on prélèvera alors le 20e<sup></sup> nom, puis le 40e<sup></sup> nom, puis le 60e<sup></sup> nom, etc.</li></ul>
 <figure><img src="img/statistique/echantillonage/echantillonnagetype.png" alt="Echantillonnage - Aléatoire, stratifié, en grappe, systématique illustration" loading="lazy" width="592" height="719"></figure>
-<h4>Les échantillonnages non-probabilistes</h4>
-<p>Les échantillons <strong>non-probabilistes</strong> est un échantillon dans lequel le jugement de l’expérimentateur, ou d’autres facteurs affecte le résultat de l’échantillon.</p>
+<h4>Les échantillonnages non probabilistes</h4>
+<p>Un échantillon <strong>non probabiliste</strong> est un échantillon dans lequel le jugement de l’expérimentateur ou d’autres facteurs affectent le résultat de l’échantillon.</p>
 <p>On trouvera parmi ces méthodes&nbsp;:</p>
 <ul>
 <li>Les <strong>échantillons discrétionnaires</strong>. Ce sont des échantillons pour lesquels l’expérimentateur estime qu’ils sont représentatifs de la population. Il est toutefois difficile d’estimer à quel point cette estimation est proche de la réalité. En effet, la pertinence des résultats dépend de l’expérience de l’expérimentateur.</li>
-<li>L’échantillon issu d’une <strong>participation volontaire</strong> est une autre méthode qui dépend de la volonté des personnes sondés, cela engendre un biais dépendant de l’intérêt des personnes sondés sur le sujet.</li>
-<li>L'<strong>échantillon de commodité</strong> est également issu d’un échantillonnage non-probabiliste qui dépend par exemple de l’endroit d’où est réalisé le sondage. Par exemple, devant un restaurant. On parle de commodité car l’échantillon sera en partie déterminé par la disponibilité des individus. Ce type d’échantillonnage pose la question de la représentativité des résultats.</li></ul>
+<li>L’échantillon issu d’une <strong>participation volontaire</strong> est une autre méthode qui dépend de la volonté des personnes sondées&nbsp;; cela engendre un biais dépendant de l’intérêt des personnes sondées pour le sujet.</li>
+<li>L’<strong>échantillon de commodité</strong> est également issu d’un échantillonnage non probabiliste qui dépend par exemple de l’endroit où est réalisé le sondage. Par exemple, devant un restaurant. On parle de commodité car l’échantillon sera en partie déterminé par la disponibilité des individus. Ce type d’échantillonnage pose la question de la représentativité des résultats.</li></ul>
 
 </section>
 <section class="pan" id="o-taille-de-l-echantillon" aria-label="Taille de l’échantillon">
@@ -104,16 +104,16 @@
 <p>La formule donnant la taille minimale de l’échantillon est&nbsp;:</p>
 <p>Rappel des notations</p>
 <ul>
-<li><strong>n</strong> est la taille de la population</li>
+<li><strong>n</strong> est la taille minimale de l’échantillon</li>
 <li><strong>t</strong> coefficient de marge traduit du tableau de confiance</li>
-<li><strong>p</strong> Proportion de la population qui représente une caractéristique donnée. (Si p est inconnu, on utilise p=0.5)</li>
-<li><strong>e</strong> est la marge d’erreur choisie pour l’estimation (par exemple, si e=0.01, alors cela signifie que l’on veut connaître la proportion réelle à 1% près).</li></ul>
+<li><strong>p</strong> proportion de la population qui représente une caractéristique donnée. (Si p est inconnu, on utilise p=0,5)</li>
+<li><strong>e</strong> est la marge d’erreur choisie pour l’estimation (par exemple, si e=0,01, alors cela signifie que l’on veut connaître la proportion réelle à 1&nbsp;% près).</li></ul>
 <figure><img src="img/statistique/echantillonage/calcultailleechantillon7.png" alt="Formule taille échantillon" loading="lazy" width="101" height="38"></figure>
 <h3>Mise en œuvre des échantillonnages</h3>
-<p>Nous vous invitons à consulter des exemples concrets d’échantillonnage sur la page <a href="qualite-controle.html">contrôle qualité</a> .</p>
+<p>Nous vous invitons à consulter des exemples concrets d’échantillonnage sur la page <a href="qualite-controle.html">contrôle qualité</a>.</p>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 <h2 id="autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</h2>
 <ul class="liens">

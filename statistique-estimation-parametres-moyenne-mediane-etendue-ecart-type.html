@@ -52,36 +52,36 @@
 <p>Faire une estimation implique nécessairement d’accompagner une proposition d’un degré de confiance.</p>
 <div class="cadre-l">
 <p>Une<strong> estimation</strong>&nbsp;: Une estimation est une valeur spécifique ou une quantité obtenue pour une statistique telle que la moyenne de l’échantillon, le pourcentage de l’échantillon, la variance de l’échantillon.</p>
-<p>L'<strong>estimation</strong> est également un processus qui consiste à produire une estimation d’un paramètre de la population.</p>
-<p>Un <strong>estimateur</strong>&nbsp;: Un estimateur est une statistique qui est utilisé pour estimer un paramètre.</p>
+<p>L’<strong>estimation</strong> est également un processus qui consiste à produire une estimation d’un paramètre de la population.</p>
+<p>Un <strong>estimateur</strong>&nbsp;: Un estimateur est une statistique qui est utilisée pour estimer un paramètre.</p>
 <p>Par exemple la moyenne de l’échantillon <span class="moy">x</span> est un estimateur de la moyenne μ. Voir tableau ci-dessous&nbsp;:</p>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead><tr> <th scope="col">Correspondance</th> <th scope="col"><strong>Population </strong></th> <th scope="col"><strong>Echantillon</strong></th> </tr> </thead> <tbody> <tr> <td>Moyenne</td> <td><p>μ</p></td> <td><p><span class="moy">x</span></p></td> </tr> <tr> <td>Variance</td> <td><p>α<sup>2</sup></p></td> <td><p>s<sup>2</sup></p></td> </tr> <tr> <td>Ecart-type</td> <td><p>α</p></td> <td><p>s</p></td> </tr> <tr> <td>Taille</td> <td><p><em>N</em></p></td> <td><p>n</p></td> </tr> <tr> <td>Pourcentage</td> <td><p>π</p></td> <td><p><em>p</em></p></td> </tr> </tbody> </table></div>
+<table> <thead><tr> <th scope="col">Correspondance</th> <th scope="col"><strong>Population </strong></th> <th scope="col"><strong>Échantillon</strong></th> </tr> </thead> <tbody> <tr> <td>Moyenne</td> <td><p>μ</p></td> <td><p><span class="moy">x</span></p></td> </tr> <tr> <td>Variance</td> <td><p>σ<sup>2</sup></p></td> <td><p>s<sup>2</sup></p></td> </tr> <tr> <td>Écart-type</td> <td><p>σ</p></td> <td><p>s</p></td> </tr> <tr> <td>Taille</td> <td><p><em>N</em></p></td> <td><p>n</p></td> </tr> <tr> <td>Pourcentage</td> <td><p>π</p></td> <td><p><em>p</em></p></td> </tr> </tbody> </table></div>
 <figure> <img src="img/statistique/echantillonage/populationechantillon.png" alt="Estimationd e paramétres statistiques" width="284" height="199"></figure>
 <p>Un <strong>estimateur sans biais</strong>&nbsp;: Un estimateur sans biais est un estimateur pour lequel la distribution d’échantillonnage a une moyenne qui est égale au paramètre de la population qui est estimé.</p> </div>
 <h2 id="les-2-types-d-estimation">Les 2 types d’estimation</h2>
 <h3>L’estimation ponctuelle</h3>
 <p>L’estimation ponctuelle est une estimation où l’estimateur est un simple nombre utilisé pour estimer un paramètre de population.</p>
 <h3>L’estimation par intervalle</h3>
-<p>L’estimation par intervalle est une estimation où l’estimateur est une étendue de valeur utilisée pour estimer un paramètre de population.</p>
+<p>L’estimation par intervalle est une estimation où l’estimateur est une étendue de valeurs utilisée pour estimer un paramètre de population.</p>
 <p>En effet, il est assez exceptionnel, par exemple, que la moyenne d’un échantillon soit exactement égale à la moyenne de la population.</p>
 <h3>Quel type d’estimation choisir&nbsp;?</h3>
-<p>L’estimation ponctuelle le sera presque tout le temps fausse et surtout ne laissera pas présager de la précision de l’estimation. A la différence de l’estimation par intervalle qui donnera une étendue qui contiendra le paramètre de la population. Dans ce cas, l’erreur d’échantillonnage sera intégrée dans l’intervalle. La précision de l’estimation est donc quantifiée. Bien sûr, une estimation par intervalle peut être fausse, mais, à la différence de l’estimation ponctuelle le, la probabilité d’erreur de l’intervalle peut être déterminé.</p>
+<p>L’estimation ponctuelle sera presque tout le temps fausse et, surtout, ne laissera pas présager de la précision de l’estimation, à la différence de l’estimation par intervalle, qui donnera une étendue qui contiendra le paramètre de la population. Dans ce cas, l’erreur d’échantillonnage sera intégrée dans l’intervalle. La précision de l’estimation est donc quantifiée. Bien sûr, une estimation par intervalle peut être fausse, mais, à la différence de l’estimation ponctuelle, la probabilité d’erreur de l’intervalle peut être déterminée.</p>
 
 </section>
 <section class="pan" id="o-estimer-une-moyenne" aria-label="Estimer une moyenne">
 <h2 id="estimation-par-intervalle">Estimation par intervalle</h2>
 <h3>La largeur de l’intervalle</h3>
-<p>Un intervalle de confiance est un intervalle de valeurs à l’intérieur duquel la valeur exacte se trouve probablement. <br> L’amplitude de l’intervalle caractérise la précision de l’estimation. Si l’on est, dans le cas où la taille d’échantillonnage est suffisamment grande pour que la distribution d’échantillonnage suive une loi normale, on peut affirmer que 95.4% des moyennes des échantillons se situeront à ±2σ<sub class="moy">x</sub> de μ.</p>
-<p>On peut également faire l'<strong>affirmation invers</strong><strong>e</strong>, si nous avons un échantillon qui a une moyenne <span class="moy">x</span> alors la moyenne μ de la population sera se situera à ±2σ<sub class="moy">x</sub> de <span class="moy">x</span>.</p>
+<p>Un intervalle de confiance est un intervalle de valeurs à l’intérieur duquel la valeur exacte se trouve probablement. <br> L’amplitude de l’intervalle caractérise la précision de l’estimation. Si l’on est dans le cas où la taille d’échantillonnage est suffisamment grande pour que la distribution d’échantillonnage suive une loi normale, on peut affirmer que 95,4&nbsp;% des moyennes des échantillons se situeront à ±2σ<sub class="moy">x</sub> de μ.</p>
+<p>On peut également faire l’<strong>affirmation invers</strong><strong>e</strong>&nbsp;: si nous avons un échantillon qui a une moyenne <span class="moy">x</span> alors la moyenne μ de la population se situera à ±2σ<sub class="moy">x</sub> de <span class="moy">x</span>.</p>
 <figure> <img src="img/statistique/distribution/normale/loinormaleaireavecvaleurs.png" alt="Aires sous la courbe normale&nbsp;: 34,1&nbsp;%, 13,6&nbsp;%, 2,1&nbsp;% et 0,1&nbsp;% de chaque côté de la moyenne" loading="lazy" width="875" height="541"> </figure>
 <h4>Fiabilité et précision</h4>
 <p>Prenons l’exemple suivant&nbsp;:</p>
 <div class="cadre-l">
-<p>La population possédant une cafetière à capsule se situe entre 27% et 33% de la population avec un risque de 5%.</p>
+<p>La population possédant une cafetière à capsule se situe entre 27&nbsp;% et 33&nbsp;% de la population avec un risque de 5&nbsp;%.</p>
 <ul>
-<li>La <strong>fiabilité</strong> est représentée par le chiffre de (5%) soit 95%</li>
-<li>La <strong>précision</strong> est représentée par l’intervalle (33%-27%) soit 6%</li></ul> </div>
+<li>La <strong>fiabilité</strong> est représentée par le chiffre de (5&nbsp;%) soit 95&nbsp;%</li>
+<li>La <strong>précision</strong> est représentée par l’intervalle (33&nbsp;%-27&nbsp;%) soit 6&nbsp;%</li></ul> </div>
 <h2 id="estimation-d-une-moyenne-inconnue">Estimation d’une moyenne inconnue</h2>
 <p>Pour estimer une moyenne inconnue, je vous invite à consulter notre dossier sur le <a href="statistique-theoreme-central-limite.html"> théorème central limite </a> qui explique de façon détaillée comment faire une telle estimation.</p>
 
@@ -91,34 +91,34 @@
 <p>Par convention, jusqu’à présent, nous avons estimé les intervalles de confiance des moyennes à 95&nbsp;%, c’est-à-dire un risque d’erreur de 5&nbsp;%. On appelle risque d’erreur α. En fonction des situations, il est possible de choisir un risque d’erreur différent de 5&nbsp;%.</p>
 <p>Pour chaque valeur de risque α il existe une correspondance de la valeur Z</p>
 <div class="tab" tabindex="0" role="region" aria-label="Tableau">
-<table> <thead><tr> <th scope="col">α</th> <th scope="col">Z</th> </tr> </thead> <tbody> <tr> <td>5%</td> <td>1.96</td> </tr> <tr> <td>2%</td> <td>2.33</td> </tr> <tr> <td>1%</td> <td>2.58</td> </tr><tr> <td>0.1%</td> <td>3.3</td> </tr> </tbody> </table></div>
-<p>Si nous choisissons un risque d’erreur plus faible, cela implique automatiquement en élargissement de l’intervalle de confiance et donc d’une estimation moins précise.</p>
+<table> <thead><tr> <th scope="col">α</th> <th scope="col">Z</th> </tr> </thead> <tbody> <tr> <td>5&nbsp;%</td> <td>1,96</td> </tr> <tr> <td>2&nbsp;%</td> <td>2,33</td> </tr> <tr> <td>1&nbsp;%</td> <td>2,58</td> </tr><tr> <td>0,1&nbsp;%</td> <td>3,3</td> </tr> </tbody> </table></div>
+<p>Si nous choisissons un risque d’erreur plus faible, cela implique automatiquement un élargissement de l’intervalle de confiance et donc une estimation moins précise.</p>
 <h2 id="determination-de-la-taille-de-l-echantillon">Détermination de la taille de l’échantillon</h2>
 <h3>Précision d’une estimation</h3>
 <p>La précision d’une estimation dépend du risque alpha α et de la taille n de l’échantillon.</p>
 <h4>Influence du risque alpha</h4>
-<p>Plus de risque alpha et petit plus la valeur Z est grande et plus l’intervalle de confiance est grand.</p>
+<p>Plus le risque alpha est petit, plus la valeur Z est grande et plus l’intervalle de confiance est grand.</p>
 <h4>Influence de la taille de l’échantillon</h4>
 <p>La taille de l’échantillon intervient dans la formule qui détermine l’écart-type de la moyenne.</p>
-<p class="cadre-l"><strong>Rappel</strong> du calcul de l’écart-type de la moyenne (<a href="statistique-theoreme-central-limite.html">Théorème central limite</a>)  <br>l’écart-type de la moyenne <strong>m</strong> est égal à l’écart-type des valeurs de l’échantillon population divisé par la racine carrée de la taille d’échantillon.<br>
+<p class="cadre-l"><strong>Rappel</strong> du calcul de l’écart-type de la moyenne (<a href="statistique-theoreme-central-limite.html">Théorème central limite</a>)  <br>l’écart-type de la moyenne <strong>m</strong> est égal à l’écart-type des valeurs de la population divisé par la racine carrée de la taille d’échantillon.<br>
 <figure><img src="img/statistique/echantillonage/echantillonnageformule2.png" alt="l'écart-type de la distribution d'échantillonnage est égale à l'écart-type de la population divisé par la racine carrée de la taille d'échantillon." width="60" height="34" loading="lazy"></figure></p>
-<p>En conséquence, plus la taille de l’échantillon est grandes plus l’écart-type de la moyenne est petit, plus l’intervalle de confiance sera serré.</p>
+<p>En conséquence, plus la taille de l’échantillon est grande, plus l’écart-type de la moyenne est petit, plus l’intervalle de confiance sera serré.</p>
 <p>Cela permettra une plus grande précision.</p>
 <h3>Détermination de la taille de l’échantillon</h3>
 <h4>Pour une estimation de moyenne</h4>
-<p>Afin de déterminer la taille de l’échantillon la formule suivante pourra être utilisée&nbsp;:</p>
+<p>Afin de déterminer la taille de l’échantillon, la formule suivante pourra être utilisée&nbsp;:</p>
 <figure><img src="img/statistique/echantillonage/calcul-taille-echantillon.png" alt="taille échantillon." width="74" height="39" loading="lazy"></figure>
-<p><strong>Z<sub>α </sub></strong>sera généralement égale à 1.96.</p>
+<p><strong>Z<sub>α </sub></strong>sera généralement égal à 1,96.</p>
 <p>La variance <strong>σ<sup>2</sup></strong> de la variable quantitative étudiée dans la population est souvent estimée d’après des études antérieures sur le même sujet.</p>
 <p>La valeur <strong>i</strong> est la précision désirée, c’est-à-dire la moitié de l’intervalle de confiance.</p>
 <h3>Les lois statistiques</h3>
-<p>Des lois statistiques régissent les différents paramètres statistiques issus de l’échantillonnage telle que&nbsp;:</p>
+<p>Des lois statistiques régissent les différents paramètres statistiques issus de l’échantillonnage, tels que&nbsp;:</p>
 <ul>
 <li>la loi de Student pour les moyennes</li>
-<li>la loi du Chi2 pour les écarts type</li>
+<li>la loi du Chi2 pour les écarts-types</li>
 <li>la loi de Fisher pour le quotient de deux variances</li>
 <li>la loi binomiale pour les proportions.</li></ul>
-<p>Choisir la loi qui convient pour traiter les résultats des échantillons est nécessaire mais dans certains cas il est possible d’utiliser des lois différentes Par exemple&nbsp;:</p>
+<p>Choisir la loi qui convient pour traiter les résultats des échantillons est nécessaire, mais dans certains cas il est possible d’utiliser des lois différentes. Par exemple&nbsp;:</p>
 <ul>
 <li>une loi normale à la place d’une loi de Student</li>
 <li>une loi normale à la place d’une loi binomiale</li>

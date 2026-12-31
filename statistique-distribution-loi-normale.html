@@ -58,68 +58,68 @@
 <li>Calculer le Z-score et les probabilités avec Excel</li>
 <li>Trouver des <a href="http://users.stat.ufl.edu/~mripol/STA2023/Z-table.pdf" target="_blank" rel="noopener">liens</a> vers les tables de la loi normale</li>
 <li>Lire les tables de la loi normale</li></ul> </div>
-<p>Si vous voulez construire vous-même votre courbe de Gauss avec Excel, consultez <a href="statistique-courbe-de-gauss-excel.html">mon dossier</a> .</p>
+<p>Si vous voulez construire vous-même votre courbe de Gauss avec Excel, consultez <a href="statistique-courbe-de-gauss-excel.html">mon dossier</a>.</p>
 <h2 id="la-loi-normale">La loi normale</h2>
 <h3>Qu’est-ce qu’une distribution normale&nbsp;?</h3>
-<p>A la différence de la loi de Poisson ou de la loi binomiale qui sont des distributions de probabilité discrète, la <strong>distribution normale</strong> est une distribution de probabilité continue.</p>
-<p>On peut parler également de<strong> distribution Gaussienne. </strong>On notera que sa représentation graphique est appelée <strong>courbe</strong><strong> en cloche.</strong> La courbe normale a la particularité d’être symétrique.</p>
+<p>À la différence de la loi de Poisson ou de la loi binomiale qui sont des distributions de probabilité discrète, la <strong>distribution normale</strong> est une distribution de probabilité continue.</p>
+<p>On peut parler également de<strong> distribution gaussienne. </strong>On notera que sa représentation graphique est appelée <strong>courbe</strong><strong> en cloche.</strong> La courbe normale a la particularité d’être symétrique.</p>
 <h3>Pourquoi la loi normale est-elle intéressante&nbsp;?</h3>
-<p>La loi normale est remarquable par le fait qu’elle décrit une grande partie des phénomènes naturels. (science physique, sociale, médecine, agriculture, Business...) . Elle peut être utilisée dans un grand nombre de situations, c’est ce qui la rend si utile.</p>
-<p>Lorsqu’un phénomène est influencé par de nombreux facteurs dont aucun n’est prépondérant les résultats des mesures de ce phénomène obéissent à une loi normale.</p>
+<p>La loi normale est remarquable par le fait qu’elle décrit une grande partie des phénomènes naturels (sciences physiques et sociales, médecine, agriculture, économie...). Elle peut être utilisée dans un grand nombre de situations, c’est ce qui la rend si utile.</p>
+<p>Lorsqu’un phénomène est influencé par de nombreux facteurs dont aucun n’est prépondérant, les résultats des mesures de ce phénomène obéissent à une loi normale.</p>
 <h3>Quelle est la formule de la loi normale&nbsp;?</h3>
-<p>La variable utilisée est continue, C’est-à-dire qu’elle peut prendre un nombre indéfini de valeurs.</p>
+<p>La variable utilisée est continue, c’est-à-dire qu’elle peut prendre un nombre indéfini de valeurs.</p>
 <p>Cette courbe a deux paramètres&nbsp;: μ et σ.</p>
 <figure> <img src="img/statistique/distribution/normale/equation-loi-normale.png" alt="formule loi normale" loading="lazy" width="479" height="158"></figure>
-<p>Son équation finalement très simple puisque ces 2 seuls paramètres suffisent&nbsp;: μ et σ. Les autres éléments de l’équation sont des constantes&nbsp;: Le <strong>nombre d’Euler</strong><em><strong> e</strong></em> (2,71828) et <strong>Pi</strong> <strong><em>π</em></strong> (3.14159).</p>
-<p>N’ayez pas peur de cette formule puisque vous n’aurez pas à l’utiliser. En effet, les outils, tel que Excel, permettent de réaliser très facilement son calcul.</p>
+<p>Son équation est finalement très simple puisque ces 2 seuls paramètres suffisent&nbsp;: μ et σ. Les autres éléments de l’équation sont des constantes&nbsp;: le <strong>nombre d’Euler</strong><em><strong> e</strong></em> (2,71828) et <strong>le nombre</strong> <strong><em>π</em></strong> (3,14159).</p>
+<p>N’ayez pas peur de cette formule puisque vous n’aurez pas à l’utiliser. En effet, les outils tels qu’Excel permettent de réaliser très facilement son calcul.</p>
 <aside class="livre">
 <p class="lt">Un livre pour aller plus loin</p>
-<p class="ln">Statistique descriptive et inférentielle avec Excel: Approche par l’exemple</p>
+<p class="ln">Statistique descriptive et inférentielle avec Excel&nbsp;: Approche par l’exemple</p>
 <p class="la">Argentine Vidal</p><a class="btn" href="https://www.amazon.fr/gp/product/2753511829/ref=as_li_tl?ie=UTF8&amp;camp=1642&amp;creative=6746&amp;creativeASIN=2753511829&amp;linkCode=as2&amp;tag=commentprogre-21&amp;linkId=d70d6e73d4148b951e3fe592595eb737" rel="sponsored noopener" target="_blank">Voir sur Amazon (lien partenaire)</a></aside>
 
 </section>
 <section class="pan" id="o-loi-centree-reduite" aria-label="Loi centrée réduite">
 <h2 id="loi-normale-centree-reduite">Loi normale centrée réduite</h2>
 <h3>Pourquoi utiliser la loi normale centrée réduite&nbsp;?</h3>
-<p>Parce qu’il y a un <strong>nombre illimité</strong> de <strong>loi normale</strong>, les mathématiciens ont simplifié les choses en calculant les aires sous une loi normale spéciale de paramètres&nbsp;: μ=0 et de σ=1. Cette distribution est connue sous le nom de <strong>loi normale centrée réduite</strong>.</p>
+<p>Parce qu’il y a un <strong>nombre illimité</strong> de <strong>lois normales</strong>, les mathématiciens ont simplifié les choses en calculant les aires sous une loi normale spéciale de paramètres μ=0 et σ=1. Cette distribution est connue sous le nom de <strong>loi normale centrée réduite</strong>.</p>
 <h3>Interprétation de l’écart-type de la loi normale centrée réduite</h3>
 <p>Elle est spéciale car ses valeurs en abscisse représentent des unités d’écart-type.</p>
-<p>Sur l’axes des abscisses on trouve des valeurs allant de -6σ à +6σ. Le centre de la courbe est positionné au-dessus de 0.</p>
+<p>Sur l’axe des abscisses on trouve des valeurs allant de -6σ à +6σ. Le centre de la courbe est positionné au-dessus de 0.</p>
 <p>Toutes les distributions normales de moyenne 0 et d’écart-type de 1 sont appelées des <strong>distributions normales standard</strong>.</p>
 <h4>Aire sous la courbe</h4>
 <p><img src="img/statistique/distribution/normale/loinormaleaire1ecartype.png" alt="loi normale - 1 écart-type - aire sous la courbe" loading="lazy" width="1185" height="650"> <img src="img/statistique/distribution/normale/loinormaleaire2ecartype.png" alt="loi normale - 2 écarts type - aire sous la courbe" loading="lazy" width="1107" height="610"> <img src="img/statistique/distribution/normale/loinormaleaire3ecartype.png" alt="loi normale - 3 écarts type - aire sous la courbe" loading="lazy" width="1044" height="587"></p>
 <p>On peut ici faire les affirmations suivantes&nbsp;:</p>
 <ul>
-<li>entre le 0 et ±1σ vous aurez <strong>68.3</strong>% de vos observations.</li>
-<li>entre le 0 et ±2σ vous aurez <strong>95.4</strong>% de vos observations.</li>
-<li>entre le 0 et ±3σ vous aurez <strong>99.7</strong>.% de vos observations.</li></ul>
+<li>entre -1σ et +1σ, vous aurez <strong>68,3</strong>&nbsp;% de vos observations.</li>
+<li>entre -2σ et +2σ, vous aurez <strong>95,4</strong>&nbsp;% de vos observations.</li>
+<li>entre -3σ et +3σ, vous aurez <strong>99,7</strong>&nbsp;% de vos observations.</li></ul>
 <p>Ces valeurs sont des valeurs remarquables. Cela nous amène de nouvelles questions&nbsp;:</p>
 <ul>
-<li>Comment faire pour savoir combien d’observations sont comprises entre (par exemple) 0 ±&nbsp;; 1.8σ&nbsp;?</li></ul>
+<li>Comment faire pour savoir combien d’observations sont comprises entre (par exemple) 0 ± 1,8σ&nbsp;?</li></ul>
 <div class="cadre-l">
 <p class="tc">Astuce Excel pour calculer la probabilité</p>
 <p>Il est possible d’utiliser la formule Excel suivante&nbsp;:</p>
 <p class="f-bleu">=LOI.NORMALE.STANDARD.N(<strong>Z</strong>;VRAI)-(1-LOI.NORMALE.STANDARD.N(<strong>Z</strong>;VRAI))</p>
-<p>Par exemple, pour calculer la probabilité dans une aire comprise entre -1.8 α et +1.8 α on appliquera la formule en remplaçant Z par 1.8&nbsp;:</p>
-<p class="f-bleu"><span> =LOI.NORMALE.STANDARD.N(<strong>1.8</strong>;VRAI)-(1-LOI.NORMALE.STANDARD.N(<strong>1.8</strong>;VRAI)) </span></p>
-<p>Le résultat obtenu sera&nbsp;: 92.82%</p> </div>
+<p>Par exemple, pour calculer la probabilité dans une aire comprise entre -1,8 σ et +1,8 σ, on appliquera la formule en remplaçant Z par 1,8&nbsp;:</p>
+<p class="f-bleu"><span> =LOI.NORMALE.STANDARD.N(<strong>1,8</strong>;VRAI)-(1-LOI.NORMALE.STANDARD.N(<strong>1,8</strong>;VRAI)) </span></p>
+<p>Le résultat obtenu sera&nbsp;: 92,81&nbsp;%</p> </div>
 <h2 id="le-z-score">Le Z-score</h2>
 <h3>Pourquoi utiliser le Z-score&nbsp;?</h3>
-<p>L’idée ici est de convertir les valeurs de l’unité de mesure originale en une nouvelle unité appelé le Z-score (ou cote Z). La cote Z correspond au nombre d’écarts types séparant un résultat de la moyenne.</p>
-<p>Prenons l’exemple ci-dessous d’une distribution quelconque centré sur μ et d’écart-type σ.</p>
+<p>L’idée ici est de convertir les valeurs de l’unité de mesure originale en une nouvelle unité appelée le Z-score (ou cote Z). La cote Z correspond au nombre d’écarts-types séparant un résultat de la moyenne.</p>
+<p>Prenons l’exemple ci-dessous d’une distribution quelconque centrée sur μ et d’écart-type σ.</p>
 <figure> <img src="img/statistique/distribution/normale/loinormaleaireecarttype1.8calcul1.png" alt="loi normale - le z score" loading="lazy" width="739" height="469"></figure>
 <p>La formule est la suivante&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/normale/loinormaleaireecarttype1.8calcul2.png" alt="Formule calcul du z - loi normale" loading="lazy" width="243" height="80"></figure>
-<p>Autrement formulé, le Z score défini de combien d’écart-types la valeur recherchée est éloignée de la moyenne.</p>
-<p>Avec ce calcul, on déplace la distribution sur "0" en retirant la valeur de la moyenne μ et on obtient un écart-type égale à "1" en divisant par l’écart-type de la population.</p>
-<p>Le Z-score deviendra votre coordonnée. Vous n’aurez plus à soustraire μ, car la moyenne sera déjà de 0 et vous n’aurez pas à diviser par sigma σ car l’écart-type sera déjà de 1.</p>
+<p>Autrement formulé, le Z-score définit de combien d’écarts-types la valeur recherchée est éloignée de la moyenne.</p>
+<p>Avec ce calcul, on déplace la distribution sur "0" en retirant la valeur de la moyenne μ et on obtient un écart-type égal à "1" en divisant par l’écart-type de la population.</p>
+<p>Le Z-score deviendra votre coordonnée. Vous n’aurez plus à soustraire μ, car la moyenne sera déjà de 0, et vous n’aurez pas à diviser par sigma σ car l’écart-type sera déjà de 1.</p>
 
 </section>
 <section class="pan" id="o-calculer-avec-la-table" aria-label="Calculer avec la table">
 <h2 id="utilisation-de-la-table-de-la-loi">Utilisation de la table de la loi normale centrée réduite</h2>
 <p>Les tables sont constituées généralement d’un schéma et d’un tableau.</p>
 <h3>Les schémas</h3>
-<p>Il est important de savoir qu’il existe plusieurs types de tables de loi normale centrée réduite. La lecture de la probabilité varie d’une table à l’autre. Pour clarifier cela les tables possèdent généralement un schéma explicatif au sommet de celle-ci. Il faut donc être attentif à la <strong>zone grisée</strong> qui représente l’aire de la probabilité considérée.</p>
+<p>Il est important de savoir qu’il existe plusieurs types de tables de loi normale centrée réduite. La lecture de la probabilité varie d’une table à l’autre. Pour clarifier cela, les tables possèdent généralement un schéma explicatif en haut de page. Il faut donc être attentif à la <strong>zone grisée</strong> qui représente l’aire de la probabilité considérée.</p>
 <p>Voici quelques exemples de ces <strong>schémas</strong>&nbsp;:</p>
 <div class="cadre-l">
 <div class="rangee">
@@ -132,48 +132,48 @@
 <figure><img src="img/statistique/echantillonage/tablezgauche.PNG" alt="comment lire la table de la loi normale? " loading="lazy" width="683" height="357"></figure> </div>
 <div class="c6">
 <figure><img src="img/statistique/echantillonage/tablezcentre.PNG" alt="comment lire la table de la loi normale? " loading="lazy" width="441" height="217"></figure> </div> </div> </div>
-<p>Voici quelques lien vers des tables&nbsp;: <a href="http://users.stat.ufl.edu/~mripol/STA2023/Z-table.pdf" target="_blank" rel="noopener">Lien 1</a> , <a href="http://users.stat.ufl.edu/~presnell/Courses/ztable" target="_blank" rel="noopener">Lien 2</a> .</p>
+<p>Voici quelques liens vers des tables&nbsp;: <a href="http://users.stat.ufl.edu/~mripol/STA2023/Z-table.pdf" target="_blank" rel="noopener">Lien 1</a>, <a href="http://users.stat.ufl.edu/~presnell/Courses/ztable" target="_blank" rel="noopener">Lien 2</a>.</p>
 <p>Pour la démonstration ci-dessous, la table du <a href="http://users.stat.ufl.edu/~mripol/STA2023/Z-table.pdf" target="_blank" rel="noopener">Lien 1</a> a été utilisée. Dans ce document, vous pouvez identifier deux pages. Vous remarquez le schéma suivant sur la première page.</p>
 <figure> <img src="img/statistique/echantillonage/tablezgauchegauche.PNG" alt="comment lire la table de la loi normale? " loading="lazy" width="724" height="311"></figure>
 <p>Remarquez un deuxième schéma en haut de la seconde page. Soyez attentif à chacun de ces 2 schémas qui indiquent précisément les zones de probabilité considérées.</p>
 <figure> <img src="img/statistique/echantillonage/tablezgauche.PNG" alt="comment lire la table de la loi normale ? " loading="lazy" width="683" height="357"> </figure>
 <h3>Le tableau</h3>
-<p><strong>Le Tableau</strong> a pour sa part 2 zones.</p>
-<p>On retrouve notre <span class="t-or"> <strong>variable z</strong> </span> qui est notre donnée d’entrée. (que j’ai indiqué en marron) et notre <span class="t-bleu"> <strong class="t-bleu">probabilité</strong> </span> (que j’ai indiqué en bleu).</p>
+<p><strong>Le tableau</strong> a pour sa part 2 zones.</p>
+<p>On retrouve notre <span class="t-or"> <strong>variable z</strong> </span> qui est notre donnée d’entrée (que j’ai indiquée en marron) et notre <span class="t-bleu"> <strong class="t-bleu">probabilité</strong> </span> (que j’ai indiquée en bleu).</p>
 <p>L’unité et le premier chiffre après la virgule sont dans la <strong>première colonne</strong>. Le second chiffre se trouve sur la <strong>première ligne</strong>.</p>
 <p>La zone centrale indique les probabilités associées. Ainsi, pour un z donné, on trouvera une probabilité spécifique.</p>
 <figure> <img src="img/statistique/echantillonage/tablez3.PNG" alt="comment lire la table de la loi normale? " loading="lazy" width="800" height="785"></figure>
-<p>La valeur Z commence à -3.4 et atteint zéro en bas du tableau. Ainsi cette première page concerne que les valeurs négatives de z.</p>
+<p>La valeur Z commence à -3,4 et atteint zéro en bas du tableau. Ainsi, cette première page ne concerne que les valeurs négatives de z.</p>
 <h3>Comment lire la table de la loi normale centrée réduite&nbsp;?</h3>
-<h4>Exemple 1: lecture de la loi normale</h4>
+<h4>Exemple 1&nbsp;: lecture de la loi normale</h4>
 <p>On lit le tableau de la façon suivante&nbsp;:</p>
 <figure> <img src="img/statistique/echantillonage/tablez4.PNG" alt="comment lire la table de la loi normale? " loading="lazy" width="800" height="359"></figure>
-<p>Pour un Z de -2.51 seul 0.6% des valeurs sont en dessous de ce seuil.</p>
+<p>Pour un Z de -2,51, seulement 0,6&nbsp;% des valeurs sont en dessous de ce seuil.</p>
 <h4>Exemple 2&nbsp;: lecture de la loi normale</h4>
-<p>Prenons cette fois-ci une valeur positive de z = 1.65</p>
+<p>Prenons cette fois-ci une valeur positive de z = 1,65</p>
 <figure> <img src="img/statistique/echantillonage/table-loi-normale-z-1-65.png" alt="Lecture de la table de la loi normale : pour z = 1.65, ligne 1.6 et colonne .05, la probabilité est de 95.05 %" loading="lazy" width="840" height="488"></figure>
-<p>Pour un Z de 1.65 seul 95.05% des valeurs sont en dessous de ce seuil.</p>
+<p>Pour un Z de 1,65, 95,05&nbsp;% des valeurs sont en dessous de ce seuil.</p>
 <h2 id="utilisation-de-la-loi-normale">Utilisation de la loi normale</h2>
 <p>Dans notre exemple, nous utiliserons la distribution ci-dessous&nbsp;:</p>
 <figure> <img src="img/statistique/distribution/normale/courbedegausse4.png" alt="Exemple lecture table de la loi normale" loading="lazy" width="1050" height="553"> </figure>
-<p>La distribution centrée sur 20 et a un écart-type égale à 2.</p>
-<p><strong>Rappel</strong>&nbsp;: Si l’on considère l’aire total sous la courbe elle est égale à 1. La probabilité est directement associée à l’aire et est également égale à 100%</p>
+<p>La distribution est centrée sur 20 et a un écart-type égal à 2.</p>
+<p><strong>Rappel</strong>&nbsp;: Si l’on considère l’aire totale sous la courbe, elle est égale à 1. La probabilité est directement associée à l’aire et est également égale à 100&nbsp;%</p>
 <h3>Exemple de calcul de probabilité</h3>
 <h4>Cas n°1</h4>
-<p>On considéra l’aire entre 2 valeurs 20 et 25 qui seront placés en abscisse.</p>
+<p>On considérera l’aire entre 2 valeurs 20 et 25 qui seront placées en abscisse.</p>
 <figure> <img src="img/statistique/distribution/normale/courbedegausse2.png" alt="Exemple lecture table de la loi normale" loading="lazy" width="1049" height="542"> </figure>
 <p>Pour déterminer la probabilité, il faut déterminer l’aire sous la courbe. Pour ce faire, on utilise la loi normale centrée réduite dont on extrapolera les résultats pour chaque distribution normale étudiée.</p>
 <p>Z est calculé avec les paramètres suivants&nbsp;:</p>
 <ul>
 <li>Valeur x=25</li>
 <li>Moyenne μ =20</li>
-<li>Ecart-type σ=2</li></ul>
+<li>Écart-type σ=2</li></ul>
 <figure> <img src="img/statistique/statdistributionnormalezex.gif" alt="Z = (25 − 20) / 2 = 5 / 2 = 2,5" loading="lazy" width="143" height="33"> </figure>
-<p>On sait grâce à ce calcul qu’il y a 2.5 σ entre 25 et 20. Si le signe de Z est positif cela signifie que l’on se situe à 2.5 σ à droite de la moyenne.</p>
-<p>Si on lit la valeur sur la table correspondant à 2.5 sur la deuxième page, on trouvera une probabilité de 0.9938. La valeur de 0.9938 correspond à la probabilité associée à toutes les valeurs inférieures à 25. Pour obtenir la probabilité associée à l’intervalle de [20-25]. Il faut retrancher les probabilités associées à toute la partie gauche de la courbe, soit 0.5.</p>
-<p>Ainsi la probabilité est égale à 0.9938-0.5 = <strong>0.498</strong>.</p>
+<p>On sait grâce à ce calcul qu’il y a 2,5 σ entre 25 et 20. Si le signe de Z est positif cela signifie que l’on se situe à 2,5 σ à droite de la moyenne.</p>
+<p>Si on lit la valeur sur la table correspondant à 2,5 sur la deuxième page, on trouvera une probabilité de 0,9938. La valeur de 0,9938 correspond à la probabilité associée à toutes les valeurs inférieures à 25. Pour obtenir la probabilité associée à l’intervalle [20-25], il faut retrancher les probabilités associées à toute la partie gauche de la courbe, soit 0,5.</p>
+<p>Ainsi, la probabilité est égale à 0,9938 - 0,5 = <strong>0,4938</strong>.</p>
 <h4>Cas n°2</h4>
-<p>L’aire sous la courbe ne dépend pas toujours de un seul z, il peut dépendre de plusieurs z comme cela est représenté dans les intervalles étudiés suivants constitués de deux valeurs z spécifiques.</p>
+<p>L’aire sous la courbe ne dépend pas toujours d’un seul z, elle peut dépendre de plusieurs z comme cela est représenté dans les intervalles étudiés suivants constitués de deux valeurs z spécifiques.</p>
 <figure> <img src="img/statistique/distribution/normale/courbedegausse3.png" alt="Exemple lecture table de la loi normale" loading="lazy" width="1050" height="553"> </figure>
 <ul>
 <li>μ=20</li>
@@ -189,33 +189,33 @@
 <li>Limite inférieure = 24</li>
 <li>Limite supérieure =26</li>
 <li>intervalle = 2</li></ul>
-<p>Remarques&nbsp;: les<strong> courbes des cas n°2 et n°3</strong> ont les mêmes paramètres&nbsp;: μ et σ. <strong>L’intervalle</strong> est pour les deux cas est égale à 2 unités cependant l’aire sous la courbe est visiblement différente.</p>
-<p>Afin de faciliter le calcul, vous trouverez dans le tableau de synthèse ci-dessous les calculs réalisés avec une feuille Excel. Il intègre les calculs de correspondance pour 3 situations. Les valeurs z sont calculées de la même manière pour l’exemple 1.</p>
+<p>Remarques&nbsp;: les<strong> courbes des cas n°2 et n°3</strong> ont les mêmes paramètres&nbsp;: μ et σ. <strong>L’intervalle</strong> est, pour les deux cas, égal à 2 unités&nbsp;; cependant, l’aire sous la courbe est visiblement différente.</p>
+<p>Afin de faciliter le calcul, vous trouverez dans le tableau de synthèse ci-dessous les calculs réalisés avec une feuille Excel. Il intègre les calculs de correspondance pour 3 situations. Les valeurs z sont calculées de la même manière que pour l’exemple 1.</p>
 <figure> <img src="img/statistique/statdistributionnormalaire4.png" alt="Tableau de calcul des valeurs de z - loi normale
 																									 " loading="lazy" width="601" height="380"></figure>
-<p>Pour obtenir la probabilité de l’aire entre les z spécifiques, on procède par soustraction des probabilités associés aux 2 valeur z.</p>
-<p>En conséquence la probabilité du cas 2 est égale à 1-0.999 = 0.001.</p>
-<p>En conséquence la probabilité du cas 3 est égale à 0.999-0.977 = 0.021.</p>
-<h4>Le processus est le suivant:</h4>
+<p>Pour obtenir la probabilité de l’aire entre les z spécifiques, on procède par soustraction des probabilités associées aux 2 valeurs z.</p>
+<p>En conséquence, la probabilité du cas 2 est égale à 1-0,999 = 0,001.</p>
+<p>En conséquence, la probabilité du cas 3 est égale à 0,999-0,977 = 0,021.</p>
+<h4>Le processus est le suivant&nbsp;:</h4>
 <ol>
 <li>Nous identifions les valeurs z de chaque limite.</li>
 <li>Depuis la table nous trouvons les aires pour chaque valeur z.</li>
 <li>En fonction de chaque situation, nous ajoutons ou soustrayons les probabilités.</li></ol>
 <div class="cadre-l">
 <div class="tc">   Pour en savoir plus, consultez cette source&nbsp;!</div>
-<p>Pour aller plus loin consulter également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
+<p>Pour aller plus loin, consultez également le site qui constitue une importante source de connaissance&nbsp;: <a href="http://onlinestatbook.com/" target="_blank" rel="noopener">http://onlinestatbook.com/</a></p>  </div>
 <h3>Exemple&nbsp;: Cas d’un contrôle de produits</h3>
 <p>Imaginons une entreprise produisant des meubles de cuisine. Une des cotes de hauteur est particulièrement importante pour assurer la fonction des ouvertures. Elle souhaite déterminer la qualité d’un de ses lots de production à partir d’un échantillon.</p> L’échantillon aura les paramètres suivants <ul>
-<li><span class="moy"> x </span> =50.41</li>
-<li>s=0.1</li>
-<li>Cible et tolérance: 50.5 ±0.2 <ul>
-<li>Limite inférieure = 50.3</li>
-<li>Limite supérieure =50.7</li>
-<li>intervalle = 0.4</li></ul></li></ul>
+<li><span class="moy"> x </span> =50,41</li>
+<li>s=0,1</li>
+<li>Cible et tolérance&nbsp;: 50,5 ±0,2 <ul>
+<li>Limite inférieure = 50,3</li>
+<li>Limite supérieure =50,7</li>
+<li>intervalle = 0,4</li></ul></li></ul>
 <p>Les valeurs de z sont calculées de la façon suivante&nbsp;:</p>
 <figure><img src="img/statistique/distribution/normale/courbedegausseexemple4.png" alt="Calcul des valeurs de z - loi normale" loading="lazy" width="188" height="98"></figure>
-<p>A l’aide de la table nous obtenons la probabilité P<sub>1</sub>=13.57% par une lecture directe. <br> La probabilité P<sub>2</sub> se fait en 2 temps. Tout d’abord en lisant la valeur correspondante au z de 2.9&nbsp;: 0.9981 puis en soustrayant cette valeur à 1&nbsp;: <br> 1-0.9981 = 0.00187 soit 0.187%</p>
-<p>La proportion de pièces non-conformes est de 13.57%+0.187% = 13.757%</p>
+<p>À l’aide de la table, nous obtenons la probabilité P<sub>1</sub>=13,57&nbsp;% par une lecture directe. <br> Le calcul de la probabilité P<sub>2</sub> se fait en 2 temps. Tout d’abord en lisant la valeur correspondante au z de 2,9&nbsp;: 0,99813, puis en soustrayant cette valeur de 1&nbsp;: <br> 1 - 0,99813 = 0,00187 soit 0,187&nbsp;%</p>
+<p>La proportion de pièces non conformes est de 13,57&nbsp;%+0,187&nbsp;% = 13,757&nbsp;%</p>
 <figure><img src="img/statistique/distribution/normale/courbedegausseexemple4courbe.png" alt="Exemple de calcul des valeurs de z - loi normale
 " loading="lazy" width="1044" height="652"></figure>
 <h2 id="autres-dossiers-sur-l-analyse-de-donnees">Autres dossiers sur l’analyse de données sur commentprogresser.com</h2>
