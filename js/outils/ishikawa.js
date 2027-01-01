@@ -41,6 +41,28 @@ function reprendre(cle,propre,lire,poser){
 }
 // Redessine un schéma quand sa largeur change ou quand la police arrive
 function suivre(el,f){const g=()=>{const w=Math.round(el.clientWidth);if(w>0)f(w)};new ResizeObserver(g).observe(el);document.fonts?.ready.then(g)}
+// Glisser-déposer à la souris, au stylet et au doigt (appui prolongé, ou départ immédiat sur la poignée .poig).
+// prise : ce qui se prend ; nom(el) : étiquette ; corps(el) : élément grisé ; viser(el,x,y) : null ou {el,trait:[x,y,largeur],ok()}
+const POIG='<svg viewBox="0 0 14 20" width="14" height="20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.800"/><circle cx="10" cy="4" r="1.800"/><circle cx="4" cy="10" r="1.800"/><circle cx="10" cy="10" r="1.800"/><circle cx="4" cy="16" r="1.800"/><circle cx="10" cy="16" r="1.800"/></svg>';
+const sousPoint=(x,y,q)=>{for(const n of document.elementsFromPoint(x,y)){const r=n.closest(q);if(r)return r}return null};
+function glisser(zone,{prise,nom,corps=x=>x,viser}){
+  if(!document.getElementById('gd-css')){const s=document.createElement('style');s.id='gd-css';s.textContent='.gd-on,.gd-on *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.gd-pris{opacity:.35;outline:0!important}.gd-ici{outline:3px solid #2571A5;outline-offset:-2px;background:#E8F1F8!important}rect.gd-ici{outline:0;fill:#DCEAF5!important;stroke:#2571A5!important;stroke-width:2!important}#gd-nom,#gd-trait{position:fixed;left:0;top:0;z-index:99;pointer-events:none}#gd-nom{max-width:260px;padding:9px 14px;background:#fff;border:2px solid #1D5F8E;border-radius:4px;box-shadow:0 8px 22px rgba(18,58,88,.28);font:600 16px/1.3 "Encode Sans",Arial,sans-serif;color:#1B2733;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gd-trait{height:4px;border-radius:2px;background:#BF4A00}.poig{touch-action:none;cursor:grab!important}';document.head.append(s)}
+  const st=document.createElement('style');st.textContent=prise.split(',').map(q=>'#'+zone.id+' '+q).join(',')+'{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}';document.head.append(st);
+  let g=null;const ote=()=>{g?.but?.el?.classList.remove('gd-ici');document.getElementById('gd-trait')?.remove()};
+  const voir=()=>{ote();const b=g.but=viser(g.el,g.x,g.y);g.et.style.transform=`translate(${Math.min(g.x+14,innerWidth-g.et.offsetWidth-6)}px,${g.y+16}px)`;if(!b)return;b.el?.classList.add('gd-ici');if(b.trait){const t=document.createElement('div');t.id='gd-trait';t.style.width=b.trait[2]+'px';t.style.transform=`translate(${b.trait[0]}px,${b.trait[1]-2}px)`;document.body.append(t)}};
+  const partir=()=>{g.on=true;clearTimeout(g.t);corps(g.el).classList.add('gd-pris');document.documentElement.classList.add('gd-on');g.et=document.createElement('div');g.et.id='gd-nom';g.et.textContent=nom(g.el);document.body.append(g.et);if(g.doigt)navigator.vibrate?.(15);voir();
+    const suite=()=>{if(!g?.on)return;const h=70,d=g.y<h?g.y-h:g.y>innerHeight-h?g.y-innerHeight+h:0;if(d){const a=scrollY;window.scrollBy({top:d/5,behavior:'instant'});if(scrollY!==a)voir()}requestAnimationFrame(suite)};requestAnimationFrame(suite)};
+  const finir=poser=>{if(!g)return;const k=g;clearTimeout(k.t);if(k.on){ote();k.et.remove();corps(k.el).classList.remove('gd-pris');document.documentElement.classList.remove('gd-on');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),60)}g=null;if(k.on&&poser)k.but?.ok()};
+  zone.addEventListener('pointerdown',ev=>{if(g||ev.button||!ev.isPrimary||ev.target.closest('input,textarea,select'))return;const el=ev.target.closest(prise);if(!el||!zone.contains(el))return;
+    g={el,id:ev.pointerId,x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,doigt:ev.pointerType==='touch'};g.libre=!g.doigt||!!ev.target.closest('.poig');if(!g.libre)g.t=setTimeout(()=>g&&!g.on&&partir(),350)});
+  addEventListener('pointermove',ev=>{if(!g||ev.pointerId!==g.id)return;g.x=ev.clientX;g.y=ev.clientY;if(g.on)voir();else if(Math.hypot(g.x-g.x0,g.y-g.y0)>(g.libre?5:9)){if(g.libre)partir();else{clearTimeout(g.t);g=null}}});
+  addEventListener('pointerup',ev=>{if(g&&ev.pointerId===g.id)finir(true)});addEventListener('pointercancel',ev=>{if(g&&ev.pointerId===g.id)finir(false)});
+  addEventListener('keydown',ev=>{if(g?.on&&ev.key==='Escape'){ev.preventDefault();finir(false)}});
+  zone.addEventListener('touchmove',ev=>{if(g?.on)ev.preventDefault()},{passive:false});zone.addEventListener('contextmenu',ev=>{if(g?.doigt)ev.preventDefault()});zone.addEventListener('dragstart',ev=>ev.preventDefault());
+}
+// Place d'un dépôt dans une liste : premier élément dont le milieu est sous le pointeur, et trait à afficher
+function placer(els,y,boite){const i=els.findIndex(n=>{const r=n.getBoundingClientRect();return r.top+r.height/2>y}),b=boite.getBoundingClientRect();
+  const a=i<0?els.at(-1)?.getBoundingClientRect().bottom:els[i].getBoundingClientRect().top,p=i>0?els[i-1].getBoundingClientRect().bottom:null;return{i:i<0?els.length:i,trait:a==null?null:[b.left+6,i>0&&p<=a?(p+a)/2:a,Math.max(20,b.width-12)]}}
 
 {
 
@@ -74,26 +96,27 @@ function dessin(e,w,police,o={}){
   const bloc=(x,X,Y,tw,l)=>{const h=l.length*LH,b=x.i!=null||x.p!=null||x.c,off=ecartee(x);
     return`<g${bout(`data-c="${x.id}"`,'Cause : '+x.t)}${o.pale&&!b?' opacity=".45"':off?' opacity=".6"':''}>${o.sel&&x.id===o.sel?`<rect x="${X-5}" y="${Y-3}" width="${tw+10}" height="${h+(b?22:0)+8}" fill="#E8F1F8"/>`:`<rect x="${X}" y="${Y}" width="${tw}" height="${h+(b?22:0)}" fill="transparent"/>`}${b?pastilles(x,X,Y):''}${texteSvg(l,X,Y+(b?22:0)+13.5,TT,'#1B2733',(off?'text-decoration="line-through"':'')+(note(x)>=6?' font-weight="600"':''))}</g>`};
   const boite=(f,X,Y,L,H)=>`<g${bout(`data-f="${f}"`,'Ajouter une cause : '+nom(f))}><rect x="${X}" y="${Y}" width="${L}" height="${H}" rx="3" fill="#1D5F8E"/><text x="${X+L/2}" y="${Y+H/2+5.5}" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">${esc(nom(f))}</text></g>`;
+  const zn=(f,X,Y,L,H)=>actif?`<rect data-z="${f}" x="${X}" y="${Y}" width="${L}" height="${H}" rx="4" fill="transparent"/>`:'';let Z='';
   const effet=e.effet.trim()||'Effet constaté',lab=`Diagramme d’Ishikawa : ${effet}`,role=actif?'role="group"':'role="img"';
   const mes=(x,tw)=>{const l=couper(x.t,tw,TT,police,note(x)>=6),b=x.i!=null||x.p!=null||x.c;return{x,l,h:l.length*LH+(b?22:0)+6}};
   if(w<700){ // téléphone : l'arête principale devient verticale
     const le=couper(effet,w-28,18,police,true),he=le.length*23+22;let s='',y=he+26,fin=y;
-    for(const f of A){const L=Math.max(130,largeur(nom(f),16,police,true)+28);s+=`<path d="M13 ${y+17}H34" stroke="#2571A5" stroke-width="2"/>`+boite(f,34,y,L,34);fin=y+17;y+=34;
+    for(const f of A){const yz=y;const L=Math.max(130,largeur(nom(f),16,police,true)+28);s+=`<path d="M13 ${y+17}H34" stroke="#2571A5" stroke-width="2"/>`+boite(f,34,y,L,34);fin=y+17;y+=34;
       const y0=y;let yl=y;for(const x of par(f)){const m=mes(x,w-68);y+=12;s+=`<path d="M46 ${y+9}H58" stroke="#2571A5" stroke-width="1.5"/>`+bloc(x,64,y,w-68,m.l);yl=y+9;y+=m.h-6}
-      if(yl>y0)s=`<path d="M46 ${y0}V${yl}" stroke="#2571A5" stroke-width="1.5"/>`+s;y+=20}
-    return debut(w,y,police,lab,role)+`<path d="M13 ${fin}V${he+8}" stroke="#2571A5" stroke-width="4"/><path d="M4 ${he+14}L13 ${he}L22 ${he+14}z" fill="#2571A5"/>`+s+`<rect width="${w}" height="${he}" rx="3" fill="#BF4A00"/>`+texteSvg(le,14,29,18,'#fff','font-weight="600"')+'</svg>';
+      if(yl>y0)s=`<path d="M46 ${y0}V${yl}" stroke="#2571A5" stroke-width="1.5"/>`+s;Z+=zn(f,26,yz-4,w-26,y-yz+12);y+=20}
+    return debut(w,y,police,lab,role)+Z+`<path d="M13 ${fin}V${he+8}" stroke="#2571A5" stroke-width="4"/><path d="M4 ${he+14}L13 ${he}L22 ${he+14}z" fill="#2571A5"/>`+s+`<rect width="${w}" height="${he}" rx="3" fill="#BF4A00"/>`+texteSvg(le,14,29,18,'#fff','font-weight="600"')+'</svg>';
   }
   const le0=w<900?142:200,col=(w-le0-30)/3,haut=A.slice(0,3),bas=A.slice(3),HB=34,x0=col*.7,x1=col-4,tw=x0-20;
   const cote=(F,dec)=>{const l=F.map((f,i)=>({f,X:i*col+dec,m:par(f).map(x=>mes(x,tw))}));return{l,H:Math.max(o.court?84:116,...l.map(q=>q.m.reduce((a,m)=>a+m.h+12,18)))}};
   const h=cote(haut,0),b=cote(bas,bas.length<3?col*.5:0),le=couper(effet,le0-24,17,police,true),he=le.length*22+26;
   const Y=Math.max(HB+h.H,he/2),fin=Math.max(Y+b.H+HB,Y+he/2),yB=Y+b.H,pied=o.legende?44:2;let s='';
   for(const[q,sens]of[[h,1],[b,-1]])for(const{f,X,m}of q.l){
-    const L=Math.max(120,largeur(nom(f),16,police,true)+28),ya=sens>0?HB:yB,bx=y=>X+x1+(x0-x1)*(y-Y)/(ya-Y);
+    Z+=zn(f,X,sens>0?0:Y+4,col-6,sens>0?Y-4:yB+HB-Y-4);const L=Math.max(120,largeur(nom(f),16,police,true)+28),ya=sens>0?HB:yB,bx=y=>X+x1+(x0-x1)*(y-Y)/(ya-Y);
     s+=`<path d="M${X+x0} ${ya}L${X+x1} ${Y}" stroke="#2571A5" stroke-width="2"/>`+boite(f,Math.max(0,X+x0-L/2),sens>0?0:yB,L,HB);
     const libre=(q.H-m.reduce((a,k)=>a+k.h,0))/(m.length+1);let y=sens>0?HB:Y;
     for(const k of m){y+=libre;const yl=y+k.h;const X2=bx(yl);s+=`<path d="M${X} ${yl}H${X2-5}" stroke="#6BA6CE" stroke-width="1.3"/><path d="M${X2-9} ${yl-4.5}L${X2-1} ${yl}L${X2-9} ${yl+4.5}z" fill="#2571A5"/>`+bloc(k.x,X,y-2,tw,k.l);y+=k.h}
   }
-  return debut(w,fin+pied,police,lab,role)+`<path d="M0 ${Y}H${w-le0-12}" stroke="#2571A5" stroke-width="4"/><path d="M${w-le0-18} ${Y-10}L${w-le0} ${Y}L${w-le0-18} ${Y+10}z" fill="#2571A5"/>`+s+`<rect x="${w-le0}" y="${Y-he/2}" width="${le0}" height="${he}" rx="3" fill="#BF4A00"/>`+texteSvg(le,w-le0/2,Y-he/2+30,17,'#fff','font-weight="600" text-anchor="middle"')+(o.legende?texteSvg([PIED],0,fin+34,15,'#566472'):'')+'</svg>';
+  return debut(w,fin+pied,police,lab,role)+Z+`<path d="M0 ${Y}H${w-le0-12}" stroke="#2571A5" stroke-width="4"/><path d="M${w-le0-18} ${Y-10}L${w-le0} ${Y}L${w-le0-18} ${Y+10}z" fill="#2571A5"/>`+s+`<rect x="${w-le0}" y="${Y-he/2}" width="${le0}" height="${he}" rx="3" fill="#BF4A00"/>`+texteSvg(le,w-le0/2,Y-he/2+30,17,'#fff','font-weight="600" text-anchor="middle"')+(o.legende?texteSvg([PIED],0,fin+34,15,'#566472'):'')+'</svg>';
 }
 const mk=(f,t,i=null,p=null,c=false,v='')=>({f,t,i,p,c,v});
 const EX={
@@ -117,9 +140,9 @@ const graphe=()=>{const w=Math.round($('k-graphe').clientWidth);if(w>0)$('k-grap
 function suite(){
   const b=bilan(e);$('k-lecture').textContent=b.lecture;$('k-avis').textContent=b.avis;graphe();
   const r=e.c.filter(x=>!x.f);$('k-reserve').hidden=!r.length;$('k-reserve').innerHTML=r.map(x=>`<li><span>${esc(x.t)}</span><select data-r="${x.id}" aria-label="Classer : ${esc(x.t)}">${options('')}</select></li>`).join('');
-  $('k-cip').innerHTML=[3,2,1].map(i=>`<tr><th scope="row">${INF[i]}</th>${[1,2,3].map(p=>`<td${i*p>=6?' class="fortes"':''}>${e.c.filter(x=>x.i===i&&x.p===p).map(x=>`<button data-c="${x.id}"${x.id===sel?' aria-current="true"':''}>${esc(x.t)}</button>`).join('')}</td>`).join('')}</tr>`).join('');
-  const ec=e.c.filter(ecartee).length,no=e.c.filter(x=>!ecartee(x)&&(x.i==null||x.p==null)).length;
-  $('k-hors').textContent=[no?`Sans évaluation : ${no}.`:'',ec?`Écartées ou sans effet : ${ec}.`:''].join(' ').trim();
+  $('k-cip').innerHTML=[3,2,1].map(i=>`<tr><th scope="row">${INF[i]}</th>${[1,2,3].map(p=>`<td data-i="${i}" data-p="${p}"${i*p>=6?' class="fortes"':''}>${e.c.filter(x=>x.i===i&&x.p===p).map(x=>`<button data-c="${x.id}"${x.id===sel?' aria-current="true"':''}>${esc(x.t)}</button>`).join('')}</td>`).join('')}</tr>`).join('');
+  const ec=e.c.filter(ecartee),no=e.c.filter(x=>!ecartee(x)&&(x.i==null||x.p==null)),puces=l=>`<div class="puces">${l.map(x=>`<button data-c="${x.id}"${x.id===sel?' aria-current="true"':''}>${esc(x.t)}</button>`).join('')}</div>`;
+  $('k-hors').innerHTML=(no.length?'<p>À évaluer : glissez chaque cause dans une case, ou choisissez-la pour la noter.</p>'+puces(no):'')+(ec.length?'<p>Écartées ou sans effet :</p>'+puces(ec):'');
   for(const i of['k-image','k-csv','k-copie'])$(i).disabled=!e.c.length;$('k-annule').disabled=!pile.length;
   try{localStorage.setItem('cp-ishikawa-1',JSON.stringify(e))}catch{}
 }
@@ -145,9 +168,18 @@ $('k-six').onchange=()=>{retenir();e.six=$('k-six').checked;if(!e.six)for(const 
 $('k-reserve').onchange=ev=>{const x=e.c.find(y=>y.id===+ev.target.dataset.r);if(x&&ev.target.value){retenir();x.f=ev.target.value;sel=x.id;fiche();suite();$('k-reserve').querySelector('select')?.focus()}};
 function clic(ev){const g=ev.target.closest('[data-c],[data-f]');if(!g)return;ev.preventDefault();if(g.dataset.c)prendre(+g.dataset.c,true);else{$('k-fam').value=g.dataset.f;aide();$('k-cause').focus()}}
 $('k-graphe').onclick=clic;$('k-graphe').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')clic(ev)};
-$('k-cip').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)prendre(+b.dataset.c,true)};
+$('k-hors').onclick=$('k-cip').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)prendre(+b.dataset.c,true)};
 $('k-fiche').onclick=ev=>{const b=ev.target.closest('button'),x=choisie();if(!b||!x)return;retenir();if(b.id==='k-suppr'){e.c=e.c.filter(y=>y!==x);sel=null;fiche();suite();dire('Cause supprimée. « Annuler » la rétablit.');return}
   const v=+b.dataset.v;x[b.dataset.k]=x[b.dataset.k]===v?null:v;for(const y of $('k-fiche').querySelectorAll(`[data-k=${b.dataset.k}]`))y.setAttribute('aria-pressed',+y.dataset.v===x[b.dataset.k]);suite()};
+// Glisser une cause : famille et ordre dans le diagramme, case de la matrice, liste à classer
+const agir=(x,f,t)=>{const s=JSON.stringify(e);f();if(s===JSON.stringify(e))return;pile.push(s);if(pile.length>30)pile.shift();sel=x.id;fiche();suite();dire(t+' « Annuler » revient en arrière.')};
+const viserCause=(el,px,py)=>{const id=+(el.dataset.c||el.querySelector('[data-r]')?.dataset.r),x=e.c.find(y=>y.id===id);if(!x)return null;let z=sousPoint(px,py,'#k-graphe [data-z]');
+  if(z){const f=z.dataset.z,l=[...$('k-graphe').querySelectorAll('g[data-c]')].filter(g=>+g.dataset.c!==id&&e.c.find(y=>y.id===+g.dataset.c).f===f),q=placer(l,py,z),av=l[q.i]&&+l[q.i].dataset.c;
+    return{el:z,trait:q.trait,ok:()=>agir(x,()=>{const l=e.c.filter(y=>y!==x),j=av?l.findIndex(y=>y.id===av):l.findLastIndex(y=>y.f===f)+1||l.length;x.f=f;l.splice(j,0,x);e.c=l},`Cause placée dans « ${FAM[f][0]} ».`)}}
+  z=sousPoint(px,py,'#k-cip td');if(z)return{el:z,ok:()=>agir(x,()=>{x.i=+z.dataset.i;x.p=+z.dataset.p},`Influence ${INF[z.dataset.i].toLowerCase()}, cause ${PROB[z.dataset.p].toLowerCase()}.`)};
+  z=sousPoint(px,py,'#k-hors');if(z&&!el.closest('#k-hors'))return{el:z,ok:()=>agir(x,()=>{x.i=x.p=null},'Évaluation retirée.')};
+  z=sousPoint(px,py,'#k-reserve');return z&&x.f?{el:z,ok:()=>agir(x,()=>{x.f=''},'Cause remise dans la liste à classer.')}:null};
+for(const[z,q]of[['k-graphe','g[data-c]'],['k-cip','[data-c]'],['k-hors','[data-c]'],['k-reserve','li']])glisser($(z),{prise:q,nom:el=>e.c.find(y=>y.id===+(el.dataset.c||el.querySelector('[data-r]').dataset.r)).t,viser:viserCause});
 let avant='';$('k-fiche').addEventListener('focusin',()=>{avant=JSON.stringify(e)});
 $('k-fiche').oninput=ev=>{const x=choisie(),i=ev.target.id;if(!x)return;if(i==='k-t')x.t=ev.target.value||'Cause sans nom';if(i==='k-v')x.v=ev.target.value;if(i==='k-f')x.f=ev.target.value;if(i==='k-c')x.c=ev.target.checked;suite()};
 $('k-fiche').addEventListener('change',()=>{if(avant&&avant!==JSON.stringify(e)){pile.push(avant);avant=JSON.stringify(e);$('k-annule').disabled=false}});

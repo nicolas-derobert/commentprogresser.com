@@ -41,6 +41,28 @@ function reprendre(cle,propre,lire,poser){
 }
 // Redessine un schéma quand sa largeur change ou quand la police arrive
 function suivre(el,f){const g=()=>{const w=Math.round(el.clientWidth);if(w>0)f(w)};new ResizeObserver(g).observe(el);document.fonts?.ready.then(g)}
+// Glisser-déposer à la souris, au stylet et au doigt (appui prolongé, ou départ immédiat sur la poignée .poig).
+// prise : ce qui se prend ; nom(el) : étiquette ; corps(el) : élément grisé ; viser(el,x,y) : null ou {el,trait:[x,y,largeur],ok()}
+const POIG='<svg viewBox="0 0 14 20" width="14" height="20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.800"/><circle cx="10" cy="4" r="1.800"/><circle cx="4" cy="10" r="1.800"/><circle cx="10" cy="10" r="1.800"/><circle cx="4" cy="16" r="1.800"/><circle cx="10" cy="16" r="1.800"/></svg>';
+const sousPoint=(x,y,q)=>{for(const n of document.elementsFromPoint(x,y)){const r=n.closest(q);if(r)return r}return null};
+function glisser(zone,{prise,nom,corps=x=>x,viser}){
+  if(!document.getElementById('gd-css')){const s=document.createElement('style');s.id='gd-css';s.textContent='.gd-on,.gd-on *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.gd-pris{opacity:.35;outline:0!important}.gd-ici{outline:3px solid #2571A5;outline-offset:-2px;background:#E8F1F8!important}rect.gd-ici{outline:0;fill:#DCEAF5!important;stroke:#2571A5!important;stroke-width:2!important}#gd-nom,#gd-trait{position:fixed;left:0;top:0;z-index:99;pointer-events:none}#gd-nom{max-width:260px;padding:9px 14px;background:#fff;border:2px solid #1D5F8E;border-radius:4px;box-shadow:0 8px 22px rgba(18,58,88,.28);font:600 16px/1.3 "Encode Sans",Arial,sans-serif;color:#1B2733;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gd-trait{height:4px;border-radius:2px;background:#BF4A00}.poig{touch-action:none;cursor:grab!important}';document.head.append(s)}
+  const st=document.createElement('style');st.textContent=prise.split(',').map(q=>'#'+zone.id+' '+q).join(',')+'{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}';document.head.append(st);
+  let g=null;const ote=()=>{g?.but?.el?.classList.remove('gd-ici');document.getElementById('gd-trait')?.remove()};
+  const voir=()=>{ote();const b=g.but=viser(g.el,g.x,g.y);g.et.style.transform=`translate(${Math.min(g.x+14,innerWidth-g.et.offsetWidth-6)}px,${g.y+16}px)`;if(!b)return;b.el?.classList.add('gd-ici');if(b.trait){const t=document.createElement('div');t.id='gd-trait';t.style.width=b.trait[2]+'px';t.style.transform=`translate(${b.trait[0]}px,${b.trait[1]-2}px)`;document.body.append(t)}};
+  const partir=()=>{g.on=true;clearTimeout(g.t);corps(g.el).classList.add('gd-pris');document.documentElement.classList.add('gd-on');g.et=document.createElement('div');g.et.id='gd-nom';g.et.textContent=nom(g.el);document.body.append(g.et);if(g.doigt)navigator.vibrate?.(15);voir();
+    const suite=()=>{if(!g?.on)return;const h=70,d=g.y<h?g.y-h:g.y>innerHeight-h?g.y-innerHeight+h:0;if(d){const a=scrollY;window.scrollBy({top:d/5,behavior:'instant'});if(scrollY!==a)voir()}requestAnimationFrame(suite)};requestAnimationFrame(suite)};
+  const finir=poser=>{if(!g)return;const k=g;clearTimeout(k.t);if(k.on){ote();k.et.remove();corps(k.el).classList.remove('gd-pris');document.documentElement.classList.remove('gd-on');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),60)}g=null;if(k.on&&poser)k.but?.ok()};
+  zone.addEventListener('pointerdown',ev=>{if(g||ev.button||!ev.isPrimary||ev.target.closest('input,textarea,select'))return;const el=ev.target.closest(prise);if(!el||!zone.contains(el))return;
+    g={el,id:ev.pointerId,x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,doigt:ev.pointerType==='touch'};g.libre=!g.doigt||!!ev.target.closest('.poig');if(!g.libre)g.t=setTimeout(()=>g&&!g.on&&partir(),350)});
+  addEventListener('pointermove',ev=>{if(!g||ev.pointerId!==g.id)return;g.x=ev.clientX;g.y=ev.clientY;if(g.on)voir();else if(Math.hypot(g.x-g.x0,g.y-g.y0)>(g.libre?5:9)){if(g.libre)partir();else{clearTimeout(g.t);g=null}}});
+  addEventListener('pointerup',ev=>{if(g&&ev.pointerId===g.id)finir(true)});addEventListener('pointercancel',ev=>{if(g&&ev.pointerId===g.id)finir(false)});
+  addEventListener('keydown',ev=>{if(g?.on&&ev.key==='Escape'){ev.preventDefault();finir(false)}});
+  zone.addEventListener('touchmove',ev=>{if(g?.on)ev.preventDefault()},{passive:false});zone.addEventListener('contextmenu',ev=>{if(g?.doigt)ev.preventDefault()});zone.addEventListener('dragstart',ev=>ev.preventDefault());
+}
+// Place d'un dépôt dans une liste : premier élément dont le milieu est sous le pointeur, et trait à afficher
+function placer(els,y,boite){const i=els.findIndex(n=>{const r=n.getBoundingClientRect();return r.top+r.height/2>y}),b=boite.getBoundingClientRect();
+  const a=i<0?els.at(-1)?.getBoundingClientRect().bottom:els[i].getBoundingClientRect().top,p=i>0?els[i-1].getBoundingClientRect().bottom:null;return{i:i<0?els.length:i,trait:a==null?null:[b.left+6,i>0&&p<=a?(p+a)/2:a,Math.max(20,b.width-12)]}}
 
 {
 
@@ -95,9 +117,9 @@ const retenir=()=>{pile.push(JSON.stringify(e));if(pile.length>30)pile.shift();$
 const chemin=s=>s.split('.').map(Number),liste=c=>c.slice(0,-1).reduce((l,i)=>l[i].k,e[e.mode]),noeud=s=>{const c=chemin(s);return liste(c)[c.at(-1)]};
 const graphe=()=>{const w=Math.round($('w-graphe').clientWidth);if(w>0)$('w-graphe').innerHTML=dessin(e,w,ECRAN)};
 function bloc(l,p){
-  const n=p?p.split('.').length+1:1,c=e.mode==='c';
+  const n=p?p.split('.').length+1:1,c=e.mode==='c',dep=[...parcours(e[e.mode])].length>1;
   return`<div class="q-bloc"><p>${n}. ${c?'Pourquoi ?':'Pourquoi est-ce un problème ?'}</p>${l.map((x,i)=>{const q=(p?p+'.':'')+i,f=!x.k.length;
-    return`<div class="rep${x.r&&c?' racine':''}" data-p="${q}"><textarea rows="1" maxlength="220" aria-label="Réponse ${q.split('.').map(v=>+v+1).join('.')}" placeholder="Parce que…">${esc(x.t)}</textarea><p class="r-avis" role="status">${c?remarque(x.t):''}</p><div class="rep-o">${c?`<select aria-label="Degré de confiance"><option value="0">À évaluer</option>${[1,2,3].map(d=>`<option value="${d}"${x.p===d?' selected':''}>${DEG[d].slice(6).replace(/^./,m=>m.toUpperCase())}</option>`).join('')}</select>`:''}${f&&!x.r&&n<MAX?`<button data-g="creuser">${c?'Demander pourquoi':'Continuer'}</button>`:''}${f&&c?`<button data-g="racine" aria-pressed="${x.r}">Cause racine</button>`:''}${c&&x.t.trim()?'<button data-g="autre">Autre réponse</button>':''}<button data-g="ote" class="x" aria-label="Supprimer cette réponse">×</button></div>${f?'':bloc(x.k,q)}</div>`}).join('')}</div>`;
+    return`<div class="rep${x.r&&c?' racine':''}" data-p="${q}"><textarea rows="1" maxlength="220" aria-label="Réponse ${q.split('.').map(v=>+v+1).join('.')}" placeholder="Parce que…">${esc(x.t)}</textarea><p class="r-avis" role="status">${c?remarque(x.t):''}</p><div class="rep-o">${dep?`<button data-g="dep" class="poig" aria-label="Déplacer la réponse ${q.split('.').map(v=>+v+1).join('.')} : glissez, ou utilisez les flèches du clavier">${POIG}</button>`:''}${c?`<select aria-label="Degré de confiance"><option value="0">À évaluer</option>${[1,2,3].map(d=>`<option value="${d}"${x.p===d?' selected':''}>${DEG[d].slice(6).replace(/^./,m=>m.toUpperCase())}</option>`).join('')}</select>`:''}${f&&!x.r&&n<MAX?`<button data-g="creuser">${c?'Demander pourquoi':'Continuer'}</button>`:''}${f&&c?`<button data-g="racine" aria-pressed="${x.r}">Cause racine</button>`:''}${c&&x.t.trim()?'<button data-g="autre">Autre réponse</button>':''}<button data-g="ote" class="x" aria-label="Supprimer cette réponse">×</button></div>${f?'':bloc(x.k,q)}</div>`}).join('')}</div>`;
 }
 const ajuster=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'},ajusterTout=()=>{if($('w-arbre').clientWidth)document.querySelectorAll('.pq .rep textarea,#w-pb,.act textarea').forEach(ajuster)};
 function suite(neuf){
@@ -108,7 +130,7 @@ function suite(neuf){
   try{localStorage.setItem('cp-5pourquoi-1',JSON.stringify(e))}catch{}
 }
 function tout(){
-  garni();$('w-pb').value=e.pb;$('w-fin').value=e.fin;$('w-fin-z').hidden=e.mode==='c';
+  garni();$('w-glisse').hidden=[...parcours(e[e.mode])].length<2;$('w-pb').value=e.pb;$('w-fin').value=e.fin;$('w-fin-z').hidden=e.mode==='c';
   document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===e.mode));
   $('w-arbre').innerHTML=bloc(e[e.mode],'');suite(true);ajusterTout();
 }
@@ -126,6 +148,17 @@ $('w-arbre').onclick=ev=>{const b=ev.target.closest('[data-g]');if(!b)return;con
   if(g==='creuser'){if(!x.t.trim()){viser(p);return}retenir();x.k.push(rep(''));tout();viser(p+'.0')}
   if(g==='racine'){if(!x.t.trim()){viser(p);return}retenir();x.r=!x.r;tout();$('w-arbre').querySelector(`[data-p="${p}"] [data-g=racine]`).focus()}
   if(g==='ote'){retenir();const c=chemin(p);liste(c).splice(c.at(-1),1);tout();dire(x.k.length?'Réponse supprimée avec sa suite. « Annuler » la rétablit.':'Réponse supprimée. « Annuler » la rétablit.')}};
+// Déplacer une réponse avec sa suite
+const haut=x=>1+Math.max(0,...x.k.map(haut)),dans=(x,y)=>x===y||x.k.some(k=>dans(k,y)),trouve=x=>[...parcours(e[e.mode])].find(n=>n.x===x);
+const permis=(x,y,ou)=>!dans(x,y)&&trouve(y).c.length-(ou==='sous'?0:1)+haut(x)<=MAX;
+function deplacer(x,y,ou){const s=JSON.stringify(e),l=liste(trouve(x).c);l.splice(l.indexOf(x),1);let t='Réponse déplacée.';
+  if(ou==='sous'){y.k=y.k.filter(k=>k.t.trim()||k.k.length);y.k.push(x);if(y.r){y.r=false;t='Réponse déplacée. La réponse du dessus n’est plus une cause racine.'}}else{const d=liste(trouve(y).c);d.splice(d.indexOf(y)+(ou==='apres'?1:0),0,x)}
+  if(s===JSON.stringify(e))return;pile.push(s);if(pile.length>30)pile.shift();tout();dire(t+' « Annuler » revient en arrière.');$('w-arbre').querySelector(`[data-p="${trouve(x).c.join('.')}"]>.rep-o .poig`)?.focus({preventScroll:true})}
+glisser($('w-arbre'),{prise:'.poig',corps:b=>b.closest('.rep'),nom:b=>noeud(b.closest('.rep').dataset.p).t.trim()||'Réponse vide',viser(b,px,py){const x=noeud(b.closest('.rep').dataset.p),z=$('w-arbre').getBoundingClientRect();if(px<z.left-40||px>z.right+40)return null;
+  let m=null;for(const r of $('w-arbre').querySelectorAll('.rep')){const a=r.getBoundingClientRect(),o=r.querySelector(':scope>.rep-o').getBoundingClientRect(),d=py<a.top?a.top-py:py>o.bottom?py-o.bottom:0;if(!m||d<m.d)m={d,r,a,h:o.bottom-a.top}}
+  if(!m||m.d>60)return null;const y=noeud(m.r.dataset.p),q=(py-m.a.top)/m.h,ou=q<.25?'avant':q>.8&&!y.k.length?'apres':'sous';if(!permis(x,y,ou))return null;
+  return ou==='sous'?{el:m.r.querySelector('textarea'),ok:()=>deplacer(x,y,ou)}:{trait:[m.a.left,ou==='avant'?m.a.top-5:m.a.top+m.h+5,m.a.width],ok:()=>deplacer(x,y,ou)}}});
+$('w-arbre').addEventListener('keydown',ev=>{const b=ev.target.closest('.poig');if(!b||!/^Arrow/.test(ev.key))return;ev.preventDefault();const c=chemin(b.closest('.rep').dataset.p),l=liste(c),i=c.at(-1),x=l[i],[y,ou]={ArrowUp:[l[i-1],'avant'],ArrowDown:[l[i+1],'apres'],ArrowRight:[l[i-1],'sous'],ArrowLeft:[c.length>1&&noeud(c.slice(0,-1).join('.')),'apres']}[ev.key];if(y&&permis(x,y,ou))deplacer(x,y,ou)});
 $('w-actions').oninput=ev=>{const x=noeud(ev.target.closest('.act').dataset.p);x.a[+ev.target.dataset.i]=ev.target.value;if(ev.target.tagName==='TEXTAREA')ajuster(ev.target);suite()};
 $('w-neuve').onclick=()=>{poser({mode:e.mode,pb:'',fin:'',c:[],e:[]});dire('Nouvelle analyse. « Annuler » rétablit la précédente.');$('w-pb').focus()};
 $('w-annule').onclick=()=>{if(pile.length){e=propre(JSON.parse(pile.pop()));tout();dire('')}};
