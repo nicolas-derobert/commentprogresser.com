@@ -1,4 +1,28 @@
 (()=>{'use strict';
+// Interactivité commune à tous les outils : lecture au survol, plein écran, Ctrl+Z, passage d'un outil à l'autre
+const VIF=(()=>{
+  const hote=()=>document.fullscreenElement||document.body;
+  const flotte=t=>{document.getElementById('vif-avis')?.remove();const d=document.createElement('p');d.id='vif-avis';d.setAttribute('role','status');d.textContent=t;hote().append(d);setTimeout(()=>d.remove(),7000)};
+  if(!window.cpVif){window.cpVif=1;
+    const s=document.createElement('style');s.textContent='#vif-bulle,#vif-avis{position:fixed;z-index:98;background:#123A58;color:#fff;border-radius:4px;font:600 16px/1.35 "Encode Sans",Arial,sans-serif;margin:0;pointer-events:none}#vif-bulle{left:0;top:0;padding:7px 12px;max-width:280px;font-variant-numeric:tabular-nums}#vif-avis{left:50%;bottom:28px;transform:translateX(-50%);padding:14px 22px;width:max-content;max-width:min(92vw,620px);box-shadow:0 8px 24px rgba(18,58,88,.3)}svg [data-b]{cursor:help}svg [data-val],svg [data-lg]{cursor:pointer}svg [data-b]:hover{filter:brightness(1.12)}.oz:fullscreen{background:#fff;overflow:auto;padding:28px max(28px,calc((100vw - 1280px)/2));margin:0;max-width:none;width:100%}@media print{#vif-bulle,#vif-avis{display:none}}';document.head.append(s);
+    let b=null,t=0;const ote=()=>{b?.remove();b=null};
+    addEventListener('pointerover',ev=>{const n=ev.target;if(!n.closest||!n.closest('svg'))return;let c=n;while(c&&c.tagName!=='svg'&&!c.dataset.b){const ti=[...c.children].find(x=>x.tagName==='title');if(ti){c.dataset.b=ti.textContent;ti.remove();break}c=c.parentNode}if(!c||c.tagName==='svg')return;
+      ote();b=document.createElement('div');b.id='vif-bulle';b.textContent=c.dataset.b;hote().append(b);const r=c.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;b.style.transform=`translate(${Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))}px,${r.top-h-9<6?r.bottom+9:r.top-h-9}px)`;clearTimeout(t);if(ev.pointerType==='touch')t=setTimeout(ote,2600)});
+    addEventListener('pointerout',ev=>{if(ev.pointerType!=='touch'&&b)ote()});addEventListener('scroll',ote,{passive:true,capture:true});
+    // Ctrl+Z et Ctrl+Y agissent sur l'outil affiché, sauf pendant la saisie d'un texte
+    addEventListener('keydown',ev=>{if(!(ev.ctrlKey||ev.metaKey)||ev.altKey||ev.target.closest?.('input:not([type=range]):not([type=checkbox]),textarea,select'))return;const k=ev.key.toLowerCase(),r=k==='y'||(k==='z'&&ev.shiftKey);if(!r&&k!=='z')return;const x=[...document.querySelectorAll(r?'[id$="-refaire"]':'[id$="-annule"]')].find(n=>n.offsetParent&&!n.disabled);if(x){ev.preventDefault();x.click()}})}
+  // « Plein écran » : l'outil seul, pour l'animer devant un groupe
+  const plein=id=>{const z=document.querySelector('.oz-'+id),i=z&&[...z.querySelectorAll('button')].find(b=>/-(print|image)$/.test(b.id)||b.id==='b-image');if(!i||!document.fullscreenEnabled||!z.requestFullscreen)return;const b=document.createElement('button');b.type='button';b.textContent='Plein écran';b.dataset.vif='plein';i.parentNode.append(b);b.onclick=()=>document.fullscreenElement?document.exitFullscreen():z.requestFullscreen().catch(()=>flotte('Le plein écran n’est pas disponible ici.'));document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement===z?'Quitter le plein écran':'Plein écran'})};
+  const lire=c=>{try{return JSON.parse(localStorage.getItem(c))}catch{return null}};
+  // « Continuer avec » : prépare le travail de l'outil suivant. L'ancien contenu de cet outil se retrouve avec « Annuler ».
+  const suite=(id,cle,nom,l)=>{const z=document.querySelector('.oz-'+id);if(!z)return;const d=document.createElement('div');d.className='vif-s';d.innerHTML='<p>Continuer avec ce travail</p><div class="rb"></div>';l.forEach(([c,page,t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{let s=null;try{s=f(lire(cle))}catch{}if(!s){flotte('Il n’y a encore rien à transmettre. Complétez d’abord cet outil.');return}try{localStorage.setItem('cp-arrivee',JSON.stringify({c,s,de:nom}))}catch{}location.href=page};d.lastChild.append(b)});z.append(d)};
+  const arrivee=c=>{const a=lire('cp-arrivee');if(a?.c!==c)return null;try{localStorage.removeItem('cp-arrivee')}catch{}setTimeout(()=>flotte(`Repris de « ${a.de} ». « Annuler » retrouve votre contenu précédent.`),400);return a.s};
+  // « Rétablir » : ajouté après « Annuler ». lire() rend l'état en texte, poser(texte) le remet en gardant l'historique
+  const refaire=(id,lireE,poser)=>{const a=document.getElementById(id);if(!a)return;const f=[],b=document.createElement('button');b.type='button';b.textContent='Rétablir';b.id=id.replace(/annule$/,'refaire');b.disabled=true;a.after(b);let avant='';const maj=()=>{b.disabled=!f.length||f.at(-1)[0]!==lireE()},bientot=()=>setTimeout(maj,0);
+    a.addEventListener('click',()=>{avant=lireE()},true);a.addEventListener('click',()=>setTimeout(()=>{const j=lireE();if(j!==avant)f.push([j,avant]);if(f.length>40)f.shift();maj()},0));b.onclick=()=>{if(f.length&&f.at(-1)[0]===lireE()){const j=f.pop()[1];poser(j)}maj()};
+    for(const t of['input','change','click','pointerup','keyup'])document.addEventListener(t,bientot)};
+  return{plein,suite,arrivee,flotte,refaire}})();
+
 // Courbe de Gauss réglable, avec mesure de pièces. Aucune bibliothèque.
 (function(){'use strict';const $=i=>document.getElementById(i);if(!$('gg'))return;
 const f=(v,n)=>v.toFixed(n).replace('.',','),A=44,Z=56,B=.5,calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;let z=[],m=50,e=1,l=48,u=52,chute=[],reste=0,raf=0,av=0;
@@ -21,6 +45,7 @@ function mesurer(n){if(calme){for(let i=0;i<n;i++)z.push(tir());dessin();return}
 function lire(){m=+$('g-m').value;e=+$('g-e').value;const a=parseFloat($('g-l').value),b=parseFloat($('g-u').value),bon=isFinite(a)&&isFinite(b)&&a<b;$('g-err').textContent=bon?'':'La cote maxi doit dépasser la cote mini.';$('g-l').setAttribute('aria-invalid',!bon);$('g-u').setAttribute('aria-invalid',!bon);if(bon){l=a;u=b}phrase();dessin()}
 for(const i of['g-m','g-e','g-l','g-u'])$(i).addEventListener('input',lire);$('g-200').onclick=()=>mesurer(200);$('g-1').onclick=()=>mesurer(1);$('g-0').onclick=()=>{z=[];chute=[];reste=0;dessin()};new ResizeObserver(dessin).observe($('gg'));for(let i=0;i<60;i++)z.push(tir());window.gauss={mesurer,etat:()=>({z,l,u,m,e})};lire()})();
 
+VIF.plein('gauss');
 })();
 (()=>{const Q=[
 ['Quelle part des valeurs se trouve entre moyenne − 1 écart-type et moyenne + 1 écart-type ?',['50 %','68 %','95 %'],1,'Pour une loi normale, 68,27 % des valeurs sont à moins d’un écart-type de la moyenne.'],
