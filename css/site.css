@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 /* haut de page */
 .tetiere{padding-block:36px 44px}.fil{font-size:16px;color:var(--gris)}.fil ol{display:flex;align-items:center;flex-wrap:wrap;list-style:none;gap:0 8px}.fil li+li::before{content:"›";margin-right:8px}.fil a{color:inherit;display:inline-block;padding:4px 0}
 .tetiere h1{font-size:clamp(30px,3.8vw,48px);line-height:1.12;letter-spacing:-.02em;border-block:1px solid var(--filet);padding:26px 0 30px;margin:18px 0 0}
-.reperes{display:flex;flex-wrap:wrap;gap:14px 56px;margin-top:28px}.reperes>div{max-width:26em}.reperes dt{font-size:16px;color:var(--gris)}.reperes dd{font-weight:600;line-height:1.4}
+.reperes{display:flex;flex-wrap:wrap;gap:14px 56px;margin-top:28px}.reperes>div{max-width:26em}.reperes>div:first-child{max-width:36em}.reperes dt{font-size:16px;color:var(--gris)}.reperes dd{font-weight:600;line-height:1.4}
 
 /* cours */
 .duo{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:72px;align-items:start;padding-bottom:88px}
